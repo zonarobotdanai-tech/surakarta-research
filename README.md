@@ -23,9 +23,34 @@ Options (pass them to `start.sh`, `Research Tracker.bat` or `app.py`):
 --browser   always open in the default browser
 --server    only start the server; open the printed URL yourself
 --port N    use another port (default 8765)
+--lan       also allow a phone on the same Wi-Fi (see below)
 ```
 
 Stop it by closing the window, or with `Ctrl+C` in the terminal.
+
+### Server control panel (buttons)
+
+| OS | How |
+|---|---|
+| Windows | Double-click `Research Tracker Server.bat` |
+| Linux / macOS | `./server.sh` (needs Tkinter: `sudo apt install python3-tk`) |
+
+A small window with **Start** / **Stop**, the **port**, an **Allow phone access** switch, **Open on this PC**, and the address to open on your phone with a **Copy** button. Closing the window stops the server.
+
+### Open it on your phone
+
+Easiest: open the control panel, tick **Allow phone access**, press **Start**, and open the address it shows. Without the panel, start with `--lan` (`./start.sh --lan`, or `"Research Tracker.bat" --lan` on Windows); the terminal prints an address such as:
+
+```
+http://192.168.1.20:8765/?key=AbCd...
+```
+
+Open that address in the phone's browser. The phone has to be on the same Wi-Fi as the computer. The phone remembers the key, so afterwards `http://192.168.1.20:8765/` is enough.
+
+- The key is stored in `tracker/data/lan_key.txt` (never committed). To sign out every phone, press **New key** in the control panel (or delete that file).
+- Keep the address private: anyone with it on the same network can change your data. Without the key, other devices get no access.
+- If the phone cannot connect, allow the port in the firewall: Windows asks the first time (allow it for *Private* networks), and on Linux with ufw run `sudo ufw allow 8765/tcp`. Some campus or public Wi-Fi networks block devices from reaching each other. A phone hotspot works in that case.
+- On a phone, translate by selecting text and tapping the **Translate** button that appears.
 
 ### Translating text
 

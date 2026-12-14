@@ -7,6 +7,8 @@ Run:  python app.py            (desktop window if pywebview is installed,
       python app.py --browser  (always open in the default browser; use Alt+T)
       python app.py --server   (server only, then open the printed URL yourself)
       python app.py --port N   (use another port; default 8765)
+      python app.py --lan      (also reachable from a phone on the same Wi-Fi;
+                                prints the address and access key to use)
 Launchers: "Research Tracker.bat" (Windows), ./start.sh (Linux/macOS).
 
 Everything stays on this computer except two things:
@@ -17,7 +19,9 @@ Everything stays on this computer except two things:
 
 import json
 import re
+import secrets
 import shutil
+import socket
 import sys
 import threading
 import time
@@ -37,6 +41,7 @@ DATA = ROOT / "data"
 BACKUPS = DATA / "backups"
 SEED = DATA / "seed.json"
 STATE = DATA / "state.json"
+LAN_KEY_FILE = DATA / "lan_key.txt"
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) ResearchTracker/1.0"
 MAX_PDF = 80 * 1024 * 1024
@@ -62,6 +67,8 @@ MIME = {
 STATIC_ROOTS = {"web": WEB, "vendor": VENDOR, "library": LIBRARY}
 
 MODE = "browser"
+LAN_KEY = ""  # set with --lan; other devices must present it once
+LOCAL_IPS = {"127.0.0.1", "::1", "::ffff:127.0.0.1"}
 _state_lock = threading.Lock()
 
 
@@ -72,6 +79,34 @@ def http_get(url, timeout=30, limit=None):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read(limit) if limit else r.read()
+
+
+def lan_key():
+    """Access key for other devices; kept between runs so the phone stays signed in."""
+    if LAN_KEY_FILE.exists():
+        key = LAN_KEY_FILE.read_text(encoding="utf-8").strip()
+        if re.fullmatch(r"[A-Za-z0-9_-]{16,}", key):
+            return key
+    key = secrets.token_urlsafe(12)
+    LAN_KEY_FILE.write_text(key, encoding="utf-8")
+    return key
+
+
+def lan_ips():
+    """This computer's addresses on the local network (best effort)."""
+    ips = set()
+    try:  # UDP connect sends nothing; it only picks the outgoing interface
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+            s.connect(("10.255.255.255", 1))
+            ips.add(s.getsockname()[0])
+    except OSError:
+        pass
+    try:
+        for info in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET):
+            ips.add(info[4][0])
+    except OSError:
+        pass
+    return sorted(ip for ip in ips if not ip.startswith("127."))
 
 
 def library_files():
@@ -237,6 +272,43 @@ class Handler(BaseHTTPRequestHandler):
     def _json_body(self):
         return json.loads(self._body().decode("utf-8") or "{}")
 
+    # ---- access from other devices (--lan) ----
+    def _is_local(self):
+        return self.client_address[0] in LOCAL_IPS
+
+    def _cookie_key(self):
+        for part in (self.headers.get("Cookie") or "").split(";"):
+            name, _, value = part.strip().partition("=")
+            if name == "rt_key":
+                return value
+        return ""
+
+    def _authorized(self):
+        """Local requests always pass. Other devices need the key: once in the URL
+        (?key=...), which is then stored in a cookie."""
+        if self._is_local():
+            return True
+        if not LAN_KEY:
+            self._send(403, {"error": "forbidden"})
+            return False
+        if secrets.compare_digest(self._cookie_key().encode(), LAN_KEY.encode()):
+            return True
+        u = urllib.parse.urlparse(self.path)
+        given = urllib.parse.parse_qs(u.query).get("key", [""])[0]
+        if self.command == "GET" and secrets.compare_digest(given.encode(), LAN_KEY.encode()):
+            self.send_response(303)
+            self.send_header("Location", u.path or "/")
+            self.send_header("Set-Cookie", f"rt_key={LAN_KEY}; Path=/; Max-Age=31536000; HttpOnly; SameSite=Strict")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return False
+        body = ("<!DOCTYPE html><meta name=viewport content='width=device-width'>"
+                "<body style='font-family:sans-serif;padding:24px'><h3>Research Tracker</h3>"
+                "<p>Access key needed. Open the full address shown on the computer "
+                "(it ends with <code>?key=...</code>).</p>").encode("utf-8")
+        self._send(401, body, "text/html; charset=utf-8")
+        return False
+
     # ---- static files ----
     def _static(self, path):
         if path == "/favicon.ico":
@@ -257,13 +329,16 @@ class Handler(BaseHTTPRequestHandler):
 
     # ---- routes ----
     def do_GET(self):
+        if not self._authorized():
+            return
         u = urllib.parse.urlparse(self.path)
         q = urllib.parse.parse_qs(u.query)
         try:
             if u.path == "/api/bootstrap":
                 seed = json.loads(SEED.read_text(encoding="utf-8"))
                 state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else None
-                return self._send(200, {"seed": seed, "state": state, "files": library_files(), "mode": MODE})
+                mode = MODE if self._is_local() else "remote"  # a phone is never the desktop window
+                return self._send(200, {"seed": seed, "state": state, "files": library_files(), "mode": mode})
             if u.path == "/api/define":
                 return self._send(200, define(q.get("word", [""])[0]))
             return self._static(u.path)
@@ -271,6 +346,8 @@ class Handler(BaseHTTPRequestHandler):
             self._send(500, {"error": str(ex)})
 
     def do_PUT(self):
+        if not self._authorized():
+            return
         try:
             if self.path == "/api/state":
                 save_state(self._body())
@@ -280,6 +357,8 @@ class Handler(BaseHTTPRequestHandler):
             self._send(400, {"error": str(ex)})
 
     def do_POST(self):
+        if not self._authorized():
+            return
         u = urllib.parse.urlparse(self.path)
         q = urllib.parse.parse_qs(u.query)
         try:
@@ -296,6 +375,8 @@ class Handler(BaseHTTPRequestHandler):
                 r = import_pdf(q.get("id", [""])[0], self._body())
                 return self._send(200 if r.get("ok") else 400, r)
             if u.path == "/api/open":
+                if not self._is_local():  # would open a browser on the computer, not the phone
+                    return self._send(403, {"error": "forbidden"})
                 url = self._json_body().get("url", "")
                 if url.startswith(("http://", "https://")):
                     webbrowser.open(url)
@@ -311,17 +392,48 @@ class Server(ThreadingHTTPServer):
     daemon_threads = True
 
 
-def main():
-    global MODE
+def start_server(port=8765, lan=False, fallback=True):
+    """Start the server in a background thread and return it.
+    lan=True also accepts other devices (they need LAN_KEY). Used by main() and control.py."""
+    global LAN_KEY
     for d in (LIBRARY, DATA):
         d.mkdir(parents=True, exist_ok=True)
-    port = 8765 if "--port" not in sys.argv else int(sys.argv[sys.argv.index("--port") + 1])
+    host = "0.0.0.0" if lan else "127.0.0.1"
+    # set before the server starts, so no request sees a stale key
+    LAN_KEY = lan_key() if lan else ""
     try:
-        server = Server(("127.0.0.1", port), Handler)
+        server = Server((host, port), Handler)
     except OSError:
-        server = Server(("127.0.0.1", 0), Handler)  # port busy: pick a free one
-    url = f"http://127.0.0.1:{server.server_address[1]}/"
+        if not fallback:
+            raise
+        server = Server((host, 0), Handler)  # port busy: pick a free one
     threading.Thread(target=server.serve_forever, daemon=True).start()
+    return server
+
+
+def stop_server(server):
+    server.shutdown()
+    server.server_close()
+
+
+def phone_urls(port):
+    return [f"http://{ip}:{port}/?key={LAN_KEY}" for ip in lan_ips()]
+
+
+def main():
+    global MODE
+    port = 8765 if "--port" not in sys.argv else int(sys.argv[sys.argv.index("--port") + 1])
+    lan = "--lan" in sys.argv
+    server = start_server(port, lan)
+    port = server.server_address[1]
+    url = f"http://127.0.0.1:{port}/"
+
+    if lan:
+        print("\nOpen on your phone (same Wi-Fi as this computer):")
+        for u in phone_urls(port) or [f"http://<this computer's IP>:{port}/?key={LAN_KEY}"]:
+            print(f"   {u}")
+        print("Keep this address private: anyone with it can change your data.")
+        print(f"If the phone cannot connect, allow TCP port {port} in the firewall.\n", flush=True)
 
     want_browser = "--browser" in sys.argv or "--server" in sys.argv
     if not want_browser:

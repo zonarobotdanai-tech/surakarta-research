@@ -3,6 +3,8 @@ tracker/data/webview/
 # Automatic daily backups of state.json
 tracker/data/backups/
 tracker/data/state.tmp
+# Access key for --lan (phone access): never commit
+tracker/data/lan_key.txt
 __pycache__/
 *.pyc
 # LaTeX build files

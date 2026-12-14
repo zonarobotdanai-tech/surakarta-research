@@ -3,6 +3,7 @@
 #   ./start.sh            desktop window if pywebview is installed, otherwise the browser
 #   ./start.sh --browser  always open in the default browser
 #   ./start.sh --server   only start the server (no window, no browser)
+#   ./start.sh --lan      also open it from a phone on the same Wi-Fi
 cd "$(dirname "$0")/tracker" || exit 1
 
 if command -v python3 >/dev/null 2>&1; then

@@ -276,3 +276,45 @@ table.vt { width: 100%; border-collapse: collapse; background: var(--panel); bor
   background: var(--side); color: #fff; padding: 9px 16px; border-radius: 9px; font-size: 13px;
   box-shadow: 0 6px 20px rgba(0,0,0,.25);
 }
+
+/* ---------- phones and small tablets ---------- */
+@media (max-width: 760px) {
+  #app { flex-direction: column; height: 100dvh; }
+  #sidebar { width: auto; padding: 8px 10px; gap: 6px; }
+  .brand { padding: 0 2px; }
+  .brand-mark { width: 30px; height: 30px; border-radius: 8px; font-size: 13px; }
+  .brand-sub { display: none; }
+  #nav { flex-direction: row; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  #nav::-webkit-scrollbar { display: none; }
+  #nav button { flex: none; padding: 8px 10px; white-space: nowrap; }
+  .side-foot { margin-top: 0; flex-direction: row; justify-content: flex-end; }
+  .side-foot .hint { display: none; }
+  #saveStatus { font-size: 11px; }
+
+  #topbar { flex-direction: column; align-items: flex-start; gap: 6px; padding: 8px 12px; }
+  #chips { justify-content: flex-start; }
+  .chip { font-size: 11.5px; }
+  #view { padding: 14px 12px 60px; }
+
+  .grid.k4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid.k2 { grid-template-columns: 1fr; }
+  .res-grid { grid-template-columns: 1fr; }
+  .week-head { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .week-prog { min-width: 0; text-align: left; width: 100%; }
+  .task { padding: 10px 11px; }
+  .task-date { min-width: 0; }
+
+  /* touch-friendly controls; 16px inputs stop iOS zooming in on focus */
+  .btn { padding: 8px 12px; }
+  input, select, textarea { font-size: 16px; }
+
+  /* reader: PDF on top, notes below */
+  .reader-head { flex-wrap: wrap; padding: 8px 10px; }
+  .reader-head .rt { min-width: 0; flex-basis: 100%; }
+  .reader-body { flex-direction: column; }
+  .reader-doc { min-height: 60vh; }
+  .reader-side { width: auto; border-left: 0; border-top: 1px solid var(--line); max-height: 40vh; }
+  .reader-side textarea { min-height: 140px; }
+
+  #tPop { left: 12px !important; right: 12px; width: auto; max-height: 60vh; }
+}
