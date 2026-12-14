@@ -1,0 +1,295 @@
+% =====================================================================
+%  Research Proposal -- Surakarta 6x6 Endgame Databases
+%  Template: Springer LNCS (llncs.cls)
+%
+%  CATATAN UNTUK PENULIS (hapus semua komentar ini sebelum dikirim):
+%  - Target panjang: 3-5 halaman termasuk referensi.
+%  - Bahasa: Inggris. Tulis kalimat pendek dan spesifik.
+%  - Semua bagian bertanda TODO wajib diisi/diganti.
+%  - Bagian paling penting: Preliminary Results (Bagian 5).
+%  - Setiap klaim tentang fakta (sejarah game, hasil program lain,
+%    "belum ada yang membuat X") harus punya sitasi atau diperiksa.
+%  - Aturan: JANGAN menulis kalimat yang tidak bisa Anda jelaskan
+%    secara lisan tanpa catatan. (Pelajaran dari presentasi sebelumnya.)
+% =====================================================================
+
+\documentclass[runningheads]{llncs}
+
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}          % tabel yang rapi
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{tikz}              % opsional: menggambar papan Surakarta
+
+% Penanda TODO berwarna merah -- hapus definisi ini di versi final
+% agar TODO yang tertinggal menyebabkan error dan tidak ikut terkirim.
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\begin{document}
+
+% ---------------------------------------------------------------------
+%  JUDUL
+% ---------------------------------------------------------------------
+% JUDUL BELUM DITENTUKAN -- diputuskan setelah fase belajar (rencana:
+% 1 Januari 2027). Kumpulkan ide judul di aplikasi Research Tracker,
+% halaman "Research Title".
+\title{\todo{Research title -- decide after the learning phase}\thanks{Research
+       proposal submitted to Prof.\ Ti-Rong Wu, Institute of Information
+       Science, Academia Sinica.}}
+
+\titlerunning{Research Proposal: Surakarta Endgames}
+
+% TODO: ganti nama, afiliasi, email, dan link GitHub di bawah ini.
+\author{Your Full Name}
+\authorrunning{F. Lastname}
+\institute{Current Affiliation, City, Country\\
+\email{your.email@example.com}\\
+\url{https://github.com/yourname/surakarta}}
+
+\maketitle
+
+% ---------------------------------------------------------------------
+%  ABSTRACT (+-150 kata) -- 5 kalimat:
+%   konteks -> gap -> usulan -> hasil awal (angka nyata) -> dampak
+% ---------------------------------------------------------------------
+\begin{abstract}
+Surakarta is a two-player perfect-information board game played on a
+$6\times6$ board and contested at the ICGA Computer Olympiad since 2007
+\todo{cite}. With up to 24 pieces, its full state space contains on the
+order of $10^{16}$ positions, far beyond what can be solved exhaustively.
+\todo{Gap, e.g., ``To our knowledge, no endgame database for Surakarta
+has been published'' -- verify before claiming.}
+We propose to build endgame databases for the standard $6\times6$ board
+using retrograde analysis, giving the perfect-play value and
+distance-to-win of every position with few pieces remaining.
+\todo{Preliminary result with REAL numbers, e.g., ``We have solved all
+positions with up to $k$ pieces ($N$ positions) in $T$ minutes, and found
+that ...''}
+The databases can strengthen game-playing programs and serve as ground
+truth for measuring the accuracy of AlphaZero-style value networks, such as
+those trained with MiniZero.
+
+\keywords{Surakarta \and Endgame Database \and Retrograde Analysis \and
+Game Solving \and AlphaZero}
+\end{abstract}
+
+% =====================================================================
+\section{Introduction and Motivation}
+% =====================================================================
+% Isi (+-0.5 halaman):
+%  P1 -- Aturan singkat & keunikan Surakarta (tangkapan lewat loop).
+%  P2 -- Mengapa 6x6 penuh tidak bisa di-solve -> endgame database
+%        sebagai langkah realistis yang tetap pada papan standar.
+%  P3 -- Motivasi pribadi (2-3 kalimat).
+%  P4 -- Kontribusi (bullet list).
+
+Surakarta is played on a $6\times6$ grid with 12 pieces per player.
+\todo{Rules in 3--4 sentences: a piece moves one square in any of eight
+directions to an empty square; captures are made by travelling along the
+inner or outer circuit, passing through at least one corner loop, with a
+clear path, onto an opponent's piece. State the termination and draw rules
+you use, with a source.}
+
+\begin{figure}[t]
+  \centering
+  % TODO: ganti dengan gambar papan Surakarta (TikZ atau PNG)
+  \fbox{\parbox[c][4cm][c]{6cm}{\centering \todo{Figure: Surakarta board
+  with inner and outer circuits highlighted}}}
+  % \includegraphics[width=0.5\textwidth]{figures/board.pdf}
+  \caption{The $6\times6$ Surakarta board. Captures travel along the inner
+  or outer circuit through at least one corner loop.}
+  \label{fig:board}
+\end{figure}
+
+Because the full game has roughly $7.6\times10^{16}$ positions (an upper
+bound, Table~\ref{tab:statespace}), solving it is infeasible. Endgame
+databases offer a realistic alternative: they keep the standard board but
+restrict the number of remaining pieces, as was done for chess
+\cite{thompson1986retrograde} and for the complete solution of awari
+\cite{romein2003awari}.
+
+\todo{Personal motivation, 2--3 sentences (Indonesian background).}
+
+This proposal aims to:
+\begin{itemize}
+  \item build endgame databases for $6\times6$ Surakarta with up to $k$
+        pieces, storing the value and distance-to-win of each position;
+  \item analyse what the databases reveal about the game, e.g., which
+        material balances are wins, and the longest forced wins;
+  \item use the databases as ground truth to evaluate the endgame
+        accuracy of AlphaZero-style agents trained with MiniZero
+        \cite{wu2025minizero}.
+\end{itemize}
+
+% =====================================================================
+\section{Background and Related Work}
+% =====================================================================
+% Tunjukkan Anda MEMBACA: untuk setiap paper, satu kalimat isinya +
+% satu kalimat hubungannya dengan proposal ini.
+
+\subsection{Surakarta in Computer Games Research}
+\todo{Computer Olympiad history; strong programs such as SIA
+\cite{winands2016sia} and Ath\'enan (Descent framework)
+\cite{cohensolal2020descent}. Do existing
+programs use endgame databases? (Check Olympiad reports.)}
+
+\subsection{Endgame Databases and Game Solving}
+\todo{Retrograde analysis for chess endgames \cite{thompson1986retrograde};
+awari \cite{romein2003awari}; checkers, where endgame databases were a key
+component of the solution \cite{schaeffer2007checkers}; proof-number search
+\cite{allis1994thesis}. Learning-aided solving from Prof.~Wu's group:
+Proof Cost Network \cite{wu2022pcn}, relevance-zone based search
+\cite{shih2022goal}, online fine-tuning \cite{wu2023online}, and the
+7$\times$7 Killall-Go seki database \cite{tsai2025killall}.}
+
+\subsection{Zero-Knowledge Learning and MiniZero}
+\todo{MCTS \cite{kocsis2006uct}; AlphaZero \cite{silver2018alphazero};
+MuZero \cite{schrittwieser2020muzero}; Gumbel variants
+\cite{danihelka2022gumbel}; the MiniZero framework \cite{wu2025minizero}.
+Strong agents can also be used to analyse a game, e.g., WallZero
+\cite{chen2026wallzero} and strength estimation \cite{chen2025strength}.}
+
+% =====================================================================
+\section{Research Questions}
+% =====================================================================
+\begin{description}
+  \item[RQ1 (main).] For positions on the standard $6\times6$ board with
+        at most $k$ pieces, what is the perfect-play value and the
+        distance-to-win, and how far can $k$ be pushed on commodity
+        hardware?
+  \item[RQ2.] How accurate are the value estimates of an AlphaZero-style
+        agent on these endgame positions, compared with the database?
+  \item[RQ3 (future).] Can database-labelled positions improve the agent,
+        for example as additional training targets or as a probe during
+        search?
+\end{description}
+
+% =====================================================================
+\section{Proposed Method}
+% =====================================================================
+
+\subsection{Game Implementation}
+\todo{Move generation including loop captures; how correctness is tested
+(unit tests, move counts on reference positions, cross-check with an
+existing implementation if available). Precise termination and draw rules.}
+
+\subsection{Position Indexing}
+\todo{Map each position (piece placement + side to move) to a unique
+integer index, so the database can be stored as a compact array.
+Combinatorial ranking per material configuration (a, b) = number of pieces
+of each side. Optional reduction by the board's symmetries.}
+
+\begin{table}[t]
+  \centering
+  \caption{Upper bound on the number of $6\times6$ positions with at most
+  $m$ pieces in total (each side has at least one piece; both sides to
+  move; no symmetry reduction). Memory assumes 2 bits per position.}
+  \label{tab:statespace}
+  \begin{tabular}{@{}rrr@{}}
+    \toprule
+    Max.\ pieces $m$ & Positions & Memory (2 bits) \\
+    \midrule
+    4  & $1.7\times10^{6}$  & $<1$ MB \\
+    5  & $2.4\times10^{7}$  & 6 MB \\
+    6  & $2.7\times10^{8}$  & 67 MB \\
+    7  & $2.4\times10^{9}$  & 0.6 GB \\
+    8  & $1.8\times10^{10}$ & 4.4 GB \\
+    \midrule
+    24 (full game) & $7.6\times10^{16}$ & $\approx$19 PB \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Retrograde Analysis}
+\todo{Build databases in order of increasing piece count, since a capture
+leads to a database with one fewer piece. Within one material
+configuration: initialise terminal positions, propagate wins and losses
+backwards with unmove generation (or iterate forward-search sweeps),
+record distance-to-win; positions never resolved are draws by repetition
+-- check that this matches the rules you use.}
+
+\subsection{Verification}
+\todo{Independent check: for random positions, compare the database value
+with a plain depth-limited minimax/alpha-beta search; check consistency
+(a win must have a move to a loss for the opponent, etc.). Use small
+artificial boards only as internal test cases.}
+
+\subsection{Evaluating a Learned Agent (RQ2)}
+\todo{Train an AlphaZero agent with MiniZero on full Surakarta, or use an
+existing one if available. Sample endgame positions; compare the agent's
+value output and chosen move with the database; report accuracy by piece
+count.}
+
+% =====================================================================
+\section{Preliminary Results}
+% =====================================================================
+% BAGIAN TERPENTING. Isi HANYA dengan hasil yang benar-benar Anda
+% jalankan. Jika belum ada hasil, tulis jujur apa yang sudah berjalan.
+
+\todo{What has been implemented (repository link) and how it was tested.}
+
+\begin{table}[t]
+  \centering
+  \caption{Preliminary endgame database results.
+  \todo{fill in with real numbers only}}
+  \label{tab:prelim}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Material & Positions & Win / Draw / Loss (\%) & Longest win & Time \\
+    \midrule
+    1 vs 1 & \todo{} & \todo{} & \todo{} & \todo{} \\
+    2 vs 1 & \todo{} & \todo{} & \todo{} & \todo{} \\
+    2 vs 2 & \todo{} & \todo{} & \todo{} & \todo{} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\todo{Short interpretation: one or two findings that are interesting about
+the game itself.}
+
+% =====================================================================
+\section{Research Plan and Timeline}
+% =====================================================================
+% Rencana JIKA diterima. Termasuk waktu untuk mempelajari codebase lab.
+
+\begin{table}[t]
+  \centering
+  \caption{Planned timeline.}
+  \label{tab:timeline}
+  \begin{tabular}{@{}lp{0.68\textwidth}@{}}
+    \toprule
+    Period & Milestone \\
+    \midrule
+    Months 1--2  & Study MiniZero and the lab's solvers in depth; extend
+                   databases to $m=7$; symmetry reduction. \\
+    Months 3--5  & Push to $m=8$ with compression or external memory;
+                   analyse findings about the game. \\
+    Months 6--8  & Train or obtain a MiniZero Surakarta agent; measure its
+                   endgame accuracy against the databases (RQ2). \\
+    Months 9--12 & Explore using databases to improve the agent (RQ3);
+                   write-up for ACG/CG or IEEE ToG. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Expected Contributions}
+% =====================================================================
+\begin{enumerate}
+  \item Endgame databases for standard $6\times6$ Surakarta with values
+        and distance-to-win, released as open source.
+  \item New facts about the game, such as which material balances are
+        forced wins and the longest forced sequences.
+  \item A ground-truth benchmark for evaluating AlphaZero-style agents in
+        Surakarta endgames.
+\end{enumerate}
+
+% =====================================================================
+%  REFERENCES
+% =====================================================================
+\bibliographystyle{splncs04}
+\bibliography{references}
+
+\end{document}

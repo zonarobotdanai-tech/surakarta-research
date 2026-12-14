@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Tracker</title>
+<link rel="stylesheet" href="/web/app.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">RT</div>
+      <div>
+        <div class="brand-name">Research Tracker</div>
+        <div class="brand-sub">Road to the RLG Lab</div>
+      </div>
+    </div>
+    <nav id="nav">
+      <button data-view="today"><span class="ico">◎</span>Today</button>
+      <button data-view="plan"><span class="ico">☰</span>Plan &amp; To-Do</button>
+      <button data-view="library"><span class="ico">▤</span>Library</button>
+      <button data-view="reader"><span class="ico">❑</span>Reader</button>
+      <button data-view="log"><span class="ico">✎</span>Learning Log</button>
+      <button data-view="check"><span class="ico">✓</span>Weekly Check</button>
+      <button data-view="vocab"><span class="ico">Aa</span>Vocabulary</button>
+      <button data-view="title"><span class="ico">❝</span>Research Title</button>
+    </nav>
+    <div class="side-foot">
+      <div class="hint"><kbd>Ctrl</kbd> + <kbd>T</kbd><br>Select any English text, then press Ctrl+T to translate it into Indonesian.</div>
+      <div id="saveStatus">All changes saved</div>
+    </div>
+  </aside>
+
+  <main id="main">
+    <header id="topbar">
+      <div id="crumb"></div>
+      <div id="chips"></div>
+    </header>
+    <section id="view"></section>
+    <section id="reader" hidden>
+      <div class="reader-head" id="readerHead"></div>
+      <div class="reader-body">
+        <div class="reader-doc">
+          <iframe id="pdfFrame" title="PDF reader"></iframe>
+          <div id="readerEmpty" class="reader-empty"></div>
+        </div>
+        <aside class="reader-side" id="readerSide"></aside>
+      </div>
+    </section>
+  </main>
+</div>
+
+<button id="selBtn" hidden title="Translate selection">Translate <kbd>Ctrl+T</kbd></button>
+<div id="tPop" hidden></div>
+<div id="toast" hidden></div>
+<input type="file" id="fileInput" accept="application/pdf,.pdf" hidden>
+<script src="/web/app.js"></script>
+</body>
+</html>

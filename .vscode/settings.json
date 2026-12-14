@@ -1,0 +1,29 @@
+{
+  // Compile otomatis setiap kali file .tex/.bib disimpan
+  "latex-workshop.latex.autoBuild.run": "onSave",
+
+  // Compiler: Tectonic (mengunduh paket LaTeX otomatis bila dibutuhkan)
+  "latex-workshop.latex.tools": [
+    {
+      "name": "tectonic",
+      "command": "C:\\Users\\Egah\\AppData\\Local\\Programs\\tectonic\\tectonic.exe",
+      "args": ["-X", "compile", "--synctex", "--keep-logs", "%DOCFILE%.tex"],
+      "env": {}
+    }
+  ],
+  "latex-workshop.latex.recipes": [
+    { "name": "Tectonic", "tools": ["tectonic"] }
+  ],
+  "latex-workshop.latex.recipe.default": "first",
+
+  // PDF tampil di tab VS Code di samping editor
+  "latex-workshop.view.pdf.viewer": "tab",
+  "latex-workshop.view.pdf.tab.editorGroup": "right",
+
+  // Jangan munculkan popup untuk setiap warning kecil
+  "latex-workshop.message.warning.show": false,
+
+  // File sementara hasil compile yang boleh dihapus otomatis
+  "latex-workshop.latex.autoClean.run": "never",
+  "latex-workshop.latex.clean.fileTypes": ["*.aux", "*.bbl", "*.blg", "*.log", "*.out", "*.synctex.gz", "*.xdv"]
+}
