@@ -1,0 +1,3 @@
+# Keep line endings right for each OS's launcher
+*.bat text eol=crlf
+*.sh  text eol=lf

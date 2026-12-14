@@ -1,7 +1,13 @@
 """Research Tracker -- a small local app to follow the 3-week learning plan.
 
-Run:  python app.py            (desktop window; Ctrl+T translate works)
-      python app.py --browser  (opens in the default browser; use Alt+T)
+Runs on Windows, Linux and macOS with plain Python 3 (no packages needed).
+
+Run:  python app.py            (desktop window if pywebview is installed,
+                                otherwise the default browser)
+      python app.py --browser  (always open in the default browser; use Alt+T)
+      python app.py --server   (server only, then open the printed URL yourself)
+      python app.py --port N   (use another port; default 8765)
+Launchers: "Research Tracker.bat" (Windows), ./start.sh (Linux/macOS).
 
 Everything stays on this computer except two things:
   * selected text you choose to translate is sent to Google Translate
@@ -320,7 +326,7 @@ def main():
     want_browser = "--browser" in sys.argv or "--server" in sys.argv
     if not want_browser:
         try:
-            import webview  # pywebview: native window (Edge WebView2)
+            import webview  # pywebview: native window (WebView2 on Windows, GTK/Qt on Linux)
             MODE = "app"
             webview.create_window("Research Tracker", url, width=1440, height=920, min_size=(1000, 640))
             # private_mode=False keeps the reader's last page per PDF between sessions

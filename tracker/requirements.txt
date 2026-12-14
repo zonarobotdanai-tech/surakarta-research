@@ -1,0 +1,5 @@
+# Optional. The tracker runs with plain Python 3 and opens in your browser.
+# Install this only if you want the separate desktop window (where Ctrl+T translates):
+#   Windows:  pip install pywebview
+#   Linux:    pip install "pywebview[qt]"   (or use the GTK backend: sudo apt install python3-gi gir1.2-webkit2-4.1)
+pywebview

@@ -1,0 +1,11 @@
+# Desktop-window browser profile (machine-specific cache, cookies)
+tracker/data/webview/
+# Automatic daily backups of state.json
+tracker/data/backups/
+tracker/data/state.tmp
+__pycache__/
+*.pyc
+# LaTeX build files
+proposal/*.aux
+proposal/*.out
+proposal/*.toc

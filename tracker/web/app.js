@@ -149,7 +149,7 @@ function renderChips() {
     ? `Title: <b>${esc(trunc(title, 46))}</b>` : 'Research title: <b>not decided yet</b>'} ✎</span>`;
   h += `<span class="chip ${e >= 0 && e <= 7 ? 'red' : ''}">Email Prof. Wu (7 Jan): <b>${dayWord(e)}</b></span>`;
   h += `<span class="chip">ACG, optional (14 Jan): <b>${dayWord(a)}</b></span>`;
-  if (S.mode !== 'app') h += `<span class="chip warn" title="In a normal browser Ctrl+T opens a new tab. Start the app with 'Research Tracker.bat' to use Ctrl+T.">Browser mode: translate with Alt+T</span>`;
+  if (S.mode !== 'app') h += `<span class="chip warn" title="In a normal browser Ctrl+T opens a new tab. Install pywebview (see README) to get the desktop window, where Ctrl+T works.">Browser mode: translate with Alt+T</span>`;
   $('#chips').innerHTML = h;
 }
 function dayWord(n) { return n > 1 ? `in ${n} days` : n === 1 ? 'tomorrow' : n === 0 ? 'today' : `${-n} days ago`; }
