@@ -54,7 +54,7 @@ Open that address in the phone's browser. The phone has to be on the same Wi-Fi 
 
 ### Translating text
 
-Select English text and press **Ctrl+T** in the desktop window, or **Alt+T** in a normal browser (where Ctrl+T opens a new tab).
+Select English text and press **Space** to translate it; press **Space** again to close the translation. This works in both the desktop window and a normal browser. When nothing is selected, Space scrolls the page as usual. While you are typing in a text field, Space types a space; there, use **Ctrl+T** in the desktop window or **Alt+T** in a browser instead.
 
 ### Optional: desktop window
 

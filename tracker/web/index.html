@@ -19,6 +19,7 @@
     <nav id="nav">
       <button data-view="today"><span class="ico">◎</span>Today</button>
       <button data-view="plan"><span class="ico">☰</span>Plan &amp; To-Do</button>
+      <button data-view="research"><span class="ico">◆</span>Research</button>
       <button data-view="library"><span class="ico">▤</span>Library</button>
       <button data-view="reader"><span class="ico">❑</span>Reader</button>
       <button data-view="log"><span class="ico">✎</span>Learning Log</button>
@@ -27,7 +28,7 @@
       <button data-view="title"><span class="ico">❝</span>Research Title</button>
     </nav>
     <div class="side-foot">
-      <div class="hint"><kbd>Ctrl</kbd> + <kbd>T</kbd><br>Select any English text, then press Ctrl+T to translate it into Indonesian.</div>
+      <div class="hint"><kbd>Space</kbd><br>Select any English text, then press Space to translate it into Indonesian. Press Space again to close.</div>
       <div id="saveStatus">All changes saved</div>
     </div>
   </aside>
@@ -51,7 +52,7 @@
   </main>
 </div>
 
-<button id="selBtn" hidden title="Translate selection">Translate <kbd>Ctrl+T</kbd></button>
+<button id="selBtn" hidden title="Translate selection">Translate <kbd>Space</kbd></button>
 <div id="tPop" hidden></div>
 <div id="toast" hidden></div>
 <input type="file" id="fileInput" accept="application/pdf,.pdf" hidden>

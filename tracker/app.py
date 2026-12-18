@@ -4,7 +4,7 @@ Runs on Windows, Linux and macOS with plain Python 3 (no packages needed).
 
 Run:  python app.py            (desktop window if pywebview is installed,
                                 otherwise the default browser)
-      python app.py --browser  (always open in the default browser; use Alt+T)
+      python app.py --browser  (always open in the default browser)
       python app.py --server   (server only, then open the printed URL yourself)
       python app.py --port N   (use another port; default 8765)
       python app.py --lan      (also reachable from a phone on the same Wi-Fi;

@@ -34,7 +34,7 @@ const STATUS = { todo: 'To read', reading: 'Reading', done: 'Done' };
 const KIND = { paper: 'Paper', book: 'Book', web: 'Web page', code: 'Code', video: 'Video', report: 'Report' };
 const TITLES = {
   today: 'Today', plan: 'Plan & To-Do', library: 'Library', reader: 'Reader', log: 'Learning Log',
-  check: 'Weekly Check', vocab: 'Vocabulary', title: 'Research Title',
+  check: 'Weekly Check', vocab: 'Vocabulary', title: 'Research Title', research: 'Research',
 };
 const LOGF = [
   ['learned', 'What did I learn today?', 'Explain it in your own words, as if to a friend.'],
@@ -79,6 +79,10 @@ function merge(seed, st) {
   st.vocab = st.vocab || [];
   st.titleIdeas = st.titleIdeas || [];
   if (typeof st.finalTitle !== 'string') st.finalTitle = '';
+  st.research = st.research || {};
+  st.research.done = st.research.done || {};
+  st.research.notes = st.research.notes || {};
+  st.research.custom = st.research.custom || [];
   return st;
 }
 
@@ -149,7 +153,6 @@ function renderChips() {
     ? `Title: <b>${esc(trunc(title, 46))}</b>` : 'Research title: <b>not decided yet</b>'} ✎</span>`;
   h += `<span class="chip ${e >= 0 && e <= 7 ? 'red' : ''}">Email Prof. Wu (7 Jan): <b>${dayWord(e)}</b></span>`;
   h += `<span class="chip">ACG, optional (14 Jan): <b>${dayWord(a)}</b></span>`;
-  if (S.mode === 'browser') h += `<span class="chip warn" title="In a normal browser Ctrl+T opens a new tab. Install pywebview (see README) to get the desktop window, where Ctrl+T works.">Browser mode: translate with Alt+T</span>`;
   $('#chips').innerHTML = h;
 }
 function dayWord(n) { return n > 1 ? `in ${n} days` : n === 1 ? 'tomorrow' : n === 0 ? 'today' : `${-n} days ago`; }
@@ -341,12 +344,12 @@ function renderReader() {
     frame.hidden = true; empty.hidden = false;
     const locals = resources().filter(x => S.files.has(x.id));
     $('#readerHead').innerHTML = `<span class="rt">Choose a document</span>`;
-    empty.innerHTML = `<h1>Reader</h1><p class="sub">PDFs on this computer. Select any text and press <kbd>Ctrl</kbd>+<kbd>T</kbd> to translate it.</p>
+    empty.innerHTML = `<h1>Reader</h1><p class="sub">PDFs on this computer. Select any text and press <kbd>Space</kbd> to translate it; press Space again to close.</p>
       ${locals.length ? `<div class="pick-list">${locals.map(x => `<button data-act="read" data-res="${x.id}">${x.wu ? '<span class="wu-tag small">★ Prof. Wu</span> ' : ''}<b>${esc(x.title)}</b><br><span class="small muted">${esc(x.authors)} · ${esc(x.venue)} ${x.year || ''}</span></button>`).join('')}</div>`
         : `<div class="empty">No PDFs yet. Go to the <a href="#/library">Library</a> and download some.</div>`}`;
     $('#readerSide').innerHTML = `<h3>How to read a paper</h3><ol class="guide small">
       <li>First pass (10 min): title, abstract, figures, conclusion.</li>
-      <li>Second pass: introduction and method. Mark every word you do not know and press Ctrl+T.</li>
+      <li>Second pass: introduction and method. Mark every word you do not know and press Space.</li>
       <li>Answer the reading-guide questions in your own words.</li>
       <li>Close the PDF and explain the paper out loud in 2 minutes.</li></ol>`;
     return;
@@ -368,7 +371,7 @@ function renderReader() {
     <h3>My notes</h3>
     <textarea data-act="res-notes" data-res="${r.id}" placeholder="Answer the guide questions in your own words…">${esc(d.notes)}</textarea>
     <h3 style="margin-top:16px">Words saved from this paper (${words.length})</h3>
-    ${words.length ? words.map(v => `<div class="small" style="margin:4px 0"><b>${esc(trunc(v.term, 60))}</b> — ${esc(trunc(v.translation, 80))}</div>`).join('') : '<div class="small muted">Select a word, press Ctrl+T, then “Save to vocabulary”.</div>'}`;
+    ${words.length ? words.map(v => `<div class="small" style="margin:4px 0"><b>${esc(trunc(v.term, 60))}</b> — ${esc(trunc(v.translation, 80))}</div>`).join('') : '<div class="small muted">Select a word, press Space, then “Save to vocabulary”.</div>'}`;
 }
 
 /* ---------- learning log ---------- */
@@ -429,7 +432,7 @@ VIEWS.vocab = () => {
     (!q || `${v.term} ${v.translation} ${v.definition}`.toLowerCase().includes(q)));
   const learning = S.st.vocab.filter(v => !v.mastered);
   return `<h1>Vocabulary</h1>
-    <p class="sub">${S.st.vocab.length} words and phrases · ${S.st.vocab.length - learning.length} mastered. Save words from the Ctrl+T popup, or add them here.</p>
+    <p class="sub">${S.st.vocab.length} words and phrases · ${S.st.vocab.length - learning.length} mastered. Save words from the translate popup, or add them here.</p>
     <div class="grid k2" style="margin-bottom:18px">
       <div class="card"><h3 style="margin-bottom:10px">Practice</h3>${flashHTML(learning)}</div>
       <div class="card"><h3 style="margin-bottom:10px">Add a word</h3>
@@ -469,6 +472,75 @@ function flashHTML(learning) {
       : `<button class="btn primary" data-act="flash-show">Show meaning</button> <button class="btn" data-act="flash-say" data-term="${esc(f.term)}">🔊</button>`}
     <div class="small muted" style="margin-top:10px">Correct in a row: ${f.correct || 0}/3</div>
   </div>`;
+}
+
+/* ---------- research to-do ---------- */
+function rsItems(ph) {
+  const seedItems = ph.groups.flatMap(g => g.items);
+  return [...seedItems, ...S.st.research.custom.filter(c => c.phase === ph.id)];
+}
+function rsItemHTML(it, custom) {
+  const R = S.st.research, done = !!R.done[it.id], note = R.notes[it.id] || '';
+  const learn = it.learn || [], read = it.read || [];
+  return `<div class="task ${done ? 'done' : ''}" data-rs="${esc(it.id)}">
+    <input type="checkbox" data-act="rs-toggle" ${done ? 'checked' : ''} aria-label="Mark as done">
+    <div class="task-main">
+      <div class="task-top"><span class="task-title">${esc(it.text)}</span></div>
+      ${learn.map(x => `<div class="small" style="margin-top:3px">📖 <span class="muted">Pelajari:</span> ${esc(x)}</div>`).join('')}
+      ${read.map(x => `<div class="small" style="margin-top:3px">📄 <span class="muted">Baca:</span> ${esc(x)}</div>`).join('')}
+      <details data-open="rs-${esc(it.id)}" ${S.open.has('rs-' + it.id) ? 'open' : ''}>
+        <summary>Notes${note ? ' ●' : ''}</summary>
+        <textarea data-act="rs-notes" placeholder="Your notes, answers, numbers…">${esc(note)}</textarea>
+        ${custom ? `<div class="row"><button class="btn ghost" data-act="rs-del">Delete item</button></div>` : ''}
+      </details>
+    </div>
+  </div>`;
+}
+VIEWS.research = () => {
+  const R = S.seed.research;
+  if (!R) return '<h1>Research</h1><div class="empty">No research plan in seed.json.</div>';
+  const all = R.phases.flatMap(rsItems);
+  const nd = all.filter(i => S.st.research.done[i.id]).length;
+  const phases = R.phases.map(ph => {
+    const items = rsItems(ph);
+    const d = items.filter(i => S.st.research.done[i.id]).length;
+    const groups = ph.groups.map(g => `${g.name ? `<h3 style="margin:16px 0 8px">${esc(g.name)}</h3>` : ''}
+      <div class="tasks">${g.items.map(i => rsItemHTML(i, false)).join('')}</div>`).join('');
+    const custom = S.st.research.custom.filter(c => c.phase === ph.id);
+    return `<section class="week">
+      <div class="week-head">
+        <div><h2>${esc(ph.name)} <span class="muted small">${esc(ph.when)}</span></h2><p class="week-goal">${esc(ph.goal)}</p></div>
+        <div class="week-prog">${d}/${items.length} done${bar(d, items.length)}</div>
+      </div>
+      ${groups}
+      ${custom.length ? `<h3 style="margin:16px 0 8px">My own items</h3><div class="tasks">${custom.map(i => rsItemHTML(i, true)).join('')}</div>` : ''}
+      <div class="add-task" data-phase="${esc(ph.id)}">
+        <input type="text" placeholder="Add your own item to this phase…" data-f="title" data-enter="rs-add">
+        <button class="btn" data-act="rs-add">Add</button>
+      </div>
+    </section>`;
+  }).join('');
+  return `<h1>Research</h1>
+    <p class="sub"><b>${esc(R.title)}</b><br><span class="muted">${esc(R.titleId)}</span></p>
+    ${R.legend ? `<p class="small muted" style="margin:-6px 0 16px">${esc(R.legend)}</p>` : ''}
+    <div class="grid k2" style="margin-bottom:22px">
+      <div class="card"><h3 style="margin-bottom:8px">Structure: K1 → K2 → K3</h3>
+        ${R.structure.map(([k, n, d, need]) => `<div class="small" style="margin:6px 0"><b>${esc(k)} — ${esc(n)}</b>: ${esc(d)} <span class="muted">(${esc(need)})</span></div>`).join('')}
+      </div>
+      <div class="card"><h3 style="margin-bottom:8px">Overall progress</h3>
+        <div class="value" style="font-size:1.6em;font-weight:700">${nd}/${all.length}</div>${bar(nd, all.length)}
+        <h3 style="margin:12px 0 6px">Reading priority</h3>
+        <ol class="small" style="margin:0;padding-left:20px">${R.priority.map(p => `<li>${esc(p)}</li>`).join('')}</ol>
+      </div>
+    </div>
+    ${phases}`;
+};
+function addRsItem(box) {
+  const inp = $('[data-f="title"]', box);
+  const text = inp.value.trim();
+  if (!text) return inp.focus();
+  S.st.research.custom.push({ id: 'rc-' + uid(), phase: box.dataset.phase, text, learn: [], read: [] });
+  save(); render();
 }
 
 /* ---------- research title ---------- */
@@ -637,6 +709,17 @@ function onClick(e) {
       }
       S.flash = null; save(); render(); break;
     }
+    case 'rs-add': addRsItem(el.closest('.add-task')); break;
+    case 'rs-del': {
+      const id = el.closest('[data-rs]').dataset.rs;
+      const c = S.st.research.custom.find(x => x.id === id);
+      if (c && confirm(`Delete “${c.text}”?`)) {
+        S.st.research.custom = S.st.research.custom.filter(x => x !== c);
+        delete S.st.research.done[id]; delete S.st.research.notes[id];
+        save(); render();
+      }
+      break;
+    }
     case 'add-idea': addIdea(); break;
     case 'idea-fav': { const i = S.st.titleIdeas.find(x => x.id === el.closest('[data-idea]').dataset.idea); if (i) { i.fav = !i.fav; save(); render(); } break; }
     case 'idea-del': { const id = el.closest('[data-idea]').dataset.idea; S.st.titleIdeas = S.st.titleIdeas.filter(x => x.id !== id); save(); render(); break; }
@@ -653,6 +736,11 @@ function onChange(e) {
   const tEl = el.closest('[data-task]');
   const t = tEl && task(tEl.dataset.task);
   switch (act) {
+    case 'rs-toggle': {
+      const id = el.closest('[data-rs]').dataset.rs;
+      if (el.checked) S.st.research.done[id] = todayStr(); else delete S.st.research.done[id];
+      save(); render(); break;
+    }
     case 'toggle': if (t) { t.done = el.checked; t.doneAt = el.checked ? todayStr() : null; save(); render(); } break;
     case 'task-date': if (t && el.value) { t.date = el.value; t.userDate = true; save(); render(); } break;
     case 'res-status': resData(el.dataset.res).status = el.value; save(); if (S.view !== 'reader') render(); break;
@@ -679,6 +767,7 @@ function onInput(e) {
   const t = tEl && task(tEl.dataset.task);
   switch (act) {
     case 'task-notes': if (t) { t.notes = el.value; save(); } break;
+    case 'rs-notes': S.st.research.notes[el.closest('[data-rs]').dataset.rs] = el.value; save(); break;
     case 'res-notes': resData(el.dataset.res).notes = el.value; save(); break;
     case 'log': (S.st.log[el.dataset.date] = S.st.log[el.dataset.date] || {})[el.dataset.field] = el.value; save(); break;
     case 'q-ans': (S.st.quiz[el.dataset.q] = S.st.quiz[el.dataset.q] || {}).answer = el.value; save(); break;
@@ -702,6 +791,7 @@ function onEnter(e) {
   if (a === 'add-task') addTask(e.target.closest('.add-task'));
   if (a === 'add-word') addWord();
   if (a === 'add-idea') addIdea();
+  if (a === 'rs-add') addRsItem(e.target.closest('.add-task'));
 }
 
 async function onFile() {
@@ -714,7 +804,7 @@ async function onFile() {
 }
 
 /* ---------------------------------------------------------------------
-   Translate: select text, then Ctrl+T (desktop app) or Alt+T (browser)
+   Translate: select text, then press Space; Space again closes (Ctrl+T / Alt+T also work)
    --------------------------------------------------------------------- */
 function cleanText(t) {
   return String(t || '')
@@ -738,15 +828,31 @@ function readSelection(w, frame) {
   }
   return { text: cleanText(text), rect };
 }
+function isEditable(el) {
+  return !!el && (el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable ||
+    (el.tagName === 'INPUT' && !/^(button|checkbox|radio|range|submit|reset|file|color)$/i.test(el.type)));
+}
 function onKey(e, w, frame) {
   const k = (e.key || '').toLowerCase();
+  // Space toggles the translate popup: it opens it for the selected text and closes it
+  // when it is already open. Space is left alone while typing in a text field, and when
+  // nothing is selected, so it still types a space and scrolls the page as usual.
+  const space = (e.key === ' ' || e.code === 'Space') && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey;
+  // Ctrl+T (desktop window) and Alt+T (browser) still work, so typing in a field can translate too.
   const ctrlT = k === 't' && (e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey;
   const altT = k === 't' && e.altKey && !e.ctrlKey && !e.metaKey;
+  if (space && !isEditable(w.document.activeElement)) {
+    if (e.repeat) { if (!$('#tPop').hidden) e.preventDefault(); return; }
+    if (!$('#tPop').hidden) { e.preventDefault(); e.stopPropagation(); hidePop(); return; }
+    const sel = readSelection(w, frame);
+    if (sel.text) { e.preventDefault(); e.stopPropagation(); showTranslate(sel); }
+    return;
+  }
   if (ctrlT || altT) {
     e.preventDefault(); e.stopPropagation();
     const sel = readSelection(w, frame);
     if (sel.text) showTranslate(sel);
-    else toast('Select some English text first, then press Ctrl+T.');
+    else toast('Select some English text first, then press Space.');
     return;
   }
   if (k === 'escape') { hidePop(); hideSelBtn(); }
@@ -784,7 +890,7 @@ async function showTranslate(sel) {
   const single = /^[A-Za-z][A-Za-z'\-]{0,39}$/.test(text);
   S.pop = { text, translation: '', dict: null };
   const pop = $('#tPop');
-  pop.innerHTML = `<div class="tp-head"><span>English → Indonesian</span><button class="tp-close" data-act="pop-close" title="Close (Esc)">×</button></div>
+  pop.innerHTML = `<div class="tp-head"><span>English → Indonesian</span><button class="tp-close" data-act="pop-close" title="Close (Space or Esc)">×</button></div>
     <div class="tp-src">${esc(trunc(text, 700))}</div>
     <div class="tp-out" id="tpOut"><span class="muted">Translating…</span></div>
     <div id="tpDict"></div>

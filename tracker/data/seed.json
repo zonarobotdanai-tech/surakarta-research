@@ -23,11 +23,26 @@
       "end": "2026-12-20",
       "goal": "Understand game-search theory and the Surakarta rules, and have a correct implementation of the rules.",
       "questions": [
-        {"id": "w1q1", "text": "What is the difference between minimax and alpha-beta? Why does alpha-beta give the same value?"},
-        {"id": "w1q2", "text": "Using a drawing: when is a loop capture legal, and when is it not?"},
-        {"id": "w1q3", "text": "How do you know your move generator is correct?"},
-        {"id": "w1q4", "text": "Why can the full 6x6 game not be solved? Where does the number 7.6 × 10^16 come from?"},
-        {"id": "w1q5", "text": "What is an endgame database, and what is it used for?"}
+        {
+          "id": "w1q1",
+          "text": "What is the difference between minimax and alpha-beta? Why does alpha-beta give the same value?"
+        },
+        {
+          "id": "w1q2",
+          "text": "Using a drawing: when is a loop capture legal, and when is it not?"
+        },
+        {
+          "id": "w1q3",
+          "text": "How do you know your move generator is correct?"
+        },
+        {
+          "id": "w1q4",
+          "text": "Why can the full 6x6 game not be solved? Where does the number 7.6 × 10^16 come from?"
+        },
+        {
+          "id": "w1q5",
+          "text": "What is an endgame database, and what is it used for?"
+        }
       ]
     },
     {
@@ -38,11 +53,26 @@
       "end": "2026-12-27",
       "goal": "Understand and build endgame databases, starting from the fewest pieces.",
       "questions": [
-        {"id": "w2q1", "text": "Explain retrograde analysis on your small hand-worked board, step by step."},
-        {"id": "w2q2", "text": "Why are databases built from the fewest pieces upward?"},
-        {"id": "w2q3", "text": "How do draws by repetition appear in your algorithm?"},
-        {"id": "w2q4", "text": "How do you prove that your database is correct?"},
-        {"id": "w2q5", "text": "What is distance-to-win, and why does it matter?"}
+        {
+          "id": "w2q1",
+          "text": "Explain retrograde analysis on your small hand-worked board, step by step."
+        },
+        {
+          "id": "w2q2",
+          "text": "Why are databases built from the fewest pieces upward?"
+        },
+        {
+          "id": "w2q3",
+          "text": "How do draws by repetition appear in your algorithm?"
+        },
+        {
+          "id": "w2q4",
+          "text": "How do you prove that your database is correct?"
+        },
+        {
+          "id": "w2q5",
+          "text": "What is distance-to-win, and why does it matter?"
+        }
       ]
     },
     {
@@ -53,12 +83,30 @@
       "end": "2027-01-03",
       "goal": "Understand how your work connects to Prof. Wu's research, finish the proposal, and be ready to be questioned.",
       "questions": [
-        {"id": "w3q1", "text": "Explain the four steps of MCTS and the role of the neural network in AlphaZero."},
-        {"id": "w3q2", "text": "What is the difference between AlphaZero and MuZero?"},
-        {"id": "w3q3", "text": "How can your database be used to evaluate a MiniZero agent?"},
-        {"id": "w3q4", "text": "How does your proposal relate to Prof. Wu's research? Name specific papers."},
-        {"id": "w3q5", "text": "What are the weaknesses or limitations of your research?"},
-        {"id": "w3q6", "text": "If you are accepted as an RA, what would you do in the first month?"}
+        {
+          "id": "w3q1",
+          "text": "Explain the four steps of MCTS and the role of the neural network in AlphaZero."
+        },
+        {
+          "id": "w3q2",
+          "text": "What is the difference between AlphaZero and MuZero?"
+        },
+        {
+          "id": "w3q3",
+          "text": "How can your database be used to evaluate a MiniZero agent?"
+        },
+        {
+          "id": "w3q4",
+          "text": "How does your proposal relate to Prof. Wu's research? Name specific papers."
+        },
+        {
+          "id": "w3q5",
+          "text": "What are the weaknesses or limitations of your research?"
+        },
+        {
+          "id": "w3q6",
+          "text": "If you are accepted as an RA, what would you do in the first month?"
+        }
       ]
     },
     {
@@ -72,411 +120,2348 @@
     }
   ],
   "tasks": [
-    {"id": "t-1214-rules", "week": "w1", "date": "2026-12-14", "type": "learn",
-     "title": "Learn the exact Surakarta rules",
-     "details": "Normal moves, captures along the circuits (loops), end-of-game and draw rules. Play 3–5 games on a paper board, alone or with a friend. Write down every rule question you cannot answer yet.",
-     "output": "Written rule notes + list of open rule questions",
-     "resources": ["wiki-surakarta", "winands-sia"]},
-    {"id": "t-1215-minimax", "week": "w1", "date": "2026-12-15", "type": "learn",
-     "title": "Game trees, minimax and alpha-beta",
-     "details": "Read the AIMA chapter 'Adversarial Search and Games'. Solve minimax and alpha-beta on a small tree by hand, on paper.",
-     "output": "A hand-worked minimax / alpha-beta example",
-     "resources": ["aima"]},
-    {"id": "t-1216-board", "week": "w1", "date": "2026-12-16", "type": "build",
-     "title": "Board representation and normal-move generator",
-     "details": "First learn how to write unit tests (pytest). Then implement the board and the normal (non-capturing) moves, with tests.",
-     "output": "Code for normal moves + tests",
-     "resources": ["pytest"]},
-    {"id": "t-1217-loops", "week": "w1", "date": "2026-12-17", "type": "build",
-     "title": "Loop captures",
-     "details": "Draw both circuits (inner and outer) on paper and trace several captures by hand. Then implement capture moves and turn your hand examples into tests.",
-     "output": "Capture generator + tests from hand examples",
-     "resources": ["wiki-surakarta"]},
-    {"id": "t-1218-perft", "week": "w1", "date": "2026-12-18", "type": "build",
-     "title": "Verify the move generator with perft and random games",
-     "details": "Learn perft (counting legal moves per depth) as a way to check a move generator. Implement perft and play thousands of random games without a crash.",
-     "output": "Perft numbers + random-game report",
-     "resources": ["cpw-perft"]},
-    {"id": "t-1219-tablebase", "week": "w1", "date": "2026-12-19", "type": "learn",
-     "title": "Endgame databases and counting positions",
-     "details": "Read Wikipedia 'Endgame tablebase' and 'Retrograde analysis', then Thompson (1986) at overview level. Learn C(n,k) and recompute by yourself why there are about 270 million positions with at most 6 pieces.",
-     "output": "Your own state-space calculation",
-     "resources": ["wiki-tablebase", "wiki-retrograde", "cpw-tablebases", "thompson-1986"]},
-    {"id": "t-1220-section1", "week": "w1", "date": "2026-12-20", "type": "explain",
-     "title": "Draft proposal Section 1 + literature check",
-     "details": "Write the rules and your motivation in your own words. Check whether a Surakarta endgame database already exists (Olympiad reports, ICGA Journal). Keep collecting research-title ideas.",
-     "output": "Draft of Section 1, literature notes",
-     "resources": ["athenan-2025", "athenan-2024", "winands-sia"]},
-    {"id": "t-1220-check", "week": "w1", "date": "2026-12-20", "type": "milestone",
-     "title": "Week 1 oral check",
-     "details": "Record a 10-minute video explaining this week's material. Answer the Week 1 questions without notes (see 'Weekly Check').",
-     "output": "Video + Week 1 check completed",
-     "resources": []},
-
-    {"id": "t-1221-retro-hand", "week": "w2", "date": "2026-12-21", "type": "learn",
-     "title": "Retrograde analysis by hand",
-     "details": "Take a tiny artificial board (e.g. 3x3, one piece each) and label win / loss / draw by hand, from the final positions backwards. Read Romein & Bal (2003).",
-     "output": "A hand-worked retrograde example",
-     "resources": ["cpw-retro", "romein-awari"]},
-    {"id": "t-1222-index", "week": "w2", "date": "2026-12-22", "type": "build",
-     "title": "Position indexing",
-     "details": "Learn the combinatorial number system (a way to give every position a unique number). Implement index → position and position → index, with round-trip tests.",
-     "output": "Index functions + tests",
-     "resources": ["wiki-combinatorial"]},
-    {"id": "t-1223-firstdb", "week": "w2", "date": "2026-12-23", "type": "build",
-     "title": "First databases: 1 vs 1 and 2 vs 1 on 6x6",
-     "details": "Start with the simplest version that you fully understand (repeat forward sweeps until nothing changes). Optimise later.",
-     "output": "First endgame databases",
-     "resources": ["cpw-retro"]},
-    {"id": "t-1224-verify", "week": "w2", "date": "2026-12-24", "type": "build",
-     "title": "Verify the database against alpha-beta (light day)",
-     "details": "Christmas: keep the target light. For random positions, compare the database value with a plain alpha-beta search. In your learning log: which bugs did you find, and why did they happen?",
-     "output": "Verification report",
-     "resources": ["aima"]},
-    {"id": "t-1225-rest", "week": "w2", "date": "2026-12-25", "type": "explain",
-     "title": "Holiday: rest or catch up",
-     "details": "Optional. Catch up on unfinished tasks or reread your notes.",
-     "output": "—",
-     "resources": []},
-    {"id": "t-1226-extend", "week": "w2", "date": "2026-12-26", "type": "build",
-     "title": "Extend to 2 vs 2, then up to 5–6 pieces in total",
-     "details": "Grow the databases as far as time and memory allow. Record running time and memory for each step.",
-     "output": "Table of real results",
-     "resources": []},
-    {"id": "t-1227-analyse", "week": "w2", "date": "2026-12-27", "type": "explain",
-     "title": "Analyse results + draft proposal Sections 4–5",
-     "details": "Which material balances are wins? What is the longest forced win? Write the Method and Preliminary Results sections.",
-     "output": "Draft Sections 4–5",
-     "resources": []},
-    {"id": "t-1227-check", "week": "w2", "date": "2026-12-27", "type": "milestone",
-     "title": "Week 2 oral check",
-     "details": "Record a 10-minute video. Answer the Week 2 questions without notes.",
-     "output": "Video + Week 2 check completed",
-     "resources": []},
-
-    {"id": "t-1228-mcts", "week": "w3", "date": "2026-12-28", "type": "learn",
-     "title": "MCTS and AlphaZero",
-     "details": "Read the Monte Carlo Tree Search section in Sutton & Barto, then simulate 2–3 MCTS iterations on paper. Read the AlphaZero paper.",
-     "output": "Notes on MCTS + AlphaZero",
-     "resources": ["sutton-barto", "silver-alphazero", "browne-mcts"]},
-    {"id": "t-1229-minizero", "week": "w3", "date": "2026-12-29", "type": "learn",
-     "title": "MiniZero: paper and codebase",
-     "details": "Read the MiniZero paper, then open the MiniZero GitHub repository. Understand the flow: where is a game environment defined, and how does training run? Running it is not required.",
-     "output": "Your own diagram of the MiniZero flow",
-     "resources": ["wu-minizero", "minizero-github"]},
-    {"id": "t-1230-gsoft", "week": "w3", "date": "2026-12-30", "type": "build",
-     "title": "Game Solving with Online Fine-Tuning + figures",
-     "details": "Read the NeurIPS 2023 paper. Guiding question: how does it relate to your database? Then make the board figure and the result charts.",
-     "output": "Reading notes + figures and charts",
-     "resources": ["wu-gsoft", "wu-killall-seki", "wu-pcn"]},
-    {"id": "t-1231-acg", "week": "w3", "date": "2026-12-31", "type": "milestone",
-     "title": "ACG checkpoint: go / no-go",
-     "details": "Go only if the database is verified and there is at least one interesting finding about the game. Otherwise focus fully on the proposal.",
-     "output": "Decision written in your learning log",
-     "resources": []},
-    {"id": "t-1231-related", "week": "w3", "date": "2026-12-31", "type": "explain",
-     "title": "Write Section 2 (Related Work) in your own words",
-     "details": "For each paper: one sentence on what it does, one sentence on how it relates to your proposal.",
-     "output": "Draft Section 2",
-     "resources": ["wu-gsoft", "wu-minizero", "wu-killall-seki", "wu-strength", "wu-wallzero"]},
-    {"id": "t-0101-title", "week": "w3", "date": "2027-01-01", "type": "explain",
-     "title": "Decide the research title",
-     "details": "Now that the learning phase is done, choose the title from your 'Research Title' ideas. A good title names the game and the core method or question.",
-     "output": "Final research title",
-     "resources": []},
-    {"id": "t-0101-finish", "week": "w3", "date": "2027-01-01", "type": "explain",
-     "title": "Complete abstract, research questions and timeline",
-     "details": "New Year: keep the target light. Remove all TODO markers from the proposal.",
-     "output": "Complete proposal draft",
-     "resources": []},
-    {"id": "t-0102-package", "week": "w3", "date": "2027-01-02", "type": "project",
-     "title": "GitHub, CV and email draft",
-     "details": "Clean up the GitHub repository (README, how to run, results). Prepare your CV. Draft the email to Prof. Wu.",
-     "output": "Repository + CV + email draft",
-     "resources": []},
-    {"id": "t-0103-mock", "week": "w3", "date": "2027-01-03", "type": "milestone",
-     "title": "Mock presentation + Week 3 oral check",
-     "details": "Present the proposal for 10 minutes to a friend or colleague and ask them to question you as hard as possible, like Dr. Lien did. Write down every question you could not answer.",
-     "output": "List of questions you could not answer yet",
-     "resources": []},
-
-    {"id": "t-0104-fix", "week": "w4", "date": "2027-01-04", "type": "project",
-     "title": "Fix weak answers and reread the proposal (4–6 Jan)",
-     "details": "Improve the answers that were weak in the mock presentation. Check every reference marked 'TODO verify'.",
-     "output": "Final proposal PDF",
-     "resources": []},
-    {"id": "t-0107-email", "week": "w4", "date": "2027-01-07", "type": "milestone",
-     "title": "Send the email to Prof. Wu",
-     "details": "Attach the proposal (PDF) and CV, include the GitHub link and one specific technical question about his work. Mention RA as the main goal and Master/PhD as the longer-term goal.",
-     "output": "Email sent",
-     "resources": ["rlg-lab", "wu-home"]},
-    {"id": "t-0114-acg", "week": "w4", "date": "2027-01-14", "type": "milestone",
-     "title": "ACG 2027 submission (only if checkpoint = go)",
-     "details": "Up to 12 pages, LNCS format, submitted via EasyChair. Official deadline: 15 January 2027, 23:59 AoE.",
-     "output": "Paper submitted (optional)",
-     "resources": []}
+    {
+      "id": "t-1214-rules",
+      "week": "w1",
+      "date": "2026-12-14",
+      "type": "learn",
+      "title": "Learn the exact Surakarta rules",
+      "details": "Normal moves, captures along the circuits (loops), end-of-game and draw rules. Play 3–5 games on a paper board, alone or with a friend. Write down every rule question you cannot answer yet.",
+      "output": "Written rule notes + list of open rule questions",
+      "resources": [
+        "wiki-surakarta",
+        "winands-sia"
+      ]
+    },
+    {
+      "id": "t-1215-minimax",
+      "week": "w1",
+      "date": "2026-12-15",
+      "type": "learn",
+      "title": "Game trees, minimax and alpha-beta",
+      "details": "Read the AIMA chapter 'Adversarial Search and Games'. Solve minimax and alpha-beta on a small tree by hand, on paper.",
+      "output": "A hand-worked minimax / alpha-beta example",
+      "resources": [
+        "aima"
+      ]
+    },
+    {
+      "id": "t-1216-board",
+      "week": "w1",
+      "date": "2026-12-16",
+      "type": "build",
+      "title": "Board representation and normal-move generator",
+      "details": "First learn how to write unit tests (pytest). Then implement the board and the normal (non-capturing) moves, with tests.",
+      "output": "Code for normal moves + tests",
+      "resources": [
+        "pytest"
+      ]
+    },
+    {
+      "id": "t-1217-loops",
+      "week": "w1",
+      "date": "2026-12-17",
+      "type": "build",
+      "title": "Loop captures",
+      "details": "Draw both circuits (inner and outer) on paper and trace several captures by hand. Then implement capture moves and turn your hand examples into tests.",
+      "output": "Capture generator + tests from hand examples",
+      "resources": [
+        "wiki-surakarta"
+      ]
+    },
+    {
+      "id": "t-1218-perft",
+      "week": "w1",
+      "date": "2026-12-18",
+      "type": "build",
+      "title": "Verify the move generator with perft and random games",
+      "details": "Learn perft (counting legal moves per depth) as a way to check a move generator. Implement perft and play thousands of random games without a crash.",
+      "output": "Perft numbers + random-game report",
+      "resources": [
+        "cpw-perft"
+      ]
+    },
+    {
+      "id": "t-1219-tablebase",
+      "week": "w1",
+      "date": "2026-12-19",
+      "type": "learn",
+      "title": "Endgame databases and counting positions",
+      "details": "Read Wikipedia 'Endgame tablebase' and 'Retrograde analysis', then Thompson (1986) at overview level. Learn C(n,k) and recompute by yourself why there are about 270 million positions with at most 6 pieces.",
+      "output": "Your own state-space calculation",
+      "resources": [
+        "wiki-tablebase",
+        "wiki-retrograde",
+        "cpw-tablebases",
+        "thompson-1986"
+      ]
+    },
+    {
+      "id": "t-1220-section1",
+      "week": "w1",
+      "date": "2026-12-20",
+      "type": "explain",
+      "title": "Draft proposal Section 1 + literature check",
+      "details": "Write the rules and your motivation in your own words. Check whether a Surakarta endgame database already exists (Olympiad reports, ICGA Journal). Keep collecting research-title ideas.",
+      "output": "Draft of Section 1, literature notes",
+      "resources": [
+        "athenan-2025",
+        "athenan-2024",
+        "winands-sia"
+      ]
+    },
+    {
+      "id": "t-1220-check",
+      "week": "w1",
+      "date": "2026-12-20",
+      "type": "milestone",
+      "title": "Week 1 oral check",
+      "details": "Record a 10-minute video explaining this week's material. Answer the Week 1 questions without notes (see 'Weekly Check').",
+      "output": "Video + Week 1 check completed",
+      "resources": []
+    },
+    {
+      "id": "t-1221-retro-hand",
+      "week": "w2",
+      "date": "2026-12-21",
+      "type": "learn",
+      "title": "Retrograde analysis by hand",
+      "details": "Take a tiny artificial board (e.g. 3x3, one piece each) and label win / loss / draw by hand, from the final positions backwards. Read Romein & Bal (2003).",
+      "output": "A hand-worked retrograde example",
+      "resources": [
+        "cpw-retro",
+        "romein-awari"
+      ]
+    },
+    {
+      "id": "t-1222-index",
+      "week": "w2",
+      "date": "2026-12-22",
+      "type": "build",
+      "title": "Position indexing",
+      "details": "Learn the combinatorial number system (a way to give every position a unique number). Implement index → position and position → index, with round-trip tests.",
+      "output": "Index functions + tests",
+      "resources": [
+        "wiki-combinatorial"
+      ]
+    },
+    {
+      "id": "t-1223-firstdb",
+      "week": "w2",
+      "date": "2026-12-23",
+      "type": "build",
+      "title": "First databases: 1 vs 1 and 2 vs 1 on 6x6",
+      "details": "Start with the simplest version that you fully understand (repeat forward sweeps until nothing changes). Optimise later.",
+      "output": "First endgame databases",
+      "resources": [
+        "cpw-retro"
+      ]
+    },
+    {
+      "id": "t-1224-verify",
+      "week": "w2",
+      "date": "2026-12-24",
+      "type": "build",
+      "title": "Verify the database against alpha-beta (light day)",
+      "details": "Christmas: keep the target light. For random positions, compare the database value with a plain alpha-beta search. In your learning log: which bugs did you find, and why did they happen?",
+      "output": "Verification report",
+      "resources": [
+        "aima"
+      ]
+    },
+    {
+      "id": "t-1225-rest",
+      "week": "w2",
+      "date": "2026-12-25",
+      "type": "explain",
+      "title": "Holiday: rest or catch up",
+      "details": "Optional. Catch up on unfinished tasks or reread your notes.",
+      "output": "—",
+      "resources": []
+    },
+    {
+      "id": "t-1226-extend",
+      "week": "w2",
+      "date": "2026-12-26",
+      "type": "build",
+      "title": "Extend to 2 vs 2, then up to 5–6 pieces in total",
+      "details": "Grow the databases as far as time and memory allow. Record running time and memory for each step.",
+      "output": "Table of real results",
+      "resources": []
+    },
+    {
+      "id": "t-1227-analyse",
+      "week": "w2",
+      "date": "2026-12-27",
+      "type": "explain",
+      "title": "Analyse results + draft proposal Sections 4–5",
+      "details": "Which material balances are wins? What is the longest forced win? Write the Method and Preliminary Results sections.",
+      "output": "Draft Sections 4–5",
+      "resources": []
+    },
+    {
+      "id": "t-1227-check",
+      "week": "w2",
+      "date": "2026-12-27",
+      "type": "milestone",
+      "title": "Week 2 oral check",
+      "details": "Record a 10-minute video. Answer the Week 2 questions without notes.",
+      "output": "Video + Week 2 check completed",
+      "resources": []
+    },
+    {
+      "id": "t-1228-mcts",
+      "week": "w3",
+      "date": "2026-12-28",
+      "type": "learn",
+      "title": "MCTS and AlphaZero",
+      "details": "Read the Monte Carlo Tree Search section in Sutton & Barto, then simulate 2–3 MCTS iterations on paper. Read the AlphaZero paper.",
+      "output": "Notes on MCTS + AlphaZero",
+      "resources": [
+        "sutton-barto",
+        "silver-alphazero",
+        "browne-mcts"
+      ]
+    },
+    {
+      "id": "t-1229-minizero",
+      "week": "w3",
+      "date": "2026-12-29",
+      "type": "learn",
+      "title": "MiniZero: paper and codebase",
+      "details": "Read the MiniZero paper, then open the MiniZero GitHub repository. Understand the flow: where is a game environment defined, and how does training run? Running it is not required.",
+      "output": "Your own diagram of the MiniZero flow",
+      "resources": [
+        "wu-minizero",
+        "minizero-github"
+      ]
+    },
+    {
+      "id": "t-1230-gsoft",
+      "week": "w3",
+      "date": "2026-12-30",
+      "type": "build",
+      "title": "Game Solving with Online Fine-Tuning + figures",
+      "details": "Read the NeurIPS 2023 paper. Guiding question: how does it relate to your database? Then make the board figure and the result charts.",
+      "output": "Reading notes + figures and charts",
+      "resources": [
+        "wu-gsoft",
+        "wu-killall-seki",
+        "wu-pcn"
+      ]
+    },
+    {
+      "id": "t-1231-acg",
+      "week": "w3",
+      "date": "2026-12-31",
+      "type": "milestone",
+      "title": "ACG checkpoint: go / no-go",
+      "details": "Go only if the database is verified and there is at least one interesting finding about the game. Otherwise focus fully on the proposal.",
+      "output": "Decision written in your learning log",
+      "resources": []
+    },
+    {
+      "id": "t-1231-related",
+      "week": "w3",
+      "date": "2026-12-31",
+      "type": "explain",
+      "title": "Write Section 2 (Related Work) in your own words",
+      "details": "For each paper: one sentence on what it does, one sentence on how it relates to your proposal.",
+      "output": "Draft Section 2",
+      "resources": [
+        "wu-gsoft",
+        "wu-minizero",
+        "wu-killall-seki",
+        "wu-strength",
+        "wu-wallzero"
+      ]
+    },
+    {
+      "id": "t-0101-title",
+      "week": "w3",
+      "date": "2027-01-01",
+      "type": "explain",
+      "title": "Decide the research title",
+      "details": "Now that the learning phase is done, choose the title from your 'Research Title' ideas. A good title names the game and the core method or question.",
+      "output": "Final research title",
+      "resources": []
+    },
+    {
+      "id": "t-0101-finish",
+      "week": "w3",
+      "date": "2027-01-01",
+      "type": "explain",
+      "title": "Complete abstract, research questions and timeline",
+      "details": "New Year: keep the target light. Remove all TODO markers from the proposal.",
+      "output": "Complete proposal draft",
+      "resources": []
+    },
+    {
+      "id": "t-0102-package",
+      "week": "w3",
+      "date": "2027-01-02",
+      "type": "project",
+      "title": "GitHub, CV and email draft",
+      "details": "Clean up the GitHub repository (README, how to run, results). Prepare your CV. Draft the email to Prof. Wu.",
+      "output": "Repository + CV + email draft",
+      "resources": []
+    },
+    {
+      "id": "t-0103-mock",
+      "week": "w3",
+      "date": "2027-01-03",
+      "type": "milestone",
+      "title": "Mock presentation + Week 3 oral check",
+      "details": "Present the proposal for 10 minutes to a friend or colleague and ask them to question you as hard as possible, like Dr. Lien did. Write down every question you could not answer.",
+      "output": "List of questions you could not answer yet",
+      "resources": []
+    },
+    {
+      "id": "t-0104-fix",
+      "week": "w4",
+      "date": "2027-01-04",
+      "type": "project",
+      "title": "Fix weak answers and reread the proposal (4–6 Jan)",
+      "details": "Improve the answers that were weak in the mock presentation. Check every reference marked 'TODO verify'.",
+      "output": "Final proposal PDF",
+      "resources": []
+    },
+    {
+      "id": "t-0107-email",
+      "week": "w4",
+      "date": "2027-01-07",
+      "type": "milestone",
+      "title": "Send the email to Prof. Wu",
+      "details": "Attach the proposal (PDF) and CV, include the GitHub link and one specific technical question about his work. Mention RA as the main goal and Master/PhD as the longer-term goal.",
+      "output": "Email sent",
+      "resources": [
+        "rlg-lab",
+        "wu-home"
+      ]
+    },
+    {
+      "id": "t-0114-acg",
+      "week": "w4",
+      "date": "2027-01-14",
+      "type": "milestone",
+      "title": "ACG 2027 submission (only if checkpoint = go)",
+      "details": "Up to 12 pages, LNCS format, submitted via EasyChair. Official deadline: 15 January 2027, 23:59 AoE.",
+      "output": "Paper submitted (optional)",
+      "resources": []
+    }
   ],
   "categories": [
-    {"id": "wu", "name": "Prof. Wu's papers"},
-    {"id": "solve", "name": "Endgame databases & game solving"},
-    {"id": "sura", "name": "Surakarta"},
-    {"id": "found", "name": "Foundations: search & RL"},
-    {"id": "code", "name": "Code, frameworks & tools"}
+    {
+      "id": "wu",
+      "name": "Prof. Wu's papers"
+    },
+    {
+      "id": "solve",
+      "name": "Endgame databases & game solving"
+    },
+    {
+      "id": "sura",
+      "name": "Surakarta"
+    },
+    {
+      "id": "found",
+      "name": "Foundations: search & RL"
+    },
+    {
+      "id": "code",
+      "name": "Code, frameworks & tools"
+    }
   ],
   "resources": [
-    {"id": "wu-minizero", "cat": "wu", "kind": "paper", "priority": "core", "wu": true,
-     "title": "MiniZero: Comparative Analysis of AlphaZero and MuZero on Go, Othello, and Atari Games",
-     "authors": "Ti-Rong Wu, Hung Guei, Pei-Chiun Peng, Po-Wei Huang, et al.", "venue": "IEEE Transactions on Games", "year": 2025,
-     "why": "The framework built by his lab. Almost all of his recent work runs on it, and RQ2 of your proposal would use it.",
-     "pdf": "https://arxiv.org/pdf/2310.11305", "url": "https://arxiv.org/abs/2310.11305",
-     "guide": ["Which four algorithms does MiniZero support?", "How do AlphaZero and MuZero differ in the way they plan?", "Which games were used, and why these games?", "Which result surprised you the most?"]},
-    {"id": "wu-gsoft", "cat": "wu", "kind": "paper", "priority": "core", "wu": true,
-     "title": "Game Solving with Online Fine-Tuning",
-     "authors": "Ti-Rong Wu, Hung Guei, Ting Han Wei, et al.", "venue": "NeurIPS", "year": 2023,
-     "why": "Learning-aided game solving: the closest of his papers to your endgame-database topic.",
-     "pdf": "https://arxiv.org/pdf/2311.07178", "url": "https://arxiv.org/abs/2311.07178",
-     "guide": ["What does it mean to 'solve' a game or position?", "What role does the neural network play inside the solver?", "Why fine-tune the network online, during solving?", "Could an endgame database help a solver like this? How?"]},
-    {"id": "wu-pcn", "cat": "wu", "kind": "paper", "priority": "core", "wu": true,
-     "title": "AlphaZero-based Proof Cost Network to Aid Game Solving",
-     "authors": "Ti-Rong Wu, Chung-Chin Shih, Ting Han Wei, et al.", "venue": "ICLR", "year": 2022,
-     "why": "Shows how an AlphaZero-style network can guide a proof search. Background for the NeurIPS 2023 paper.",
-     "pdf": null, "url": "https://openreview.net/forum?id=nKWjE4QF1hB", "manual": true,
-     "guide": ["What is a 'proof cost', and why is it a better target than win rate for solving?", "How is the network trained?", "How much faster does solving become?"]},
-    {"id": "wu-killall-seki", "cat": "wu", "kind": "paper", "priority": "core", "wu": true,
-     "title": "Solving 7x7 Killall-Go with Seki Database",
-     "authors": "Yun-Jui Tsai, Ting Han Wei, et al., Ti-Rong Wu", "venue": "Computers and Games (LNCS 15550)", "year": 2025,
-     "why": "A database built to support solving a game: the idea closest in spirit to your Surakarta endgame databases.",
-     "pdf": "https://arxiv.org/pdf/2411.05565", "url": "https://arxiv.org/abs/2411.05565",
-     "guide": ["What is seki, and why does it make solving hard?", "What exactly is stored in the database?", "How is the database used during search?", "What could you reuse for Surakarta?"]},
-    {"id": "wu-goal", "cat": "wu", "kind": "paper", "priority": "rec", "wu": true,
-     "title": "A Novel Approach to Solving Goal-Achieving Problems for Board Games",
-     "authors": "Chung-Chin Shih, Ti-Rong Wu, Ting Han Wei, I-Chen Wu", "venue": "AAAI", "year": 2022,
-     "why": "Introduces relevance-zone based search for solving, a core technique of his solving work.",
-     "pdf": "https://arxiv.org/pdf/2112.02563", "url": "https://arxiv.org/abs/2112.02563",
-     "guide": ["What is a relevance zone?", "Why does it reduce the search?"]},
-    {"id": "wu-rz-reduction", "cat": "wu", "kind": "paper", "priority": "opt", "wu": true,
-     "title": "Relevance-Zone Reduction in Game Solving",
-     "authors": "Chi-Huang Lin, Ting Han Wei, et al., Ti-Rong Wu", "venue": "Advances in Computer Games (to appear)", "year": 2025,
-     "why": "Recent solving work published at ACG, the conference you are considering.",
-     "pdf": "https://arxiv.org/pdf/2510.00689", "url": "https://arxiv.org/abs/2510.00689", "guide": []},
-    {"id": "wu-lifedeath", "cat": "wu", "kind": "paper", "priority": "opt", "wu": true,
-     "title": "A Study of Solving Life-and-Death Problems in Go Using Relevance-Zone Based Solvers",
-     "authors": "Chung-Chin Shih, Ti-Rong Wu, Ting Han Wei, et al.", "venue": "IEEE Transactions on Games", "year": 2026,
-     "why": "Applies his solvers to real Go problems; a good example of a careful solving study.",
-     "pdf": "https://arxiv.org/pdf/2512.21365", "url": "https://arxiv.org/abs/2512.21365", "guide": []},
-    {"id": "wu-strength", "cat": "wu", "kind": "paper", "priority": "rec", "wu": true,
-     "title": "Strength Estimation and Human-Like Strength Adjustment in Games",
-     "authors": "Chun Jung Chen, Chung-Chin Shih, Ti-Rong Wu", "venue": "ICLR", "year": 2025,
-     "why": "Human-like, adjustable-strength agents; relevant if you later build a Surakarta opponent for humans (e.g. with the robot).",
-     "pdf": "https://arxiv.org/pdf/2502.17109", "url": "https://arxiv.org/abs/2502.17109",
-     "guide": ["How is playing strength estimated from games?", "How is the agent's strength adjusted while staying human-like?"]},
-    {"id": "wu-wallzero", "cat": "wu", "kind": "paper", "priority": "rec", "wu": true,
-     "title": "WallZero: Mastering the Game of WallGo with Strategic Analysis",
-     "authors": "Chen, Arjonilla, Wu, Wu", "venue": "Computers and Games (to appear)", "year": 2026,
-     "why": "His group's template for 'take a game, build a strong agent, analyse the game itself' — very close to your project's shape.",
-     "pdf": "https://arxiv.org/pdf/2606.17847", "url": "https://arxiv.org/abs/2606.17847",
-     "guide": ["What did they learn about the game itself (fairness, first-player advantage)?", "How is the paper structured? Could your paper follow the same structure?"]},
-    {"id": "wu-demystify", "cat": "wu", "kind": "paper", "priority": "rec", "wu": true,
-     "title": "Demystifying MuZero Planning: Interpreting the Learned Model",
-     "authors": "Hung Guei, Yan-Ru Ju, Wei-Yu Chen, Ti-Rong Wu", "venue": "IEEE Transactions on Artificial Intelligence", "year": 2026,
-     "why": "Studies what a learned model really knows — related to your RQ2 (checking a learned agent against ground truth).",
-     "pdf": "https://arxiv.org/pdf/2411.04580", "url": "https://arxiv.org/abs/2411.04580", "guide": []},
-    {"id": "wu-optionzero", "cat": "wu", "kind": "paper", "priority": "opt", "wu": true,
-     "title": "OptionZero: Planning with Learned Options",
-     "authors": "Po-Wei Huang, Pei-Chiun Peng, Hung Guei, Ti-Rong Wu", "venue": "ICLR (oral)", "year": 2025,
-     "why": "His most visible recent paper. Less related to your topic, but good to know before you talk to him.",
-     "pdf": "https://arxiv.org/pdf/2502.16634", "url": "https://arxiv.org/abs/2502.16634", "guide": []},
-    {"id": "wu-restnet", "cat": "wu", "kind": "paper", "priority": "opt", "wu": true,
-     "title": "Bridging Local and Global Knowledge via Transformer in Board Games",
-     "authors": "Yan-Ru Ju, Tai-Lin Wu, Chung-Chin Shih, Ti-Rong Wu", "venue": "IJCAI", "year": 2025,
-     "why": "Network architecture for board games (ResTNet). Relevant if you train a Surakarta agent later.",
-     "pdf": "https://arxiv.org/pdf/2410.05347", "url": "https://arxiv.org/abs/2410.05347", "guide": []},
-    {"id": "wu-regret", "cat": "wu", "kind": "paper", "priority": "opt", "wu": true,
-     "title": "Regret-Guided Search Control for Efficient Learning in AlphaZero",
-     "authors": "Yun-Jui Tsai, Wei-Yu Chen, Yan-Ru Ju, et al., Ti-Rong Wu", "venue": "ICLR", "year": 2026,
-     "why": "His newest AlphaZero training improvement.",
-     "pdf": "https://arxiv.org/pdf/2602.20809", "url": "https://arxiv.org/abs/2602.20809", "guide": []},
-    {"id": "wu-maple", "cat": "wu", "kind": "paper", "priority": "opt", "wu": true,
-     "title": "MAPLE: Multi-State Aggregated Policy Evaluation for AlphaZero in Imperfect-Information Games",
-     "authors": "Qian-Rong Li, Hung Guei, I-Chen Wu, Ti-Rong Wu", "venue": "IEEE Conference on Games", "year": 2026,
-     "why": "Extends AlphaZero to imperfect-information games (Surakarta is perfect-information).",
-     "pdf": "https://arxiv.org/pdf/2605.24139", "url": "https://arxiv.org/abs/2605.24139", "guide": []},
-    {"id": "wu-pbt", "cat": "wu", "kind": "paper", "priority": "opt", "wu": true,
-     "title": "Accelerating and Improving AlphaZero Using Population Based Training",
-     "authors": "Ti-Rong Wu, Ting-Han Wei, I-Chen Wu", "venue": "AAAI (oral)", "year": 2020,
-     "why": "Earlier AlphaZero training work by Prof. Wu.",
-     "pdf": "https://arxiv.org/pdf/2003.06212", "url": "https://arxiv.org/abs/2003.06212", "guide": []},
-    {"id": "wu-multilabel", "cat": "wu", "kind": "paper", "priority": "opt", "wu": true,
-     "title": "Multi-Labelled Value Networks for Computer Go",
-     "authors": "Ti-Rong Wu, I-Chen Wu, Guan-Wun Chen, Ting-han Wei, et al.", "venue": "IEEE Transactions on Games", "year": 2018,
-     "why": "From his CGI Go program era; shows his background in strong Go programs.",
-     "pdf": "https://arxiv.org/pdf/1705.10701", "url": "https://arxiv.org/abs/1705.10701", "guide": []},
-    {"id": "wu-robust", "cat": "wu", "kind": "paper", "priority": "opt", "wu": true,
-     "title": "Are AlphaZero-like Agents Robust to Adversarial Perturbations?",
-     "authors": "Li-Cheng Lan, Huan Zhang, Ti-Rong Wu, Meng-Yu Tsai, et al.", "venue": "NeurIPS", "year": 2022,
-     "why": "Shows strong agents can still make basic mistakes — motivation for checking agents against exact answers (your RQ2).",
-     "pdf": "https://arxiv.org/pdf/2211.03769", "url": "https://arxiv.org/abs/2211.03769", "guide": []},
-    {"id": "wu-learn-stop", "cat": "wu", "kind": "paper", "priority": "opt", "wu": true,
-     "title": "Learning to Stop: Dynamic Simulation Monte-Carlo Tree Search",
-     "authors": "Li-Cheng Lan, Meng-Yu Tsai, Ti-Rong Wu, I-Chen Wu, et al.", "venue": "AAAI", "year": 2021,
-     "why": "An MCTS efficiency idea from his group.",
-     "pdf": "https://arxiv.org/pdf/2012.07910", "url": "https://arxiv.org/abs/2012.07910", "guide": []},
-    {"id": "wu-strength-2019", "cat": "wu", "kind": "paper", "priority": "opt", "wu": true,
-     "title": "On Strength Adjustment for MCTS-Based Programs",
-     "authors": "Ti-Rong Wu, et al.", "venue": "AAAI", "year": 2019,
-     "why": "The earlier version of his strength-adjustment line of work.",
-     "pdf": null, "url": "https://ojs.aaai.org/index.php/AAAI/article/view/3917", "manual": true, "guide": []},
-    {"id": "wu-maq", "cat": "wu", "kind": "paper", "priority": "opt", "wu": true,
-     "title": "Learning Human-Like RL Agents Through Trajectory Optimization with Action Quantization",
-     "authors": "Guo, et al., Ti-Rong Wu", "venue": "NeurIPS", "year": 2025,
-     "why": "His only work so far touching continuous control (simulated robot hand, D4RL Adroit).",
-     "pdf": null, "url": "https://openreview.net/forum?id=1A4Nlibwl5", "manual": true, "guide": []},
-
-    {"id": "cpw-retro", "cat": "solve", "kind": "web", "priority": "core",
-     "title": "Retrograde Analysis (Chess Programming Wiki)",
-     "authors": "Chess Programming Wiki", "venue": "Website", "year": null,
-     "why": "Clear practical explanation of the algorithm you will implement, with references.",
-     "pdf": null, "url": "https://www.chessprogramming.org/Retrograde_Analysis", "guide": []},
-    {"id": "cpw-tablebases", "cat": "solve", "kind": "web", "priority": "core",
-     "title": "Endgame Tablebases (Chess Programming Wiki)",
-     "authors": "Chess Programming Wiki", "venue": "Website", "year": null,
-     "why": "How chess endgame databases are built, indexed and stored.",
-     "pdf": null, "url": "https://www.chessprogramming.org/Endgame_Tablebases", "guide": []},
-    {"id": "wiki-tablebase", "cat": "solve", "kind": "web", "priority": "core",
-     "title": "Endgame tablebase (Wikipedia)",
-     "authors": "Wikipedia", "venue": "Website", "year": null,
-     "why": "Beginner-friendly overview and history.",
-     "pdf": null, "url": "https://en.wikipedia.org/wiki/Endgame_tablebase", "guide": []},
-    {"id": "wiki-retrograde", "cat": "solve", "kind": "web", "priority": "core",
-     "title": "Retrograde analysis (Wikipedia)",
-     "authors": "Wikipedia", "venue": "Website", "year": null,
-     "why": "Short definition and examples.",
-     "pdf": null, "url": "https://en.wikipedia.org/wiki/Retrograde_analysis", "guide": []},
-    {"id": "wiki-combinatorial", "cat": "solve", "kind": "web", "priority": "core",
-     "title": "Combinatorial number system (Wikipedia)",
-     "authors": "Wikipedia", "venue": "Website", "year": null,
-     "why": "The maths behind giving every position a unique index.",
-     "pdf": null, "url": "https://en.wikipedia.org/wiki/Combinatorial_number_system", "guide": []},
-    {"id": "romein-awari", "cat": "solve", "kind": "paper", "priority": "core",
-     "title": "Solving Awari with Parallel Retrograde Analysis",
-     "authors": "John W. Romein, Henri E. Bal", "venue": "IEEE Computer 36(10)", "year": 2003,
-     "why": "A whole game solved with retrograde analysis; awari is a mancala game, a cousin of congklak.",
-     "pdf": null, "url": "https://doi.org/10.1109/MC.2003.1236468", "guide": ["How many positions did they have to store, and how?", "How does retrograde analysis propagate values?", "What made the computation feasible?"]},
-    {"id": "thompson-1986", "cat": "solve", "kind": "paper", "priority": "rec",
-     "title": "Retrograde Analysis of Certain Endgames",
-     "authors": "Ken Thompson", "venue": "ICCA Journal 9(3)", "year": 1986,
-     "why": "The classic paper on building chess endgame databases. Listed with references on the Chess Programming Wiki page.",
-     "pdf": null, "url": "https://www.chessprogramming.org/Retrograde_Analysis", "guide": []},
-    {"id": "schaeffer-checkers", "cat": "solve", "kind": "paper", "priority": "rec",
-     "title": "Checkers Is Solved",
-     "authors": "Jonathan Schaeffer, Neil Burch, Yngvi Björnsson, et al.", "venue": "Science 317(5844)", "year": 2007,
-     "why": "Endgame databases were a key part of solving checkers.",
-     "pdf": null, "url": "https://doi.org/10.1126/science.1144079", "guide": []},
-    {"id": "cpw-pns", "cat": "solve", "kind": "web", "priority": "opt",
-     "title": "Proof-Number Search (Chess Programming Wiki)",
-     "authors": "Chess Programming Wiki", "venue": "Website", "year": null,
-     "why": "The search algorithm behind many solvers (including Allis, 1994). Background for Prof. Wu's solving papers.",
-     "pdf": null, "url": "https://www.chessprogramming.org/Proof-Number_Search", "guide": []},
-
-    {"id": "wiki-surakarta", "cat": "sura", "kind": "web", "priority": "core",
-     "title": "Surakarta (game) — Wikipedia",
-     "authors": "Wikipedia", "venue": "Website", "year": null,
-     "why": "Rules and board. Cross-check the rules with the Computer Olympiad rules before you implement them.",
-     "pdf": null, "url": "https://en.wikipedia.org/wiki/Surakarta_(game)", "guide": []},
-    {"id": "winands-sia", "cat": "sura", "kind": "paper", "priority": "core",
-     "title": "The Surakarta Bot Revealed",
-     "authors": "Mark H. M. Winands", "venue": "Communications in Computer and Information Science (Springer)", "year": 2016,
-     "why": "How SIA, a five-time Computer Olympiad Surakarta winner, works. Check whether it uses endgame databases.",
-     "pdf": null, "url": "https://doi.org/10.1007/978-3-319-39402-2_6", "guide": ["Which search algorithm does SIA use?", "Does it use any endgame knowledge or databases?", "Which rules variant is used at the Olympiad?"]},
-    {"id": "cohensolal-descent", "cat": "sura", "kind": "paper", "priority": "rec",
-     "title": "Learning to Play Two-Player Perfect-Information Games without Knowledge",
-     "authors": "Quentin Cohen-Solal", "venue": "arXiv", "year": 2020,
-     "why": "The 'Descent' method behind Athénan, the strongest recent Surakarta program.",
-     "pdf": "https://arxiv.org/pdf/2008.01188", "url": "https://arxiv.org/abs/2008.01188", "guide": []},
-    {"id": "athenan-2025", "cat": "sura", "kind": "report", "priority": "rec",
-     "title": "Athénan at the Computer Olympiad 2025 (report)",
-     "authors": "Cazenave et al.", "venue": "Olympiad report", "year": 2025,
-     "why": "Recent Surakarta tournament results; includes an entry named MiniZero. Check what it says.",
-     "pdf": "https://www.lamsade.dauphine.fr/~cazenave/papers/ReportAthenanOlympiad2025.pdf", "url": "https://www.lamsade.dauphine.fr/~cazenave/papers/ReportAthenanOlympiad2025.pdf", "guide": []},
-    {"id": "athenan-2024", "cat": "sura", "kind": "report", "priority": "opt",
-     "title": "Athénan at the Computer Olympiad 2024 (report)",
-     "authors": "Cazenave et al.", "venue": "Olympiad report", "year": 2024,
-     "why": "Earlier tournament results for comparison.",
-     "pdf": "https://www.lamsade.dauphine.fr/~cazenave/papers/ReportAthenanOlympiad2024.pdf", "url": "https://www.lamsade.dauphine.fr/~cazenave/papers/ReportAthenanOlympiad2024.pdf", "guide": []},
-
-    {"id": "aima", "cat": "found", "kind": "book", "priority": "core",
-     "title": "Artificial Intelligence: A Modern Approach — chapter 'Adversarial Search and Games'",
-     "authors": "Stuart Russell, Peter Norvig", "venue": "Textbook (4th ed.)", "year": 2020,
-     "why": "The standard textbook explanation of game trees, minimax and alpha-beta. Not free: use a library copy.",
-     "pdf": null, "url": "https://aima.cs.berkeley.edu/", "guide": ["Work minimax on a small tree by hand.", "Where exactly does alpha-beta prune, and why is that safe?"]},
-    {"id": "sutton-barto", "cat": "found", "kind": "book", "priority": "core",
-     "title": "Reinforcement Learning: An Introduction (2nd ed.)",
-     "authors": "Richard S. Sutton, Andrew G. Barto", "venue": "MIT Press (free official PDF)", "year": 2018,
-     "why": "The standard RL textbook, free from the authors. For this plan: the section on Monte Carlo Tree Search (Chapter 8). The PDF is large (73 MB) and the server is slow: download it in your browser, then use 'Import PDF'.",
-     "pdf": null, "manual": true, "url": "http://incompleteideas.net/book/RLbook2020.pdf",
-     "guide": ["What are the four steps of MCTS?", "What is the rollout policy, and what replaces it in AlphaZero?"]},
-    {"id": "silver-alphazero", "cat": "found", "kind": "paper", "priority": "core",
-     "title": "Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm (AlphaZero)",
-     "authors": "David Silver, Thomas Hubert, Julian Schrittwieser, et al.", "venue": "arXiv preprint (journal version: Science 2018)", "year": 2017,
-     "why": "The algorithm family that almost all of Prof. Wu's work builds on.",
-     "pdf": "https://arxiv.org/pdf/1712.01815", "url": "https://arxiv.org/abs/1712.01815",
-     "guide": ["What are the two outputs of the network?", "How does MCTS use them (PUCT)?", "What is the training target of each output?"]},
-    {"id": "schrittwieser-muzero", "cat": "found", "kind": "paper", "priority": "rec",
-     "title": "Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model (MuZero)",
-     "authors": "Julian Schrittwieser, Ioannis Antonoglou, Thomas Hubert, et al.", "venue": "arXiv preprint (journal version: Nature 2020)", "year": 2019,
-     "why": "MuZero learns its own model of the game; much of Prof. Wu's recent work studies it.",
-     "pdf": "https://arxiv.org/pdf/1911.08265", "url": "https://arxiv.org/abs/1911.08265",
-     "guide": ["What does MuZero learn that AlphaZero is given?"]},
-    {"id": "browne-mcts", "cat": "found", "kind": "paper", "priority": "rec",
-     "title": "A Survey of Monte Carlo Tree Search Methods",
-     "authors": "Cameron Browne, Edward Powley, Daniel Whitehouse, Simon Lucas, et al.", "venue": "IEEE Trans. on Computational Intelligence and AI in Games", "year": 2012,
-     "why": "The standard MCTS reference with clear diagrams of the four steps.",
-     "pdf": null, "url": "https://doi.org/10.1109/TCIAIG.2012.2186810", "guide": []},
-    {"id": "kocsis-uct", "cat": "found", "kind": "paper", "priority": "opt",
-     "title": "Bandit Based Monte-Carlo Planning (UCT)",
-     "authors": "Levente Kocsis, Csaba Szepesvári", "venue": "ECML (LNCS 4212)", "year": 2006,
-     "why": "The original UCT paper behind modern MCTS.",
-     "pdf": null, "url": "https://doi.org/10.1007/11871842_29", "guide": []},
-    {"id": "gumbel", "cat": "found", "kind": "paper", "priority": "opt",
-     "title": "Policy Improvement by Planning with Gumbel",
-     "authors": "Ivo Danihelka, Arthur Guez, Julian Schrittwieser, David Silver", "venue": "ICLR", "year": 2022,
-     "why": "Gumbel AlphaZero/MuZero, two of the four algorithms in MiniZero.",
-     "pdf": null, "url": "https://scholar.google.com/scholar?q=%22Policy+improvement+by+planning+with+Gumbel%22", "manual": true, "guide": []},
-    {"id": "silver-course", "cat": "found", "kind": "video", "priority": "opt",
-     "title": "David Silver's Reinforcement Learning course (UCL)",
-     "authors": "David Silver", "venue": "Lecture videos and slides", "year": null,
-     "why": "Well-known RL lectures by the lead author of AlphaZero.",
-     "pdf": null, "url": "https://www.davidsilver.uk/teaching/", "guide": []},
-
-    {"id": "minizero-github", "cat": "code", "kind": "code", "priority": "core",
-     "title": "MiniZero (GitHub repository)",
-     "authors": "rlglab (Prof. Wu's lab)", "venue": "Open-source code", "year": null,
-     "why": "His lab's open-source code. Read how a game environment is defined; a Surakarta environment would go here.",
-     "pdf": null, "url": "https://github.com/rlglab/minizero", "guide": ["Where are the game environments?", "What does a new game have to implement?"]},
-    {"id": "cpw-perft", "cat": "code", "kind": "web", "priority": "core",
-     "title": "Perft (Chess Programming Wiki)",
-     "authors": "Chess Programming Wiki", "venue": "Website", "year": null,
-     "why": "How to test a move generator by counting moves.",
-     "pdf": null, "url": "https://www.chessprogramming.org/Perft", "guide": []},
-    {"id": "pytest", "cat": "code", "kind": "web", "priority": "core",
-     "title": "pytest documentation",
-     "authors": "pytest", "venue": "Documentation", "year": null,
-     "why": "Writing tests for your rules and database code.",
-     "pdf": null, "url": "https://docs.pytest.org/", "guide": []},
-    {"id": "open-spiel", "cat": "code", "kind": "code", "priority": "opt",
-     "title": "OpenSpiel (GitHub repository)",
-     "authors": "Google DeepMind", "venue": "Open-source code", "year": null,
-     "why": "A large collection of games and algorithms; useful to see how others implement games.",
-     "pdf": null, "url": "https://github.com/google-deepmind/open_spiel", "guide": []},
-    {"id": "rlg-lab", "cat": "code", "kind": "web", "priority": "core",
-     "title": "RLG Lab — publications page",
-     "authors": "Prof. Wu's lab, Academia Sinica", "venue": "Website", "year": null,
-     "why": "Check here for new papers from his lab before you send the email.",
-     "pdf": null, "url": "https://rlg.iis.sinica.edu.tw/papers", "guide": []},
-    {"id": "wu-home", "cat": "code", "kind": "web", "priority": "core",
-     "title": "Prof. Ti-Rong Wu — personal homepage",
-     "authors": "Ti-Rong Wu", "venue": "Website", "year": null,
-     "why": "Profile, recruitment notes and full publication list.",
-     "pdf": null, "url": "https://tirongwu-5d.github.io", "guide": []}
-  ]
+    {
+      "id": "wu-minizero",
+      "cat": "wu",
+      "kind": "paper",
+      "priority": "core",
+      "wu": true,
+      "title": "MiniZero: Comparative Analysis of AlphaZero and MuZero on Go, Othello, and Atari Games",
+      "authors": "Ti-Rong Wu, Hung Guei, Pei-Chiun Peng, Po-Wei Huang, et al.",
+      "venue": "IEEE Transactions on Games",
+      "year": 2025,
+      "why": "The framework built by his lab. Almost all of his recent work runs on it, and RQ2 of your proposal would use it.",
+      "pdf": "https://arxiv.org/pdf/2310.11305",
+      "url": "https://arxiv.org/abs/2310.11305",
+      "guide": [
+        "Which four algorithms does MiniZero support?",
+        "How do AlphaZero and MuZero differ in the way they plan?",
+        "Which games were used, and why these games?",
+        "Which result surprised you the most?"
+      ]
+    },
+    {
+      "id": "wu-gsoft",
+      "cat": "wu",
+      "kind": "paper",
+      "priority": "core",
+      "wu": true,
+      "title": "Game Solving with Online Fine-Tuning",
+      "authors": "Ti-Rong Wu, Hung Guei, Ting Han Wei, et al.",
+      "venue": "NeurIPS",
+      "year": 2023,
+      "why": "Learning-aided game solving: the closest of his papers to your endgame-database topic.",
+      "pdf": "https://arxiv.org/pdf/2311.07178",
+      "url": "https://arxiv.org/abs/2311.07178",
+      "guide": [
+        "What does it mean to 'solve' a game or position?",
+        "What role does the neural network play inside the solver?",
+        "Why fine-tune the network online, during solving?",
+        "Could an endgame database help a solver like this? How?"
+      ]
+    },
+    {
+      "id": "wu-pcn",
+      "cat": "wu",
+      "kind": "paper",
+      "priority": "core",
+      "wu": true,
+      "title": "AlphaZero-based Proof Cost Network to Aid Game Solving",
+      "authors": "Ti-Rong Wu, Chung-Chin Shih, Ting Han Wei, et al.",
+      "venue": "ICLR",
+      "year": 2022,
+      "why": "Shows how an AlphaZero-style network can guide a proof search. Background for the NeurIPS 2023 paper.",
+      "pdf": null,
+      "url": "https://openreview.net/forum?id=nKWjE4QF1hB",
+      "manual": true,
+      "guide": [
+        "What is a 'proof cost', and why is it a better target than win rate for solving?",
+        "How is the network trained?",
+        "How much faster does solving become?"
+      ]
+    },
+    {
+      "id": "wu-killall-seki",
+      "cat": "wu",
+      "kind": "paper",
+      "priority": "core",
+      "wu": true,
+      "title": "Solving 7x7 Killall-Go with Seki Database",
+      "authors": "Yun-Jui Tsai, Ting Han Wei, et al., Ti-Rong Wu",
+      "venue": "Computers and Games (LNCS 15550)",
+      "year": 2025,
+      "why": "A database built to support solving a game: the idea closest in spirit to your Surakarta endgame databases.",
+      "pdf": "https://arxiv.org/pdf/2411.05565",
+      "url": "https://arxiv.org/abs/2411.05565",
+      "guide": [
+        "What is seki, and why does it make solving hard?",
+        "What exactly is stored in the database?",
+        "How is the database used during search?",
+        "What could you reuse for Surakarta?"
+      ]
+    },
+    {
+      "id": "wu-goal",
+      "cat": "wu",
+      "kind": "paper",
+      "priority": "rec",
+      "wu": true,
+      "title": "A Novel Approach to Solving Goal-Achieving Problems for Board Games",
+      "authors": "Chung-Chin Shih, Ti-Rong Wu, Ting Han Wei, I-Chen Wu",
+      "venue": "AAAI",
+      "year": 2022,
+      "why": "Introduces relevance-zone based search for solving, a core technique of his solving work.",
+      "pdf": "https://arxiv.org/pdf/2112.02563",
+      "url": "https://arxiv.org/abs/2112.02563",
+      "guide": [
+        "What is a relevance zone?",
+        "Why does it reduce the search?"
+      ]
+    },
+    {
+      "id": "wu-rz-reduction",
+      "cat": "wu",
+      "kind": "paper",
+      "priority": "opt",
+      "wu": true,
+      "title": "Relevance-Zone Reduction in Game Solving",
+      "authors": "Chi-Huang Lin, Ting Han Wei, et al., Ti-Rong Wu",
+      "venue": "Advances in Computer Games (to appear)",
+      "year": 2025,
+      "why": "Recent solving work published at ACG, the conference you are considering.",
+      "pdf": "https://arxiv.org/pdf/2510.00689",
+      "url": "https://arxiv.org/abs/2510.00689",
+      "guide": []
+    },
+    {
+      "id": "wu-lifedeath",
+      "cat": "wu",
+      "kind": "paper",
+      "priority": "opt",
+      "wu": true,
+      "title": "A Study of Solving Life-and-Death Problems in Go Using Relevance-Zone Based Solvers",
+      "authors": "Chung-Chin Shih, Ti-Rong Wu, Ting Han Wei, et al.",
+      "venue": "IEEE Transactions on Games",
+      "year": 2026,
+      "why": "Applies his solvers to real Go problems; a good example of a careful solving study.",
+      "pdf": "https://arxiv.org/pdf/2512.21365",
+      "url": "https://arxiv.org/abs/2512.21365",
+      "guide": []
+    },
+    {
+      "id": "wu-strength",
+      "cat": "wu",
+      "kind": "paper",
+      "priority": "rec",
+      "wu": true,
+      "title": "Strength Estimation and Human-Like Strength Adjustment in Games",
+      "authors": "Chun Jung Chen, Chung-Chin Shih, Ti-Rong Wu",
+      "venue": "ICLR",
+      "year": 2025,
+      "why": "Human-like, adjustable-strength agents; relevant if you later build a Surakarta opponent for humans (e.g. with the robot).",
+      "pdf": "https://arxiv.org/pdf/2502.17109",
+      "url": "https://arxiv.org/abs/2502.17109",
+      "guide": [
+        "How is playing strength estimated from games?",
+        "How is the agent's strength adjusted while staying human-like?"
+      ]
+    },
+    {
+      "id": "wu-wallzero",
+      "cat": "wu",
+      "kind": "paper",
+      "priority": "rec",
+      "wu": true,
+      "title": "WallZero: Mastering the Game of WallGo with Strategic Analysis",
+      "authors": "Chen, Arjonilla, Wu, Wu",
+      "venue": "Computers and Games (to appear)",
+      "year": 2026,
+      "why": "His group's template for 'take a game, build a strong agent, analyse the game itself' — very close to your project's shape.",
+      "pdf": "https://arxiv.org/pdf/2606.17847",
+      "url": "https://arxiv.org/abs/2606.17847",
+      "guide": [
+        "What did they learn about the game itself (fairness, first-player advantage)?",
+        "How is the paper structured? Could your paper follow the same structure?"
+      ]
+    },
+    {
+      "id": "wu-demystify",
+      "cat": "wu",
+      "kind": "paper",
+      "priority": "rec",
+      "wu": true,
+      "title": "Demystifying MuZero Planning: Interpreting the Learned Model",
+      "authors": "Hung Guei, Yan-Ru Ju, Wei-Yu Chen, Ti-Rong Wu",
+      "venue": "IEEE Transactions on Artificial Intelligence",
+      "year": 2026,
+      "why": "Studies what a learned model really knows — related to your RQ2 (checking a learned agent against ground truth).",
+      "pdf": "https://arxiv.org/pdf/2411.04580",
+      "url": "https://arxiv.org/abs/2411.04580",
+      "guide": []
+    },
+    {
+      "id": "wu-optionzero",
+      "cat": "wu",
+      "kind": "paper",
+      "priority": "opt",
+      "wu": true,
+      "title": "OptionZero: Planning with Learned Options",
+      "authors": "Po-Wei Huang, Pei-Chiun Peng, Hung Guei, Ti-Rong Wu",
+      "venue": "ICLR (oral)",
+      "year": 2025,
+      "why": "His most visible recent paper. Less related to your topic, but good to know before you talk to him.",
+      "pdf": "https://arxiv.org/pdf/2502.16634",
+      "url": "https://arxiv.org/abs/2502.16634",
+      "guide": []
+    },
+    {
+      "id": "wu-restnet",
+      "cat": "wu",
+      "kind": "paper",
+      "priority": "opt",
+      "wu": true,
+      "title": "Bridging Local and Global Knowledge via Transformer in Board Games",
+      "authors": "Yan-Ru Ju, Tai-Lin Wu, Chung-Chin Shih, Ti-Rong Wu",
+      "venue": "IJCAI",
+      "year": 2025,
+      "why": "Network architecture for board games (ResTNet). Relevant if you train a Surakarta agent later.",
+      "pdf": "https://arxiv.org/pdf/2410.05347",
+      "url": "https://arxiv.org/abs/2410.05347",
+      "guide": []
+    },
+    {
+      "id": "wu-regret",
+      "cat": "wu",
+      "kind": "paper",
+      "priority": "opt",
+      "wu": true,
+      "title": "Regret-Guided Search Control for Efficient Learning in AlphaZero",
+      "authors": "Yun-Jui Tsai, Wei-Yu Chen, Yan-Ru Ju, et al., Ti-Rong Wu",
+      "venue": "ICLR",
+      "year": 2026,
+      "why": "His newest AlphaZero training improvement.",
+      "pdf": "https://arxiv.org/pdf/2602.20809",
+      "url": "https://arxiv.org/abs/2602.20809",
+      "guide": []
+    },
+    {
+      "id": "wu-maple",
+      "cat": "wu",
+      "kind": "paper",
+      "priority": "opt",
+      "wu": true,
+      "title": "MAPLE: Multi-State Aggregated Policy Evaluation for AlphaZero in Imperfect-Information Games",
+      "authors": "Qian-Rong Li, Hung Guei, I-Chen Wu, Ti-Rong Wu",
+      "venue": "IEEE Conference on Games",
+      "year": 2026,
+      "why": "Extends AlphaZero to imperfect-information games (Surakarta is perfect-information).",
+      "pdf": "https://arxiv.org/pdf/2605.24139",
+      "url": "https://arxiv.org/abs/2605.24139",
+      "guide": []
+    },
+    {
+      "id": "wu-pbt",
+      "cat": "wu",
+      "kind": "paper",
+      "priority": "opt",
+      "wu": true,
+      "title": "Accelerating and Improving AlphaZero Using Population Based Training",
+      "authors": "Ti-Rong Wu, Ting-Han Wei, I-Chen Wu",
+      "venue": "AAAI (oral)",
+      "year": 2020,
+      "why": "Earlier AlphaZero training work by Prof. Wu.",
+      "pdf": "https://arxiv.org/pdf/2003.06212",
+      "url": "https://arxiv.org/abs/2003.06212",
+      "guide": []
+    },
+    {
+      "id": "wu-multilabel",
+      "cat": "wu",
+      "kind": "paper",
+      "priority": "opt",
+      "wu": true,
+      "title": "Multi-Labelled Value Networks for Computer Go",
+      "authors": "Ti-Rong Wu, I-Chen Wu, Guan-Wun Chen, Ting-han Wei, et al.",
+      "venue": "IEEE Transactions on Games",
+      "year": 2018,
+      "why": "From his CGI Go program era; shows his background in strong Go programs.",
+      "pdf": "https://arxiv.org/pdf/1705.10701",
+      "url": "https://arxiv.org/abs/1705.10701",
+      "guide": []
+    },
+    {
+      "id": "wu-robust",
+      "cat": "wu",
+      "kind": "paper",
+      "priority": "opt",
+      "wu": true,
+      "title": "Are AlphaZero-like Agents Robust to Adversarial Perturbations?",
+      "authors": "Li-Cheng Lan, Huan Zhang, Ti-Rong Wu, Meng-Yu Tsai, et al.",
+      "venue": "NeurIPS",
+      "year": 2022,
+      "why": "Shows strong agents can still make basic mistakes — motivation for checking agents against exact answers (your RQ2).",
+      "pdf": "https://arxiv.org/pdf/2211.03769",
+      "url": "https://arxiv.org/abs/2211.03769",
+      "guide": []
+    },
+    {
+      "id": "wu-learn-stop",
+      "cat": "wu",
+      "kind": "paper",
+      "priority": "opt",
+      "wu": true,
+      "title": "Learning to Stop: Dynamic Simulation Monte-Carlo Tree Search",
+      "authors": "Li-Cheng Lan, Meng-Yu Tsai, Ti-Rong Wu, I-Chen Wu, et al.",
+      "venue": "AAAI",
+      "year": 2021,
+      "why": "An MCTS efficiency idea from his group.",
+      "pdf": "https://arxiv.org/pdf/2012.07910",
+      "url": "https://arxiv.org/abs/2012.07910",
+      "guide": []
+    },
+    {
+      "id": "wu-strength-2019",
+      "cat": "wu",
+      "kind": "paper",
+      "priority": "opt",
+      "wu": true,
+      "title": "On Strength Adjustment for MCTS-Based Programs",
+      "authors": "Ti-Rong Wu, et al.",
+      "venue": "AAAI",
+      "year": 2019,
+      "why": "The earlier version of his strength-adjustment line of work.",
+      "pdf": null,
+      "url": "https://ojs.aaai.org/index.php/AAAI/article/view/3917",
+      "manual": true,
+      "guide": []
+    },
+    {
+      "id": "wu-maq",
+      "cat": "wu",
+      "kind": "paper",
+      "priority": "opt",
+      "wu": true,
+      "title": "Learning Human-Like RL Agents Through Trajectory Optimization with Action Quantization",
+      "authors": "Guo, et al., Ti-Rong Wu",
+      "venue": "NeurIPS",
+      "year": 2025,
+      "why": "His only work so far touching continuous control (simulated robot hand, D4RL Adroit).",
+      "pdf": null,
+      "url": "https://openreview.net/forum?id=1A4Nlibwl5",
+      "manual": true,
+      "guide": []
+    },
+    {
+      "id": "cpw-retro",
+      "cat": "solve",
+      "kind": "web",
+      "priority": "core",
+      "title": "Retrograde Analysis (Chess Programming Wiki)",
+      "authors": "Chess Programming Wiki",
+      "venue": "Website",
+      "year": null,
+      "why": "Clear practical explanation of the algorithm you will implement, with references.",
+      "pdf": null,
+      "url": "https://www.chessprogramming.org/Retrograde_Analysis",
+      "guide": []
+    },
+    {
+      "id": "cpw-tablebases",
+      "cat": "solve",
+      "kind": "web",
+      "priority": "core",
+      "title": "Endgame Tablebases (Chess Programming Wiki)",
+      "authors": "Chess Programming Wiki",
+      "venue": "Website",
+      "year": null,
+      "why": "How chess endgame databases are built, indexed and stored.",
+      "pdf": null,
+      "url": "https://www.chessprogramming.org/Endgame_Tablebases",
+      "guide": []
+    },
+    {
+      "id": "wiki-tablebase",
+      "cat": "solve",
+      "kind": "web",
+      "priority": "core",
+      "title": "Endgame tablebase (Wikipedia)",
+      "authors": "Wikipedia",
+      "venue": "Website",
+      "year": null,
+      "why": "Beginner-friendly overview and history.",
+      "pdf": null,
+      "url": "https://en.wikipedia.org/wiki/Endgame_tablebase",
+      "guide": []
+    },
+    {
+      "id": "wiki-retrograde",
+      "cat": "solve",
+      "kind": "web",
+      "priority": "core",
+      "title": "Retrograde analysis (Wikipedia)",
+      "authors": "Wikipedia",
+      "venue": "Website",
+      "year": null,
+      "why": "Short definition and examples.",
+      "pdf": null,
+      "url": "https://en.wikipedia.org/wiki/Retrograde_analysis",
+      "guide": []
+    },
+    {
+      "id": "wiki-combinatorial",
+      "cat": "solve",
+      "kind": "web",
+      "priority": "core",
+      "title": "Combinatorial number system (Wikipedia)",
+      "authors": "Wikipedia",
+      "venue": "Website",
+      "year": null,
+      "why": "The maths behind giving every position a unique index.",
+      "pdf": null,
+      "url": "https://en.wikipedia.org/wiki/Combinatorial_number_system",
+      "guide": []
+    },
+    {
+      "id": "romein-awari",
+      "cat": "solve",
+      "kind": "paper",
+      "priority": "core",
+      "title": "Solving Awari with Parallel Retrograde Analysis",
+      "authors": "John W. Romein, Henri E. Bal",
+      "venue": "IEEE Computer 36(10)",
+      "year": 2003,
+      "why": "A whole game solved with retrograde analysis; awari is a mancala game, a cousin of congklak.",
+      "pdf": null,
+      "url": "https://doi.org/10.1109/MC.2003.1236468",
+      "guide": [
+        "How many positions did they have to store, and how?",
+        "How does retrograde analysis propagate values?",
+        "What made the computation feasible?"
+      ]
+    },
+    {
+      "id": "thompson-1986",
+      "cat": "solve",
+      "kind": "paper",
+      "priority": "rec",
+      "title": "Retrograde Analysis of Certain Endgames",
+      "authors": "Ken Thompson",
+      "venue": "ICCA Journal 9(3)",
+      "year": 1986,
+      "why": "The classic paper on building chess endgame databases. Listed with references on the Chess Programming Wiki page.",
+      "pdf": null,
+      "url": "https://www.chessprogramming.org/Retrograde_Analysis",
+      "guide": []
+    },
+    {
+      "id": "schaeffer-checkers",
+      "cat": "solve",
+      "kind": "paper",
+      "priority": "rec",
+      "title": "Checkers Is Solved",
+      "authors": "Jonathan Schaeffer, Neil Burch, Yngvi Björnsson, et al.",
+      "venue": "Science 317(5844)",
+      "year": 2007,
+      "why": "Endgame databases were a key part of solving checkers.",
+      "pdf": null,
+      "url": "https://doi.org/10.1126/science.1144079",
+      "guide": []
+    },
+    {
+      "id": "cpw-pns",
+      "cat": "solve",
+      "kind": "web",
+      "priority": "opt",
+      "title": "Proof-Number Search (Chess Programming Wiki)",
+      "authors": "Chess Programming Wiki",
+      "venue": "Website",
+      "year": null,
+      "why": "The search algorithm behind many solvers (including Allis, 1994). Background for Prof. Wu's solving papers.",
+      "pdf": null,
+      "url": "https://www.chessprogramming.org/Proof-Number_Search",
+      "guide": []
+    },
+    {
+      "id": "wiki-surakarta",
+      "cat": "sura",
+      "kind": "web",
+      "priority": "core",
+      "title": "Surakarta (game) — Wikipedia",
+      "authors": "Wikipedia",
+      "venue": "Website",
+      "year": null,
+      "why": "Rules and board. Cross-check the rules with the Computer Olympiad rules before you implement them.",
+      "pdf": null,
+      "url": "https://en.wikipedia.org/wiki/Surakarta_(game)",
+      "guide": []
+    },
+    {
+      "id": "winands-sia",
+      "cat": "sura",
+      "kind": "paper",
+      "priority": "core",
+      "title": "The Surakarta Bot Revealed",
+      "authors": "Mark H. M. Winands",
+      "venue": "Communications in Computer and Information Science (Springer)",
+      "year": 2016,
+      "why": "How SIA, a five-time Computer Olympiad Surakarta winner, works. Check whether it uses endgame databases.",
+      "pdf": null,
+      "url": "https://doi.org/10.1007/978-3-319-39402-2_6",
+      "guide": [
+        "Which search algorithm does SIA use?",
+        "Does it use any endgame knowledge or databases?",
+        "Which rules variant is used at the Olympiad?"
+      ]
+    },
+    {
+      "id": "chen-fuchou",
+      "cat": "sura",
+      "kind": "paper",
+      "priority": "core",
+      "title": "Design and implementation aspects of a Surakarta program (Fuchou)",
+      "authors": "Yen-Chi Chen, Jia-Fong Yeh, Shun-Shii Lin",
+      "venue": "ICGA Journal 40(4), 438–449",
+      "year": 2018,
+      "why": "The Surakarta program Fuchou uses bitboards, iterative-deepening aspiration search and an endgame tablebase with a bijective position-to-index mapping. It is the baseline for research on board representation and on endgame databases.",
+      "pdf": null,
+      "url": "https://doi.org/10.3233/ICG-180071",
+      "manual": true,
+      "guide": [
+        "How does Fuchou represent the board with bitboards, and how does it generate loop captures?",
+        "Up to how many pieces is the endgame tablebase, and how large is it?",
+        "How does the bijective index map a position to an address? Compare it with the combinatorial number system.",
+        "How much speed and accuracy does the tablebase add, and how was that measured?"
+      ]
+    },
+    {
+      "id": "cohensolal-descent",
+      "cat": "sura",
+      "kind": "paper",
+      "priority": "rec",
+      "title": "Learning to Play Two-Player Perfect-Information Games without Knowledge",
+      "authors": "Quentin Cohen-Solal",
+      "venue": "arXiv",
+      "year": 2020,
+      "why": "The 'Descent' method behind Athénan, the strongest recent Surakarta program.",
+      "pdf": "https://arxiv.org/pdf/2008.01188",
+      "url": "https://arxiv.org/abs/2008.01188",
+      "guide": []
+    },
+    {
+      "id": "athenan-2025",
+      "cat": "sura",
+      "kind": "report",
+      "priority": "rec",
+      "title": "Athénan at the Computer Olympiad 2025 (report)",
+      "authors": "Cazenave et al.",
+      "venue": "Olympiad report",
+      "year": 2025,
+      "why": "Recent Surakarta tournament results; includes an entry named MiniZero. Check what it says.",
+      "pdf": "https://www.lamsade.dauphine.fr/~cazenave/papers/ReportAthenanOlympiad2025.pdf",
+      "url": "https://www.lamsade.dauphine.fr/~cazenave/papers/ReportAthenanOlympiad2025.pdf",
+      "guide": []
+    },
+    {
+      "id": "athenan-2024",
+      "cat": "sura",
+      "kind": "report",
+      "priority": "opt",
+      "title": "Athénan at the Computer Olympiad 2024 (report)",
+      "authors": "Cazenave et al.",
+      "venue": "Olympiad report",
+      "year": 2024,
+      "why": "Earlier tournament results for comparison.",
+      "pdf": "https://www.lamsade.dauphine.fr/~cazenave/papers/ReportAthenanOlympiad2024.pdf",
+      "url": "https://www.lamsade.dauphine.fr/~cazenave/papers/ReportAthenanOlympiad2024.pdf",
+      "guide": []
+    },
+    {
+      "id": "aima",
+      "cat": "found",
+      "kind": "book",
+      "priority": "core",
+      "title": "Artificial Intelligence: A Modern Approach — chapter 'Adversarial Search and Games'",
+      "authors": "Stuart Russell, Peter Norvig",
+      "venue": "Textbook (4th ed.)",
+      "year": 2020,
+      "why": "The standard textbook explanation of game trees, minimax and alpha-beta. Not free: use a library copy.",
+      "pdf": null,
+      "url": "https://aima.cs.berkeley.edu/",
+      "guide": [
+        "Work minimax on a small tree by hand.",
+        "Where exactly does alpha-beta prune, and why is that safe?"
+      ]
+    },
+    {
+      "id": "sutton-barto",
+      "cat": "found",
+      "kind": "book",
+      "priority": "core",
+      "title": "Reinforcement Learning: An Introduction (2nd ed.)",
+      "authors": "Richard S. Sutton, Andrew G. Barto",
+      "venue": "MIT Press (free official PDF)",
+      "year": 2018,
+      "why": "The standard RL textbook, free from the authors. For this plan: the section on Monte Carlo Tree Search (Chapter 8). The PDF is large (73 MB) and the server is slow: download it in your browser, then use 'Import PDF'.",
+      "pdf": null,
+      "manual": true,
+      "url": "http://incompleteideas.net/book/RLbook2020.pdf",
+      "guide": [
+        "What are the four steps of MCTS?",
+        "What is the rollout policy, and what replaces it in AlphaZero?"
+      ]
+    },
+    {
+      "id": "silver-alphazero",
+      "cat": "found",
+      "kind": "paper",
+      "priority": "core",
+      "title": "Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm (AlphaZero)",
+      "authors": "David Silver, Thomas Hubert, Julian Schrittwieser, et al.",
+      "venue": "arXiv preprint (journal version: Science 2018)",
+      "year": 2017,
+      "why": "The algorithm family that almost all of Prof. Wu's work builds on.",
+      "pdf": "https://arxiv.org/pdf/1712.01815",
+      "url": "https://arxiv.org/abs/1712.01815",
+      "guide": [
+        "What are the two outputs of the network?",
+        "How does MCTS use them (PUCT)?",
+        "What is the training target of each output?"
+      ]
+    },
+    {
+      "id": "schrittwieser-muzero",
+      "cat": "found",
+      "kind": "paper",
+      "priority": "rec",
+      "title": "Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model (MuZero)",
+      "authors": "Julian Schrittwieser, Ioannis Antonoglou, Thomas Hubert, et al.",
+      "venue": "arXiv preprint (journal version: Nature 2020)",
+      "year": 2019,
+      "why": "MuZero learns its own model of the game; much of Prof. Wu's recent work studies it.",
+      "pdf": "https://arxiv.org/pdf/1911.08265",
+      "url": "https://arxiv.org/abs/1911.08265",
+      "guide": [
+        "What does MuZero learn that AlphaZero is given?"
+      ]
+    },
+    {
+      "id": "browne-mcts",
+      "cat": "found",
+      "kind": "paper",
+      "priority": "rec",
+      "title": "A Survey of Monte Carlo Tree Search Methods",
+      "authors": "Cameron Browne, Edward Powley, Daniel Whitehouse, Simon Lucas, et al.",
+      "venue": "IEEE Trans. on Computational Intelligence and AI in Games",
+      "year": 2012,
+      "why": "The standard MCTS reference with clear diagrams of the four steps.",
+      "pdf": null,
+      "url": "https://doi.org/10.1109/TCIAIG.2012.2186810",
+      "guide": []
+    },
+    {
+      "id": "kocsis-uct",
+      "cat": "found",
+      "kind": "paper",
+      "priority": "opt",
+      "title": "Bandit Based Monte-Carlo Planning (UCT)",
+      "authors": "Levente Kocsis, Csaba Szepesvári",
+      "venue": "ECML (LNCS 4212)",
+      "year": 2006,
+      "why": "The original UCT paper behind modern MCTS.",
+      "pdf": null,
+      "url": "https://doi.org/10.1007/11871842_29",
+      "guide": []
+    },
+    {
+      "id": "gumbel",
+      "cat": "found",
+      "kind": "paper",
+      "priority": "opt",
+      "title": "Policy Improvement by Planning with Gumbel",
+      "authors": "Ivo Danihelka, Arthur Guez, Julian Schrittwieser, David Silver",
+      "venue": "ICLR",
+      "year": 2022,
+      "why": "Gumbel AlphaZero/MuZero, two of the four algorithms in MiniZero.",
+      "pdf": null,
+      "url": "https://scholar.google.com/scholar?q=%22Policy+improvement+by+planning+with+Gumbel%22",
+      "manual": true,
+      "guide": []
+    },
+    {
+      "id": "silver-course",
+      "cat": "found",
+      "kind": "video",
+      "priority": "opt",
+      "title": "David Silver's Reinforcement Learning course (UCL)",
+      "authors": "David Silver",
+      "venue": "Lecture videos and slides",
+      "year": null,
+      "why": "Well-known RL lectures by the lead author of AlphaZero.",
+      "pdf": null,
+      "url": "https://www.davidsilver.uk/teaching/",
+      "guide": []
+    },
+    {
+      "id": "minizero-github",
+      "cat": "code",
+      "kind": "code",
+      "priority": "core",
+      "title": "MiniZero (GitHub repository)",
+      "authors": "rlglab (Prof. Wu's lab)",
+      "venue": "Open-source code",
+      "year": null,
+      "why": "His lab's open-source code. Read how a game environment is defined; a Surakarta environment would go here.",
+      "pdf": null,
+      "url": "https://github.com/rlglab/minizero",
+      "guide": [
+        "Where are the game environments?",
+        "What does a new game have to implement?"
+      ]
+    },
+    {
+      "id": "cpw-perft",
+      "cat": "code",
+      "kind": "web",
+      "priority": "core",
+      "title": "Perft (Chess Programming Wiki)",
+      "authors": "Chess Programming Wiki",
+      "venue": "Website",
+      "year": null,
+      "why": "How to test a move generator by counting moves.",
+      "pdf": null,
+      "url": "https://www.chessprogramming.org/Perft",
+      "guide": []
+    },
+    {
+      "id": "pytest",
+      "cat": "code",
+      "kind": "web",
+      "priority": "core",
+      "title": "pytest documentation",
+      "authors": "pytest",
+      "venue": "Documentation",
+      "year": null,
+      "why": "Writing tests for your rules and database code.",
+      "pdf": null,
+      "url": "https://docs.pytest.org/",
+      "guide": []
+    },
+    {
+      "id": "open-spiel",
+      "cat": "code",
+      "kind": "code",
+      "priority": "opt",
+      "title": "OpenSpiel (GitHub repository)",
+      "authors": "Google DeepMind",
+      "venue": "Open-source code",
+      "year": null,
+      "why": "A large collection of games and algorithms; useful to see how others implement games.",
+      "pdf": null,
+      "url": "https://github.com/google-deepmind/open_spiel",
+      "guide": []
+    },
+    {
+      "id": "rlg-lab",
+      "cat": "code",
+      "kind": "web",
+      "priority": "core",
+      "title": "RLG Lab — publications page",
+      "authors": "Prof. Wu's lab, Academia Sinica",
+      "venue": "Website",
+      "year": null,
+      "why": "Check here for new papers from his lab before you send the email.",
+      "pdf": null,
+      "url": "https://rlg.iis.sinica.edu.tw/papers",
+      "guide": []
+    },
+    {
+      "id": "wu-home",
+      "cat": "code",
+      "kind": "web",
+      "priority": "core",
+      "title": "Prof. Ti-Rong Wu — personal homepage",
+      "authors": "Ti-Rong Wu",
+      "venue": "Website",
+      "year": null,
+      "why": "Profile, recruitment notes and full publication list.",
+      "pdf": null,
+      "url": "https://tirongwu-5d.github.io",
+      "guide": []
+    }
+  ],
+  "research": {
+    "title": "Exact Surakarta Endgame Solutions as Ground Truth for Diagnosing Non-Local Tactical Errors in AlphaZero-style Agents",
+    "titleId": "Solusi Eksak Endgame Surakarta sebagai Ground Truth untuk Mendiagnosis Kesalahan Taktik Non-Lokal pada Agen Bergaya AlphaZero",
+    "structure": [
+      [
+        "K1",
+        "Ground truth",
+        "DB endgame 6×6 ≤ 6 bidak + solve varian papan kecil",
+        "CPU + RAM"
+      ],
+      [
+        "K2",
+        "Agen",
+        "Surakarta di MiniZero, latih agen AlphaZero/Gumbel",
+        "GPU"
+      ],
+      [
+        "K3",
+        "Diagnosis",
+        "Ukur kesalahan agen terhadap K1; uji H1 (loop = titik buta) dan H2 (ResTNet)",
+        "Hasil K1 + K2"
+      ]
+    ],
+    "priority": [
+      "Haque 2021 (Lc0 vs tablebase)",
+      "ResTNet (IJCAI 2025)",
+      "Seki Database (CG 2025)",
+      "MiniZero (ToG)",
+      "Online Fine-Tuning (NeurIPS 2023)",
+      "Winands 2015 (Surakarta Bot)",
+      "Fuchou 2018",
+      "Fanorona 2008",
+      "Thompson 1986"
+    ],
+    "phases": [
+      {
+        "id": "f0",
+        "name": "Fase 0 — Sebelum email ke Prof. Wu",
+        "when": "18 Des 2026 → 7 Jan 2027",
+        "goal": "Generator langkah terverifikasi, DB ≤ 4 bidak dengan statistik, bacaan inti judul, proposal dan email. Urutan: baca → kerjakan → cek.",
+        "groups": [
+          {
+            "name": "A. Generator langkah (Brief E1)",
+            "items": [
+              {
+                "id": "f0a1",
+                "text": "BACA DULU — Winands (2016), The Surakarta Bot Revealed",
+                "learn": [],
+                "read": [
+                  "Bagian aturan, akhir permainan, dan aturan seri (pengulangan 3×, 50 langkah tanpa tangkapan). Catat: aturan mana yang akan Anda pakai dan sumbernya."
+                ]
+              },
+              {
+                "id": "f0a2",
+                "text": "BACA DULU — Chen, Yeh & Lin (2018), Fuchou — ICGA J 40(4)",
+                "learn": [],
+                "read": [
+                  "Abstrak dan bagian representasi/bitboard (kalau bisa diakses). Catat: bagaimana mereka menghasilkan tangkapan loop."
+                ]
+              },
+              {
+                "id": "f0a3",
+                "text": "KERJAKAN — Level 1–4 (papan.py): representasi 1D, tetangga, langkah biasa — semua tes level1–4 lulus",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "f0a4",
+                "text": "KERJAKAN — Level 5 (tangkapan.py): lintasan inner/outer, passes_loop, captures_from — semua tes level5 lulus",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "f0a5",
+                "text": "KERJAKAN — Level 6 (perft.py): perft, divide, random_game — semua tes level6 lulus",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "f0a6",
+                "text": "CEK — perft awal 16 / 256 / 5.382 / 111.122 / 2.572.484; posisi B 6/44/247; posisi M 25/603/14.580",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "f0a7",
+                "text": "KERJAKAN — Tulis aturan seri yang dipakai (1 paragraf + sumber) di proposal bagian Introduction",
+                "learn": [],
+                "read": []
+              }
+            ]
+          },
+          {
+            "name": "B. Indeks posisi (dasar DB)",
+            "items": [
+              {
+                "id": "f0b1",
+                "text": "PELAJARI — Kombinasi C(n,k) dan combinatorial number system",
+                "learn": [
+                  "Cara mengubah himpunan k petak menjadi satu angka unik (rank) dan sebaliknya (unrank).",
+                  "Wikipedia: Combinatorial number system"
+                ],
+                "read": []
+              },
+              {
+                "id": "f0b2",
+                "text": "BACA DULU — Thompson (1986), Retrograde Analysis of Certain Endgames",
+                "learn": [],
+                "read": [
+                  "Hanya bagian cara posisi dipetakan ke indeks tabel. Catat idenya dalam 3 kalimat."
+                ]
+              },
+              {
+                "id": "f0b3",
+                "text": "KERJAKAN — Fungsi rank/unrank untuk satu kelas (b Hitam, w Putih, giliran)",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "f0b4",
+                "text": "CEK — unrank(rank(p)) == p untuk SEMUA posisi 1v1 dan 2v1; jumlah indeks = C(36,b)·C(36−b,w)·2",
+                "learn": [],
+                "read": []
+              }
+            ]
+          },
+          {
+            "name": "C. Retrograde analysis, DB ≤ 4 bidak (Brief E2)",
+            "items": [
+              {
+                "id": "f0c1",
+                "text": "PELAJARI — Retrograde analysis dan endgame tablebase",
+                "learn": [
+                  "Aturan pelabelan MENANG/KALAH/SERI, WDL vs DTW, kenapa dibangun dari bidak paling sedikit.",
+                  "Wikipedia: Retrograde analysis",
+                  "Wikipedia: Endgame tablebase"
+                ],
+                "read": []
+              },
+              {
+                "id": "f0c2",
+                "text": "BACA DULU — Thompson (1986) — bagian algoritma",
+                "learn": [],
+                "read": [
+                  "Bagaimana pelabelan mundur lapis demi lapis dilakukan. Catat: langkah-langkah algoritmanya dalam pseudocode Anda sendiri."
+                ]
+              },
+              {
+                "id": "f0c3",
+                "text": "BACA DULU — Schadd, Winands dkk. (2008), Best Play in Fanorona Leads to Draw",
+                "learn": [],
+                "read": [
+                  "Bagian pembangunan endgame database dan verifikasinya. Catat: cara mereka memastikan DB benar (bisa ditiru)."
+                ]
+              },
+              {
+                "id": "f0c4",
+                "text": "BACA DULU — Romein & Bal (2003), Solving Awari with Parallel Retrograde Analysis",
+                "learn": [],
+                "read": [
+                  "Sekilas saja: ide versi cepat (counter + un-move). Belum diimplementasikan; cukup tahu bedanya dengan versi iterasi."
+                ]
+              },
+              {
+                "id": "f0c5",
+                "text": "KERJAKAN — DB 1v1 dengan iterasi sampai stabil (label + DTW)",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "f0c6",
+                "text": "KERJAKAN — DB 2v1 dan 1v2 — anak hasil tangkapan dilihat di tabel 1v1",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "f0c7",
+                "text": "KERJAKAN — DB 3v1, 2v2, 1v3",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "f0c8",
+                "text": "CEK — Uji konsistensi semua posisi: MENANG-n punya anak KALAH-(n−1); KALAH semua anaknya MENANG; SERI tanpa anak KALAH",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "f0c9",
+                "text": "CEK — Cek silang dengan alpha-beta pada ±10.000 posisi acak (DTW ≤ 10)",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "f0c10",
+                "text": "KERJAKAN — Tabel statistik per kelas: jumlah posisi, % MENANG/SERI/KALAH, DTW terpanjang + contoh posisi, waktu → isi Tabel Preliminary Results di proposal",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "f0c11",
+                "text": "KERJAKAN — (Bonus) DB ≤ 5 bidak",
+                "learn": [],
+                "read": []
+              }
+            ]
+          },
+          {
+            "name": "D. Bacaan inti judul (posisi riset Anda)",
+            "items": [
+              {
+                "id": "f0d1",
+                "text": "BACA DULU — Haque, Wei & Müller (ACG 2021), On the Road to Perfection? Evaluating Leela Chess Zero Against Endgame Tablebases",
+                "learn": [],
+                "read": [
+                  "Seluruhnya, fokus metodologi: cara memilih posisi, definisi 'mistake', network mentah vs MCTS 400 simulasi, hasil per decision depth. Catat: 3 metrik yang bisa Anda pakai, dan 2 hal yang BERBEDA di riset Anda."
+                ]
+              },
+              {
+                "id": "f0d2",
+                "text": "BACA DULU — Ju, Wu, Shih & Wu (IJCAI 2025), Bridging Local and Global Knowledge via Transformer in Board Games (ResTNet)",
+                "learn": [],
+                "read": [
+                  "Motivasi (ladder, pola non-lokal), arsitektur blok R/T, eksperimen ladder (59% → 80%). Catat: kenapa CNN kesulitan dan bagaimana argumen itu berlaku/tidak berlaku di papan 6×6."
+                ]
+              },
+              {
+                "id": "f0d3",
+                "text": "BACA DULU — Lan, Zhang, Wu dkk. (NeurIPS 2022), Are AlphaZero-like Agents Robust to Adversarial Perturbations?",
+                "learn": [],
+                "read": [
+                  "Abstrak, pendahuluan, definisi 'langkah yang jelas salah'. Catat: bagaimana mereka membuktikan sebuah langkah objektif salah."
+                ]
+              },
+              {
+                "id": "f0d4",
+                "text": "BACA DULU — Tsai dkk. (CG 2025), Solving 7×7 Killall-Go with Seki Database",
+                "learn": [],
+                "read": [
+                  "Bagaimana database dipakai dalam solving dan bagaimana paper disusun. Catat: struktur bab (template untuk Paper 1)."
+                ]
+              },
+              {
+                "id": "f0d5",
+                "text": "BACA DULU — Wu dkk. (NeurIPS 2023), Game Solving with Online Fine-Tuning",
+                "learn": [],
+                "read": [
+                  "Pendahuluan dan ide metode. Catat: masalah apa yang diselesaikan dan bagaimana bisa dipakai untuk varian 5×5 nanti."
+                ]
+              },
+              {
+                "id": "f0d6",
+                "text": "BACA DULU — Wu dkk. (IEEE ToG), MiniZero",
+                "learn": [],
+                "read": [
+                  "Bagian arsitektur framework dan game yang didukung. Catat: komponen apa yang harus dibuat untuk game baru."
+                ]
+              },
+              {
+                "id": "f0d7",
+                "text": "BACA DULU — arXiv 2609.09094 (Approximate Value Iteration in Self-Play) dan arXiv 2301.11857 (Policy-Value Alignment)",
+                "learn": [],
+                "read": [
+                  "Hanya definisi metrik (blunder rate) dan cara mereka memakai solver sebagai ground truth."
+                ]
+              },
+              {
+                "id": "f0d8",
+                "text": "KERJAKAN — Tulis 1 kalimat isi + 1 kalimat kaitan untuk setiap paper di atas → bahan Related Work",
+                "learn": [],
+                "read": []
+              }
+            ]
+          },
+          {
+            "name": "E. Cek novelty",
+            "items": [
+              {
+                "id": "f0e1",
+                "text": "KERJAKAN — Google Scholar: \"Surakarta\" + solved / endgame database / retrograde / AlphaZero / neural network",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "f0e2",
+                "text": "KERJAKAN — Arsip ICGA Journal dan proceedings ACG/CG 2015–2026: cari paper Surakarta",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "f0e3",
+                "text": "KERJAKAN — Cek siapa saja yang mengutip Haque 2021 (Google Scholar 'Cited by') — apakah ada yang sudah ke Surakarta?",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "f0e4",
+                "text": "KERJAKAN — Simpan temuan ke Library; tulis kalimat klaim novelty yang aman di proposal",
+                "learn": [],
+                "read": []
+              }
+            ]
+          },
+          {
+            "name": "F. Proposal dan email",
+            "items": [
+              {
+                "id": "f0f1",
+                "text": "KERJAKAN — Figur papan dengan lintasan inner/outer dan satu contoh tangkapan loop (TikZ atau gambar)",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "f0f2",
+                "text": "KERJAKAN — Related Work 3 subbab: Surakarta (Winands, Fuchou, Athénan) · DB & solving (Thompson, Schaeffer, Fanorona, lab Prof. Wu) · evaluasi agen (Haque, Lan, ResTNet)",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "f0f3",
+                "text": "KERJAKAN — Isi Preliminary Results dengan angka asli dari bagian C",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "f0f4",
+                "text": "KERJAKAN — Kompilasi di Overleaf; cek semua 'TODO verify' di references.bib dengan DOI/sumber asli",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "f0f5",
+                "text": "KERJAKAN — GitHub: kode + README (cara menjalankan tes, hasil perft, statistik DB)",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "f0f6",
+                "text": "KERJAKAN — Cek NTU Data Science Degree Program (S2/S3) dan TIGP SNHCC (S3): syarat, dokumen, tenggat",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "f0f7",
+                "text": "KERJAKAN — Draf email: perkenalan · paper beliau yang dibaca + kaitannya · hasil awal (angka) · link GitHub + proposal · pertanyaan posisi RA/S2/S3",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "f0f8",
+                "text": "CEK — Ujian lisan tanpa catatan: K1–K3, H1, beda dengan Haque 2021, angka statistik DB",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "f0f9",
+                "text": "KERJAKAN — Kirim email — 7 Januari 2027",
+                "learn": [],
+                "read": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "k1",
+        "name": "Fase K1 — Ground truth",
+        "when": "±2–4 bulan · CPU + RAM (tanpa GPU)",
+        "goal": "DB endgame ≤ 6 bidak dan solusi varian papan kecil. Paper 1.",
+        "groups": [
+          {
+            "name": "A. Implementasi cepat (Brief E3)",
+            "items": [
+              {
+                "id": "k1a1",
+                "text": "BACA DULU — Browne (2014), Bitboard Methods for Games — ICGA J 37(2)",
+                "learn": [],
+                "read": [
+                  "Bagian representasi bitboard dan pembangkitan langkah. Catat: bagaimana lintasan melingkar bisa dibuat dengan bit operation."
+                ]
+              },
+              {
+                "id": "k1a2",
+                "text": "BACA DULU — Fuchou (2018) — bagian bitboard dan tablebase",
+                "learn": [],
+                "read": [
+                  "Catat: cara mereka mengindeks tablebase (bijective mapping) dan ukuran DB yang dicapai."
+                ]
+              },
+              {
+                "id": "k1a3",
+                "text": "PELAJARI — C++ dasar (atau Python + Numba)",
+                "learn": [
+                  "Array, bit operation, kompilasi dengan optimasi (-O2), profiling. C++ juga bekal untuk MiniZero."
+                ],
+                "read": []
+              },
+              {
+                "id": "k1a4",
+                "text": "KERJAKAN — Port generator langkah ke versi cepat",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "k1a5",
+                "text": "CEK — perft versi cepat identik dengan versi Python (E1); ukur kecepatan (posisi/detik) kedua versi",
+                "learn": [],
+                "read": []
+              }
+            ]
+          },
+          {
+            "name": "B. Retrograde cepat",
+            "items": [
+              {
+                "id": "k1b1",
+                "text": "BACA DULU — Romein & Bal (2003) — bagian algoritma secara detail",
+                "learn": [],
+                "read": [
+                  "Counter jumlah anak yang belum terbukti, propagasi lewat predecessor. Catat: pseudocode Anda sendiri."
+                ]
+              },
+              {
+                "id": "k1b2",
+                "text": "PELAJARI — Un-move untuk Surakarta",
+                "learn": [
+                  "Langkah mundur biasa dan langkah mundur tangkapan (memunculkan kembali bidak lawan di petak yang mungkin sepanjang lintasan). Gambar 3 contoh di kertas dulu."
+                ],
+                "read": []
+              },
+              {
+                "id": "k1b3",
+                "text": "KERJAKAN — Retrograde versi counter + un-move",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "k1b4",
+                "text": "CEK — Hasil identik dengan DB iterasi (Fase 0) untuk semua kelas ≤ 4 bidak — label dan DTW",
+                "learn": [],
+                "read": []
+              }
+            ]
+          },
+          {
+            "name": "C. Simetri (Brief E4)",
+            "items": [
+              {
+                "id": "k1c1",
+                "text": "PELAJARI — Grup simetri persegi (D4: 4 rotasi × refleksi)",
+                "learn": [
+                  "Bagaimana sebuah petak (r,c) dipetakan oleh setiap simetri."
+                ],
+                "read": []
+              },
+              {
+                "id": "k1c2",
+                "text": "CEK — Setiap simetri memetakan lintasan inner/outer ke dirinya sendiri (urutan dan loop tetap)",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "k1c3",
+                "text": "CEK — Nilai DB sama untuk posisi dan semua simetrinya (seluruh posisi ≤ 4 bidak)",
+                "learn": [],
+                "read": []
+              }
+            ]
+          },
+          {
+            "name": "D. DB ≤ 6 bidak",
+            "items": [
+              {
+                "id": "k1d1",
+                "text": "KERJAKAN — Bangun semua kelas 5 bidak lalu 6 bidak (±266 juta posisi)",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "k1d2",
+                "text": "CEK — Uji konsistensi seluruh posisi + cek silang alpha-beta sampel acak",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "k1d3",
+                "text": "KERJAKAN — Statistik dan temuan: kelas yang hampir selalu menang, keuntungan giliran, DTW terpanjang + posisinya",
+                "learn": [],
+                "read": []
+              }
+            ]
+          },
+          {
+            "name": "E. Varian papan kecil (Brief E5)",
+            "items": [
+              {
+                "id": "k1e1",
+                "text": "BACA DULU — van der Werf, van den Herik & Uiterwijk (2003), Solving Go on Small Boards — ICGA J 26(2)",
+                "learn": [],
+                "read": [
+                  "Bagaimana mereka mendefinisikan varian kecil dan melaporkan hasilnya. Catat: format tabel hasil."
+                ]
+              },
+              {
+                "id": "k1e2",
+                "text": "BACA DULU — Takizawa (2023), Othello is Solved — arXiv 2310.19387",
+                "learn": [],
+                "read": [
+                  "Hanya pendahuluan dan ringkasan hasil papan kecil (4×4, 6×6). Catat: cara menyatakan hasil 'pemain kedua menang'."
+                ]
+              },
+              {
+                "id": "k1e3",
+                "text": "KERJAKAN — Tulis aturan varian 4×4 dan 5×5: lintasan, loop, posisi awal, siapa jalan duluan, aturan seri, perlakuan garis tengah 5×5",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "k1e4",
+                "text": "CEK — perft varian dihitung manual untuk 2–3 posisi kecil, cocok dengan program",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "k1e5",
+                "text": "KERJAKAN — Pecahkan 4×4 dengan retrograde penuh: nilai posisi awal + panjang permainan sempurna",
+                "learn": [],
+                "read": []
+              }
+            ]
+          },
+          {
+            "name": "F. Proof-number search untuk 5×5 (opsional)",
+            "items": [
+              {
+                "id": "k1f1",
+                "text": "BACA DULU — Allis (1994), tesis PhD — bab proof-number search",
+                "learn": [],
+                "read": [
+                  "Pohon AND/OR, proof number dan disproof number, most-proving node."
+                ]
+              },
+              {
+                "id": "k1f2",
+                "text": "BACA DULU — Kishimoto, Winands, Müller & Saito (2012), Game-Tree Search Using Proof Numbers: The First Twenty Years — ICGA J 35(3)",
+                "learn": [],
+                "read": [
+                  "Survei: PNS, df-pn, dan variannya. Catat: varian mana yang cocok untuk game dengan siklus."
+                ]
+              },
+              {
+                "id": "k1f3",
+                "text": "BACA DULU — Nagai (2002), df-pn (tesis) dan Kishimoto & Müller (2004), A General Solution to the Graph History Interaction Problem — AAAI",
+                "learn": [],
+                "read": [
+                  "Ide df-pn dan masalah GHI pada game dengan pengulangan."
+                ]
+              },
+              {
+                "id": "k1f4",
+                "text": "KERJAKAN — Latihan: PNS pada tic-tac-toe, hasil harus sama dengan solver minimax",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "k1f5",
+                "text": "KERJAKAN — df-pn untuk 5×5 dengan DB sebagai daun; verifikasi dengan DB pada posisi yang bisa dicek",
+                "learn": [],
+                "read": []
+              }
+            ]
+          },
+          {
+            "name": "G. Paper 1",
+            "items": [
+              {
+                "id": "k1g1",
+                "text": "BACA DULU — Schadd dkk. (2008) Fanorona dan Tsai dkk. (2025) Seki Database — sebagai contoh struktur",
+                "learn": [],
+                "read": [
+                  "Catat urutan bab, isi tabel, dan cara menulis klaim 'solved'."
+                ]
+              },
+              {
+                "id": "k1g2",
+                "text": "KERJAKAN — Tulis Paper 1: Solving Small-Board Surakarta Variants and Endgames up to Six Pieces (template LNCS)",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "k1g3",
+                "text": "KERJAKAN — Kirim ke ACG/CG; rilis kode dan DB sebagai open source",
+                "learn": [],
+                "read": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "k2",
+        "name": "Fase K2 — Agen",
+        "when": "±3–6 bulan · GPU",
+        "goal": "Environment Surakarta di MiniZero dan agen terlatih dengan checkpoint.",
+        "groups": [
+          {
+            "name": "A. Teori AlphaZero",
+            "items": [
+              {
+                "id": "k2a1",
+                "text": "PELAJARI — MCTS, UCT, PUCT",
+                "learn": [
+                  "Arti setiap suku rumus PUCT; peran prior policy.",
+                  "AIMA bab 5.4 (sudah dibaca) — ulangi bagian UCT"
+                ],
+                "read": []
+              },
+              {
+                "id": "k2a2",
+                "text": "BACA DULU — Silver dkk. (2017), Mastering the Game of Go without Human Knowledge — Nature 550",
+                "learn": [],
+                "read": [
+                  "Bagian Methods: loop self-play → training → evaluasi, fungsi loss. Catat: diagram loop training."
+                ]
+              },
+              {
+                "id": "k2a3",
+                "text": "BACA DULU — Silver dkk. (2018), AlphaZero — Science 362",
+                "learn": [],
+                "read": [
+                  "Beda AlphaZero dengan AlphaGo Zero; hyperparameter yang dilaporkan."
+                ]
+              },
+              {
+                "id": "k2a4",
+                "text": "BACA DULU — Danihelka dkk. (ICLR 2022), Policy Improvement by Planning with Gumbel",
+                "learn": [],
+                "read": [
+                  "Ide utama dan kapan Gumbel lebih baik (simulasi sedikit). Catat: relevan karena GPU terbatas."
+                ]
+              },
+              {
+                "id": "k2a5",
+                "text": "PELAJARI — Neural network, CNN, ResNet",
+                "learn": [
+                  "Konvolusi, receptive field, residual block, policy head & value head.",
+                  "AIMA bab 21 (deep learning)",
+                  "CS231n catatan CNN"
+                ],
+                "read": []
+              }
+            ]
+          },
+          {
+            "name": "B. MiniZero (Brief E6)",
+            "items": [
+              {
+                "id": "k2b1",
+                "text": "BACA DULU — Paper MiniZero — bagian framework dan eksperimen Othello",
+                "learn": [],
+                "read": [
+                  "Konfigurasi yang dipakai untuk Othello 8×8 (ukuran network, simulasi). Catat sebagai titik awal konfigurasi 6×6."
+                ]
+              },
+              {
+                "id": "k2b2",
+                "text": "PELAJARI — README dan dokumentasi github.com/rlglab/minizero",
+                "learn": [
+                  "Cara instalasi (container, Linux/WSL2), cara menjalankan training, struktur folder."
+                ],
+                "read": []
+              },
+              {
+                "id": "k2b3",
+                "text": "KERJAKAN — Instal MiniZero dan jalankan training Othello konfigurasi kecil",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "k2b4",
+                "text": "CEK — Loss turun dan agen mengalahkan agen acak; catat throughput (game/jam)",
+                "learn": [],
+                "read": []
+              }
+            ]
+          },
+          {
+            "name": "C. Environment Surakarta (Brief E7)",
+            "items": [
+              {
+                "id": "k2c1",
+                "text": "PELAJARI — Kode environment Othello/Go di MiniZero",
+                "learn": [
+                  "Representasi state, daftar langkah legal, fitur input, kondisi akhir, encoding aksi."
+                ],
+                "read": []
+              },
+              {
+                "id": "k2c2",
+                "text": "KERJAKAN — Tulis keputusan desain: ruang aksi (asal×tujuan), fitur input (TANPA fitur 'petak terancam loop'), aturan seri",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "k2c3",
+                "text": "KERJAKAN — Implementasi environment Surakarta 6×6 dan 4×4",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "k2c4",
+                "text": "CEK — perft lewat environment MiniZero identik dengan E1; permainan acak selesai tanpa error",
+                "learn": [],
+                "read": []
+              }
+            ]
+          },
+          {
+            "name": "D. Training (Brief E8–E9)",
+            "items": [
+              {
+                "id": "k2d1",
+                "text": "KERJAKAN — Pilot 4×4: catat throughput; perkirakan waktu GPU untuk 6×6",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "k2d2",
+                "text": "CEK — Agen 4×4: > 95% menang vs acak; bandingkan langkahnya dengan solusi lengkap 4×4",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "k2d3",
+                "text": "KERJAKAN — Training 6×6 dengan checkpoint berkala (minimal awal, tengah, akhir)",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "k2d4",
+                "text": "CEK — Kekuatan naik antar checkpoint; checkpoint akhir mengalahkan baseline alpha-beta buatan sendiri",
+                "learn": [],
+                "read": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "k3",
+        "name": "Fase K3 — Diagnosis",
+        "when": "±3–6 bulan",
+        "goal": "Ukur kesalahan agen terhadap ground truth; uji H1 dan H2. Paper 2.",
+        "groups": [
+          {
+            "name": "A. Desain eksperimen (pre-registrasi)",
+            "items": [
+              {
+                "id": "k3a1",
+                "text": "BACA DULU — Haque dkk. (2021) — baca ulang bagian metodologi secara detail",
+                "learn": [],
+                "read": [
+                  "Cara sampling posisi, pengelompokan per depth, cara melaporkan hasil. Catat: apa yang Anda tiru dan apa yang Anda ubah."
+                ]
+              },
+              {
+                "id": "k3a2",
+                "text": "BACA DULU — Sadmine, Husna & Müller (ACG 2023) dan Husna & Müller (CG 2024), Analysing KataGo",
+                "learn": [],
+                "read": [
+                  "Bagaimana mereka memperluas metode Haque. Catat: metrik tambahan."
+                ]
+              },
+              {
+                "id": "k3a3",
+                "text": "PELAJARI — Statistik: uji dua proporsi, selang kepercayaan 95%, koreksi Holm/Bonferroni, ukuran sampel",
+                "learn": [
+                  "Hitung sendiri: ±1.100 posisi per kelompok untuk mendeteksi 5% vs 8% (α 0,05, power 0,8).",
+                  "Buku/kuliah statistik dasar mana pun (bab uji proporsi)"
+                ],
+                "read": []
+              },
+              {
+                "id": "k3a4",
+                "text": "KERJAKAN — Tulis dokumen pre-registrasi: definisi kategori L/N/M/T, definisi blunder, metrik, kondisi, kriteria keputusan H1 — SEBELUM evaluasi",
+                "learn": [],
+                "read": []
+              }
+            ]
+          },
+          {
+            "name": "B. Set uji dan evaluasi (Brief E10–E11)",
+            "items": [
+              {
+                "id": "k3b1",
+                "text": "KERJAKAN — Set uji dari DB: ≥ 2.000 posisi per kategori, seimbang per kelas bidak dan kelompok DTW",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "k3b2",
+                "text": "KERJAKAN — Evaluasi: network mentah, MCTS 16/64/256/800 simulasi, 3 checkpoint",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "k3b3",
+                "text": "KERJAKAN — Kontrol: evaluasi yang sama di 4×4 (ground truth lengkap)",
+                "learn": [],
+                "read": []
+              }
+            ]
+          },
+          {
+            "name": "C. Uji H1 (Brief E12)",
+            "items": [
+              {
+                "id": "k3c1",
+                "text": "KERJAKAN — Uji dua proporsi L vs N per kondisi + selang kepercayaan + koreksi berganda",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "k3c2",
+                "text": "KERJAKAN — Tulis kesimpulan tegas sesuai kriteria pre-registrasi (didukung / tidak didukung / campuran)",
+                "learn": [],
+                "read": []
+              }
+            ]
+          },
+          {
+            "name": "D. Uji H2 (Brief E13)",
+            "items": [
+              {
+                "id": "k3d1",
+                "text": "BACA DULU — ResTNet (IJCAI 2025) — baca ulang bagian arsitektur dan kode di halaman proyek RLG",
+                "learn": [],
+                "read": [
+                  "Detail blok R/T, jumlah parameter, cara training. Catat: konfigurasi yang bisa ditiru."
+                ]
+              },
+              {
+                "id": "k3d2",
+                "text": "BACA DULU — Wang dkk. (ICML 2023), Adversarial Policies Beat Superhuman Go AIs",
+                "learn": [],
+                "read": [
+                  "Bagian tentang kelemahan sistematis dan ladder/cyclic group. Catat: argumen kenapa kelemahan bertahan meski network kuat."
+                ]
+              },
+              {
+                "id": "k3d3",
+                "text": "KERJAKAN — Latih ResNet vs ResTNet dengan anggaran sama, ≥ 2 seed per arsitektur; bandingkan blunder rate kategori L",
+                "learn": [],
+                "read": []
+              }
+            ]
+          },
+          {
+            "name": "E. Paper 2",
+            "items": [
+              {
+                "id": "k3e1",
+                "text": "KERJAKAN — Judul netral dulu; ganti judul tegas setelah hasil keluar",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "k3e2",
+                "text": "KERJAKAN — Kirim ke IEEE ToG atau venue AI utama",
+                "learn": [],
+                "read": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "name": "Fase lanjutan — bahan S3 (RQ4)",
+        "when": "setelah K3",
+        "goal": "Memperluas riset menjadi disertasi.",
+        "groups": [
+          {
+            "name": "",
+            "items": [
+              {
+                "id": "s3a1",
+                "text": "BACA DULU — Wu dkk. (ICLR 2022), AlphaZero-based Proof Cost Network to Aid Game Solving",
+                "learn": [],
+                "read": [
+                  "Bagaimana network dipakai untuk memandu proof search. Catat: bisakah dipakai untuk varian Surakarta yang lebih besar?"
+                ]
+              },
+              {
+                "id": "s3a2",
+                "text": "BACA DULU — Shih dkk. (AAAI 2022), A Novel Approach to Solving Goal-Achieving Problems for Board Games",
+                "learn": [],
+                "read": [
+                  "Konsep relevance zone. Catat: apakah ada analog 'zona relevan' untuk lintasan Surakarta?"
+                ]
+              },
+              {
+                "id": "s3a3",
+                "text": "KERJAKAN — Memakai DB untuk memperbaiki agen (target training tambahan atau probe saat search)",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "s3a4",
+                "text": "KERJAKAN — Memecahkan varian lebih besar dengan solver berbasis NN, diverifikasi dengan retrograde",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "s3a5",
+                "text": "KERJAKAN — Menguji hipotesis non-lokal di game lain",
+                "learn": [],
+                "read": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "p",
+        "name": "Siap presentasi kapan saja",
+        "when": "berjalan terus",
+        "goal": "Semua yang ada di proposal bisa dijelaskan lisan dalam bahasa Inggris, tanpa catatan.",
+        "groups": [
+          {
+            "name": "P1. Konsep yang wajib dipahami (1 menit, bisa digambar, bisa menjawab \"kenapa?\")",
+            "items": [
+              {
+                "id": "p1a",
+                "text": "Surakarta: aturan lengkap, gambar lintasan + 4 loop dari ingatan, kenapa sudut tidak di lintasan, aturan seri, sejarah singkat dan juara Olympiad",
+                "learn": [
+                  "Wikipedia: Surakarta (game)"
+                ],
+                "read": [
+                  "Winands (2015) — The Surakarta Bot Revealed"
+                ]
+              },
+              {
+                "id": "p1b",
+                "text": "Implementasi dan verifikasi: representasi papan dan alasannya, perft dan divide, angka perft awal",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "p1c",
+                "text": "Ruang posisi: rumus C(36,b)·C(36−b,w)·2 dan kenapa ×2; ≤ 6 bidak ≈ 266 juta; seluruh game ≈ 7,6×10¹⁶; memori",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "p1d",
+                "text": "Endgame DB dan retrograde: WDL vs DTW, pelabelan, kenapa seri muncul tanpa riwayat, urutan kelas, versi sederhana vs cepat, indeks dan simetri, cara membuktikan DB benar",
+                "learn": [],
+                "read": [
+                  "Thompson (1986)",
+                  "Romein & Bal (2003)"
+                ]
+              },
+              {
+                "id": "p1e",
+                "text": "Game solving: ultra-weak/weak/strong, AND/OR, PNS, df-pn, GHI; game yang sudah dipecahkan beserta hasilnya",
+                "learn": [],
+                "read": [
+                  "Allis (1994) — bab PNS",
+                  "Schaeffer (2007)",
+                  "Schadd (2008)"
+                ]
+              },
+              {
+                "id": "p1f",
+                "text": "MCTS dan AlphaZero: UCT/PUCT (arti setiap suku), policy + value, self-play, loop training; beda AlphaZero/MuZero/Gumbel; apa yang perlu dibuat untuk game baru di MiniZero",
+                "learn": [],
+                "read": [
+                  "Silver (2018)",
+                  "Schrittwieser (2020)",
+                  "Danihelka (2022)",
+                  "Paper MiniZero"
+                ]
+              },
+              {
+                "id": "p1g",
+                "text": "Neural network dan non-lokalitas: CNN/ResNet, receptive field, ladder di Go, Transformer/self-attention, ResTNet",
+                "learn": [
+                  "CS231n (CNN, receptive field)",
+                  "The Illustrated Transformer (Jay Alammar)"
+                ],
+                "read": [
+                  "ResTNet (IJCAI 2025)",
+                  "Lan (2022)",
+                  "Adversarial Policies Beat Superhuman Go AIs"
+                ]
+              },
+              {
+                "id": "p1h",
+                "text": "Statistik K3: uji dua proporsi, selang kepercayaan 95%, p-value, ukuran sampel; \"tidak signifikan\" ≠ \"terbukti tidak ada efek\"",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "p1i",
+                "text": "Literatur: 1 kalimat isi + 1 kalimat kaitan untuk setiap paper; beda riset ini dengan Haque 2021; peta paper lab Prof. Wu",
+                "learn": [],
+                "read": []
+              }
+            ]
+          },
+          {
+            "name": "P2. Angka yang harus hafal",
+            "items": [
+              {
+                "id": "p2a",
+                "text": "6×6, 12 bidak per pemain, 2 lintasan, 4 loop, 24 entri per lintasan, 20 petak unik",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "p2b",
+                "text": "Perft 16 / 256 / 5.382 / 111.122",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "p2c",
+                "text": "≤ 6 bidak = 265.883.268; kelas 3v3 = 77.911.680; seluruh game ≈ 7,6×10¹⁶",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "p2d",
+                "text": "Branching factor ≈ 22; panjang game ≈ 54 ply (Winands); permainan acak rata-rata ±241 ply, Hitam vs Putih ±50:50",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "p2e",
+                "text": "Statistik DB sendiri (isi setelah Fase 0)",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "p2f",
+                "text": "Tahun dan venue paper-paper kunci",
+                "learn": [],
+                "read": []
+              }
+            ]
+          },
+          {
+            "name": "P3. Pertanyaan sulit — tulis jawabannya, latih lisan",
+            "items": [
+              {
+                "id": "p3a",
+                "text": "\"What is new compared with Haque et al. 2021?\"",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "p3b",
+                "text": "\"Why Surakarta? Isn't it a niche game?\"",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "p3c",
+                "text": "\"How do you know your database is correct?\"",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "p3d",
+                "text": "\"Why only up to six pieces? Will the agent even make errors there?\"",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "p3e",
+                "text": "\"How exactly do you define a 'loop-capture position'?\"",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "p3f",
+                "text": "\"What if the agent turns out to be perfect?\"",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "p3g",
+                "text": "⚠ \"The board is only 6×6 — the receptive field covers the whole board after a few layers. Why would loops be hard?\" (geser argumen dari jarak ke bentuk jalur; H1 bisa saja tidak terbukti)",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "p3h",
+                "text": "\"How are your small-board variant rules justified?\"",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "p3i",
+                "text": "\"How much GPU time do you need for K2?\"",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "p3j",
+                "text": "\"What will you do in your first month in the lab?\"",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "p3k",
+                "text": "\"Can you code in C++?\"",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "p3l",
+                "text": "\"Are Surakarta's symmetries valid given the circuits?\"",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "p3m",
+                "text": "\"Why retrograde instead of proof-number search?\"",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "p3n",
+                "text": "\"Weak vs strong solving — which one are you doing?\"",
+                "learn": [],
+                "read": []
+              }
+            ]
+          },
+          {
+            "name": "P4. Bahan presentasi",
+            "items": [
+              {
+                "id": "p4a",
+                "text": "Elevator pitch 1 menit (bahasa Inggris): masalah → celah → usulan → hasil awal",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "p4b",
+                "text": "Versi 5 menit dan versi 15 menit",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "p4c",
+                "text": "Slide utama 10–12: judul, Surakarta + aturan, motivasi, related work + celah, K1–K3, H1/H2, metode K1, metode K2–K3, hasil awal, timeline, kontribusi, penutup",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "p4d",
+                "text": "Slide cadangan: detail retrograde, rumus posisi, definisi metrik, jawaban pertanyaan sulit",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "p4e",
+                "text": "Demo: tes perft + satu posisi dari DB beserta labelnya (rekam video cadangan)",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "p4f",
+                "text": "Gambar papan dengan lintasan dan contoh tangkapan loop",
+                "learn": [],
+                "read": []
+              }
+            ]
+          },
+          {
+            "name": "P5. Latihan",
+            "items": [
+              {
+                "id": "p5a",
+                "text": "Rekam diri presentasi dalam bahasa Inggris, tonton ulang, perbaiki",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "p5b",
+                "text": "Latih istilah: retrograde analysis, ground truth, receptive field, blunder rate, game-theoretic value, distance-to-win, perfect play",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "p5c",
+                "text": "Simulasi tanya jawab dengan pertanyaan P3 secara acak",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "p5d",
+                "text": "Ujian mandiri: jelaskan setiap konsep P1 di papan tulis kosong tanpa catatan",
+                "learn": [],
+                "read": []
+              },
+              {
+                "id": "p5e",
+                "text": "Ulangi ujian lisan setiap kali satu fase selesai",
+                "learn": [],
+                "read": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "legend": "BACA DULU = baca sebelum mengerjakan langkah di bawahnya · PELAJARI = konsep/materi · KERJAKAN = implementasi atau tulisan · CEK = verifikasi; jangan lanjut kalau gagal · Brief E1–E13 = research/RESEARCH_BRIEF.md"
+  }
 }

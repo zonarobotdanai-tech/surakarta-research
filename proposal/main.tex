@@ -1,6 +1,9 @@
 % =====================================================================
-%  Research Proposal -- Surakarta 6x6 Endgame Databases
-%  Template: Springer LNCS (llncs.cls)
+%  Research Proposal -- Surakarta: exact solutions + AlphaZero diagnosis
+%  Template: proposal riset umum (article, A4, 11pt) untuk dikirim ke
+%  calon pembimbing / lampiran pendaftaran (NTU Data Science, TIGP).
+%  Bukan format konferensi. Jika nanti menulis paper untuk ACG/CG,
+%  baru pakai template Springer LNCS (llncs.cls).
 %
 %  CATATAN UNTUK PENULIS (hapus semua komentar ini sebelum dikirim):
 %  - Target panjang: 3-5 halaman termasuk referensi.
@@ -13,9 +16,11 @@
 %    secara lisan tanpa catatan. (Pelajaran dari presentasi sebelumnya.)
 % =====================================================================
 
-\documentclass[runningheads]{llncs}
+\documentclass[11pt,a4paper]{article}
 
+\usepackage[margin=2.5cm]{geometry}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{graphicx}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}          % tabel yang rapi
@@ -26,6 +31,7 @@
 % Penanda TODO berwarna merah -- hapus definisi ini di versi final
 % agar TODO yang tertinggal menyebabkan error dan tidak ikut terkirim.
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\keywords}[1]{\par\medskip\noindent\textbf{Keywords:} #1}
 
 \begin{document}
 
@@ -35,18 +41,36 @@
 % JUDUL BELUM DITENTUKAN -- diputuskan setelah fase belajar (rencana:
 % 1 Januari 2027). Kumpulkan ide judul di aplikasi Research Tracker,
 % halaman "Research Title".
-\title{\todo{Research title -- decide after the learning phase}\thanks{Research
-       proposal submitted to Prof.\ Ti-Rong Wu, Institute of Information
-       Science, Academia Sinica.}}
-
-\titlerunning{Research Proposal: Surakarta Endgames}
+%
+% KANDIDAT TERKUAT (judul payung, 18 Des 2026):
+%   Exact Surakarta Endgame Solutions as Ground Truth for Diagnosing
+%   Non-Local Tactical Errors in AlphaZero-style Agents
+%   (ID: Solusi Eksak Endgame Surakarta sebagai Ground Truth untuk
+%    Mendiagnosis Kesalahan Taktik Non-Lokal pada Agen Bergaya AlphaZero)
+%
+% STRUKTUR RISET (K1 -> K2 -> K3):
+%   K1 Ground truth : DB endgame 6x6 <= 6 bidak + solve varian papan kecil
+%                     (tanpa GPU, hasil pasti).
+%   K2 Agen         : tambahkan Surakarta ke MiniZero, latih agen
+%                     AlphaZero/Gumbel (butuh GPU).
+%   K3 Diagnosis    : ukur kesalahan agen terhadap K1; uji H1 (kesalahan
+%                     menumpuk pada tangkapan loop = "ladder"-nya Surakarta)
+%                     dan H2 (arsitektur global seperti ResTNet mengurangi
+%                     kesalahan itu).
+% Kebaruan BUKAN metode audit (sudah ada: Haque dkk. 2021 di catur), tetapi:
+% (a) solusi eksak pertama Surakarta, (b) mekanik tangkapan non-lokal lewat
+% lintasan, (c) hipotesis loop ~ ladder yang terkait ResTNet (lab Prof. Wu).
+\title{\textbf{Research Proposal}\\[0.5em]
+       \large \todo{Research title -- decide after the learning phase}}
 
 % TODO: ganti nama, afiliasi, email, dan link GitHub di bawah ini.
-\author{Your Full Name}
-\authorrunning{F. Lastname}
-\institute{Current Affiliation, City, Country\\
-\email{your.email@example.com}\\
-\url{https://github.com/yourname/surakarta}}
+\author{Your Full Name\\
+  \small Current Affiliation, City, Country\\
+  \small \texttt{your.email@example.com} \quad
+  \url{https://github.com/yourname/surakarta}\\[0.5em]
+  \small Prepared for Prof.\ Ti-Rong Wu, Institute of Information Science,
+  Academia Sinica}
+\date{\todo{Month Year}}
 
 \maketitle
 
@@ -63,16 +87,18 @@ order of $10^{16}$ positions, far beyond what can be solved exhaustively.
 has been published'' -- verify before claiming.}
 We propose to build endgame databases for the standard $6\times6$ board
 using retrograde analysis, giving the perfect-play value and
-distance-to-win of every position with few pieces remaining.
+distance-to-win of every position with few pieces remaining, and to solve
+small-board Surakarta variants (K1).
 \todo{Preliminary result with REAL numbers, e.g., ``We have solved all
 positions with up to $k$ pieces ($N$ positions) in $T$ minutes, and found
 that ...''}
-The databases can strengthen game-playing programs and serve as ground
-truth for measuring the accuracy of AlphaZero-style value networks, such as
-those trained with MiniZero.
+These exact results then serve as ground truth for diagnosing where
+AlphaZero-style agents trained with MiniZero make errors (K2--K3), in
+particular on loop captures, a long-range tactic we hypothesise to be
+hard for such agents, much like ladders in Go.
 
-\keywords{Surakarta \and Endgame Database \and Retrograde Analysis \and
-Game Solving \and AlphaZero}
+\keywords{Surakarta; Endgame Database; Retrograde Analysis;
+Game Solving; AlphaZero; MiniZero}
 \end{abstract}
 
 % =====================================================================
@@ -112,16 +138,23 @@ restrict the number of remaining pieces, as was done for chess
 
 \todo{Personal motivation, 2--3 sentences (Indonesian background).}
 
-This proposal aims to:
+This proposal has three stages, each building on the previous one:
 \begin{itemize}
-  \item build endgame databases for $6\times6$ Surakarta with up to $k$
-        pieces, storing the value and distance-to-win of each position;
-  \item analyse what the databases reveal about the game, e.g., which
-        material balances are wins, and the longest forced wins;
-  \item use the databases as ground truth to evaluate the endgame
-        accuracy of AlphaZero-style agents trained with MiniZero
-        \cite{wu2025minizero}.
+  \item \textbf{K1 -- Ground truth.} Build endgame databases for
+        $6\times6$ Surakarta with up to $k$ pieces (value and
+        distance-to-win of each position), and solve small-board
+        Surakarta variants from their initial positions.
+  \item \textbf{K2 -- Agents.} Add Surakarta to the MiniZero framework
+        \cite{wu2025minizero} and train AlphaZero-style agents.
+  \item \textbf{K3 -- Diagnosis.} Use K1 as ground truth to measure where
+        these agents make errors, and test whether errors concentrate in
+        positions that require loop captures---a long-range, non-local
+        tactic that may play the role of the ladder in Go, a known
+        weakness of AlphaZero-style networks \cite{ju2025restnet}.
 \end{itemize}
+\todo{Novelty statement: evaluating AlphaZero-style engines against
+tablebases has been done in chess \cite{haque2021road}; the new parts here
+are the first exact results for Surakarta and the loop-capture hypothesis.}
 
 % =====================================================================
 \section{Background and Related Work}
@@ -151,6 +184,14 @@ MuZero \cite{schrittwieser2020muzero}; Gumbel variants
 Strong agents can also be used to analyse a game, e.g., WallZero
 \cite{chen2026wallzero} and strength estimation \cite{chen2025strength}.}
 
+\subsection{Weaknesses of AlphaZero-style Agents and Exact Evaluation}
+\todo{Leela Chess Zero evaluated against 3--4 piece tablebases
+\cite{haque2021road} (closest prior work); adversarial perturbations
+mislead AlphaZero-like Go agents \cite{lan2022robust}; ladders as a
+non-local pattern and the ResTNet architecture \cite{ju2025restnet};
+Fanorona solved with endgame databases plus proof-number search
+\cite{schadd2008fanorona}.}
+
 % =====================================================================
 \section{Research Questions}
 % =====================================================================
@@ -159,9 +200,16 @@ Strong agents can also be used to analyse a game, e.g., WallZero
         at most $k$ pieces, what is the perfect-play value and the
         distance-to-win, and how far can $k$ be pushed on commodity
         hardware?
-  \item[RQ2.] How accurate are the value estimates of an AlphaZero-style
-        agent on these endgame positions, compared with the database?
-  \item[RQ3 (future).] Can database-labelled positions improve the agent,
+  \item[RQ1b (K1).] What is the game-theoretic value of small-board
+        Surakarta variants from their initial positions (first-player win,
+        second-player win, or draw)?
+  \item[RQ2 (K2--K3).] How accurate are the value estimates and move
+        choices of an AlphaZero-style agent on these endgame positions,
+        compared with the database?
+  \item[RQ3 (K3).] Are the agent's errors more frequent in positions whose
+        only winning move is a loop capture (H1), and does an architecture
+        with global attention such as ResTNet reduce them (H2)?
+  \item[RQ4 (future).] Can database-labelled positions improve the agent,
         for example as additional training targets or as a probe during
         search?
 \end{description}
@@ -262,14 +310,16 @@ the game itself.}
     \toprule
     Period & Milestone \\
     \midrule
-    Months 1--2  & Study MiniZero and the lab's solvers in depth; extend
-                   databases to $m=7$; symmetry reduction. \\
-    Months 3--5  & Push to $m=8$ with compression or external memory;
-                   analyse findings about the game. \\
-    Months 6--8  & Train or obtain a MiniZero Surakarta agent; measure its
-                   endgame accuracy against the databases (RQ2). \\
-    Months 9--12 & Explore using databases to improve the agent (RQ3);
-                   write-up for ACG/CG or IEEE ToG. \\
+    Months 1--3  & K1: complete and verify endgame databases up to
+                   $m=6$; solve the smallest board variants; write-up
+                   for ACG/CG. \\
+    Months 3--6  & K2: study MiniZero; add a Surakarta environment;
+                   train agents on small boards, then on $6\times6$. \\
+    Months 6--9  & K3: measure agent errors against K1 (RQ2); test the
+                   loop-capture hypothesis H1 and the architecture
+                   comparison H2 (RQ3). \\
+    Months 9--12 & Write-up of K3 (e.g., IEEE ToG or a main AI venue);
+                   explore using databases to improve agents (RQ4). \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -282,14 +332,17 @@ the game itself.}
         and distance-to-win, released as open source.
   \item New facts about the game, such as which material balances are
         forced wins and the longest forced sequences.
+  \item The first published solutions of small-board Surakarta variants.
+  \item A Surakarta environment for MiniZero, released as open source.
   \item A ground-truth benchmark for evaluating AlphaZero-style agents in
-        Surakarta endgames.
+        Surakarta endgames, and evidence on whether loop captures are a
+        systematic blind spot for such agents.
 \end{enumerate}
 
 % =====================================================================
 %  REFERENCES
 % =====================================================================
-\bibliographystyle{splncs04}
+\bibliographystyle{plainurl}
 \bibliography{references}
 
 \end{document}

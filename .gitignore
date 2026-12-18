@@ -11,3 +11,5 @@ __pycache__/
 proposal/*.aux
 proposal/*.out
 proposal/*.toc
+# Copyrighted textbook: keep local, never commit
+tracker/library/aima.pdf

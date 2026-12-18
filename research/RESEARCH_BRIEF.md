@@ -1,0 +1,282 @@
+# Research Brief: Percobaan di PC GPU
+
+**Judul riset:** *Exact Surakarta Endgame Solutions as Ground Truth for Diagnosing Non-Local Tactical Errors in AlphaZero-style Agents*
+
+**Status:** rencana percobaan, versi 1 (18 Des 2026). Perbarui dokumen ini setiap kali rencana berubah.
+
+**Aturan main:** semua kode ditulis sendiri. Dokumen ini hanya menjelaskan **apa** yang diuji, **bagaimana** mengukurnya, dan **kapan** sebuah hasil dianggap berhasil.
+
+---
+
+## 0. Ringkasan
+
+| Tahap | Pertanyaan | Hardware utama | Hasil akhir |
+|---|---|---|---|
+| **K1**: Ground truth | Apa nilai pasti setiap posisi ≤ 6 bidak? Siapa yang menang di varian papan kecil? | **CPU + RAM** (GPU tidak dipakai) | DB endgame + statistik; solusi varian 4×4 (dan 5×5) |
+| **K2**: Agen | Bisakah MiniZero melatih agen Surakarta yang kuat? | **GPU** | Environment Surakarta di MiniZero; checkpoint agen |
+| **K3**: Diagnosis | Di mana agen salah? Apakah kesalahan menumpuk pada tangkapan loop? | GPU (evaluasi) + hasil K1 | Tabel *blunder rate*; uji H1 dan H2 |
+
+**Hipotesis:**
+- **H1:** *blunder rate* agen lebih tinggi pada posisi yang langkah menangnya **hanya** berupa tangkapan loop dibanding posisi yang langkah menangnya **hanya** berupa langkah biasa.
+- **H2:** arsitektur dengan perhatian global (gaya ResTNet) menurunkan *blunder rate* pada posisi loop dibanding ResNet biasa dengan anggaran training yang sama.
+
+---
+
+## 1. Persiapan PC dan aturan pencatatan
+
+### 1.1 Isi spesifikasi PC (wajib, untuk laporan)
+
+| Komponen | Isi |
+|---|---|
+| CPU (model, jumlah core/thread) | |
+| RAM | |
+| GPU (model, VRAM) | |
+| Penyimpanan kosong | |
+| OS | |
+| Versi driver NVIDIA / CUDA | |
+| Versi Python / compiler C++ | |
+
+### 1.2 Kebutuhan minimum
+
+| Kebutuhan | Untuk apa | Minimum yang disarankan |
+|---|---|---|
+| RAM | DB ≤ 6 bidak (±266 juta posisi × 1 byte ≈ 266 MB, ditambah struktur kerja) | 16 GB |
+| RAM | DB ≤ 7 bidak (±2,4 GB) / ≤ 8 bidak (±17,7 GB pada 1 byte) | 32 GB / 64 GB, hanya kalau ingin diperluas |
+| GPU | Training MiniZero | GPU NVIDIA dengan CUDA; VRAM ≥ 8 GB untuk network kecil |
+| OS | MiniZero | **Linux.** Cek README `rlglab/minizero`: framework ini dirancang untuk Linux dengan GPU NVIDIA dan berjalan di dalam container. Di Windows, kemungkinan besar butuh **WSL2 + Docker/Podman + NVIDIA Container Toolkit**. Pastikan dulu di E6. |
+
+### 1.3 Aturan pencatatan (berlaku untuk SEMUA percobaan)
+
+Setiap kali menjalankan percobaan, catat:
+1. **ID percobaan** (misalnya `E3-run02`), tanggal, dan **git commit hash** kode yang dipakai.
+2. **Konfigurasi lengkap**: parameter dan **seed acak**.
+3. **Hardware**: PC mana, berapa thread/GPU yang dipakai.
+4. **Waktu jalan** dan **puncak memori**.
+5. **Output mentah** disimpan sebagai CSV/JSON di `results/<ID>/`. Jangan hanya menyimpan screenshot.
+6. Satu baris ringkasan di **log percobaan** (bagian 7).
+
+Struktur folder yang disarankan:
+```
+research/
+  RESEARCH_BRIEF.md     ← dokumen ini
+  results/              ← satu subfolder per run, berisi config + output mentah
+  notes/                ← catatan analisis
+```
+
+Prinsip: **hasil yang tidak bisa diulang tidak boleh masuk paper.** Simpan seed, commit, dan config.
+
+---
+
+## 2. K1: Ground truth (CPU + RAM)
+
+### E1. Verifikasi engine di PC GPU
+- **Tujuan:** memastikan generator langkah memberi hasil yang sama persis di PC baru.
+- **Langkah:** jalankan semua tes (`pytest`), perft, dan permainan acak.
+- **Angka acuan:**
+
+| Posisi | Depth 1 | Depth 2 | Depth 3 | Depth 4 | Depth 5 |
+|---|---|---|---|---|---|
+| Awal (Hitam jalan) | 16 | 256 | 5.382 | 111.122 | 2.572.484 |
+| Posisi B | 6 | 44 | 247 | | |
+| Posisi M | 25 | 603 | 14.580 | | |
+
+- **Berhasil jika:** semua angka cocok persis dan semua tes lulus.
+- **Kalau gagal:** **berhenti.** Semua percobaan berikutnya bergantung pada E1.
+
+### E2. DB baseline ≤ 4 bidak (versi sederhana)
+- **Tujuan:** DB pertama yang **mudah dibuktikan benar**. Dipakai sebagai pembanding untuk versi cepat.
+- **Metode:** retrograde dengan iterasi sampai stabil, dibangun per kelas dengan urutan 1v1 → 2v1, 1v2 → 3v1, 2v2, 1v3.
+- **Simpan per posisi:** label (MENANG/KALAH/SERI) dan jarak (DTW).
+- **Verifikasi:**
+  1. **Uji konsistensi** untuk semua posisi: setiap MENANG-n punya minimal satu anak KALAH-(n−1); setiap KALAH-n semua anaknya MENANG, dan minimal satu anaknya MENANG-(n−1); setiap SERI tidak punya anak KALAH dan punya minimal satu anak SERI.
+  2. **Cek silang** dengan alpha-beta biasa pada ±10.000 posisi acak yang DTW-nya kecil (≤ 10 ply).
+  3. **Jumlah posisi per kelas** cocok dengan rumus C(36,b)·C(36−b,w)·2 (misalnya 1v1 = 2.520 dan 2v2 = 706.860).
+- **Output:** tabel per kelas berisi jumlah posisi, % MENANG / SERI / KALAH, DTW terpanjang (dan contoh posisinya), waktu, dan memori.
+- **Berhasil jika:** ketiga verifikasi lulus 100%.
+- **Catatan:** tentukan dan tulis dulu **aturan seri** (pengulangan / batas langkah tanpa tangkapan). Dalam retrograde murni, posisi yang tidak terlabeli dianggap SERI. Jelaskan di laporan bagaimana ini berhubungan dengan aturan resmi.
+
+### E3. DB cepat ≤ 6 bidak
+- **Tujuan:** DB lengkap ±266 juta posisi.
+- **Metode:** implementasi cepat (C++ atau Numba), boleh memakai metode counter + un-move. Indeks posisi memakai ranking kombinatorial.
+- **Verifikasi wajib:**
+  1. Untuk semua kelas ≤ 4 bidak, hasilnya **identik** dengan E2 (label dan DTW, posisi per posisi).
+  2. Uji konsistensi seperti E2, untuk **semua** posisi ≤ 6 bidak.
+  3. Cek silang dengan alpha-beta pada sampel acak.
+- **Output:** tabel statistik per kelas (1v1 sampai 3v3), file DB, waktu dan memori per kelas.
+- **Berhasil jika:** identik dengan E2 dan uji konsistensi lulus 100%.
+- **Pertanyaan menarik untuk dicatat:**
+  - Kelas mana yang hampir selalu menang?
+  - Apakah ada keuntungan bagi pemain yang sedang jalan?
+  - Berapa DTW terpanjang, dan seperti apa posisinya?
+
+### E4. Simetri papan
+- **Tujuan:** mengetahui apakah 8 simetri papan (4 rotasi × refleksi) mempertahankan aturan Surakarta.
+- **Metode:** untuk setiap simetri, cek bahwa lintasan inner dan outer dipetakan ke lintasan yang sama (urutan dan posisi loop tetap). Lalu cek pada DB: nilai posisi = nilai posisi hasil simetrinya, untuk semua posisi ≤ 4 bidak.
+- **Berhasil jika:** semua posisi cocok. Baru setelah itu simetri boleh dipakai untuk menghemat memori.
+- **Kalau gagal:** catat simetri mana yang tidak berlaku. Itu juga temuan.
+
+### E5. Varian papan kecil
+- **Langkah 1, definisi aturan (sebelum menghitung apa pun):** tuliskan aturan varian 4×4 (dan 5×5) dengan prinsip yang jelas: bentuk lintasan, letak loop, jumlah dan posisi awal bidak, siapa jalan duluan, aturan seri. Untuk 5×5, putuskan secara eksplisit bagaimana garis tengah diperlakukan.
+- **Langkah 2:** verifikasi generator langkah varian dengan perft tulisan tangan untuk posisi-posisi kecil.
+- **Langkah 3:** pecahkan **4×4** dengan retrograde penuh. Seluruh ruang posisinya kecil (±4,5 juta posisi untuk 4 bidak per pemain), jadi semua posisi bisa dilabeli.
+- **Langkah 4 (opsional):** 5×5 dengan DB + proof-number search / df-pn. Verifikasi hasil df-pn dengan DB pada posisi yang bisa dicek.
+- **Output:** nilai posisi awal (pemain pertama menang / pemain kedua menang / seri), panjang permainan sempurna, dan statistik seluruh ruang posisi.
+- **Catatan:** varian 4×4 yang sudah dipecahkan penuh adalah **ground truth yang lengkap untuk seluruh permainan**, bukan hanya endgame. Ini sangat berguna untuk K3 versi papan kecil (E8 dan E11).
+
+---
+
+## 3. K2: Agen (GPU)
+
+### E6. Instalasi MiniZero dan reproduksi contoh
+- **Tujuan:** memastikan MiniZero berjalan benar di PC ini **sebelum** menambahkan Surakarta.
+- **Langkah:** ikuti README `rlglab/minizero`, lalu jalankan training singkat pada game yang sudah didukung (misalnya Othello) dengan konfigurasi kecil.
+- **Catat:** cara instalasi yang berhasil (WSL2/Docker/Linux), versi, dan throughput (game self-play per jam, langkah training per jam).
+- **Berhasil jika:** training berjalan, loss turun, dan agen hasil training mengalahkan agen acak.
+
+### E7. Environment Surakarta di MiniZero
+- **Tujuan:** menambahkan Surakarta (6×6 dan varian kecil) sebagai environment MiniZero.
+- **Pelajari dulu:** cara environment lain (Othello/Go) diimplementasikan: representasi state, daftar langkah legal, fitur input network, dan kondisi akhir.
+- **Keputusan desain yang harus ditulis:**
+  1. **Ruang aksi.** Cara langkah dikodekan sebagai indeks, misalnya (petak asal, petak tujuan) = 36 × 36. Tangkapan dan langkah biasa ke petak yang sama perlu dibedakan atau tidak?
+  2. **Fitur input.** Bidak sendiri, bidak lawan, giliran. Opsional: riwayat beberapa langkah. Jangan menambahkan fitur "petak yang bisa ditangkap lewat loop", karena itu justru yang ingin diuji apakah dipelajari sendiri oleh network. Catat keputusan ini di laporan.
+  3. **Aturan seri dan batas panjang game**, konsisten dengan K1.
+- **Verifikasi:** perft lewat environment MiniZero harus **identik** dengan E1. Kalau berbeda, environment-nya salah.
+- **Berhasil jika:** perft identik dan permainan acak berjalan sampai selesai tanpa error.
+
+### E8. Pilot training di varian 4×4
+- **Tujuan:** murah dan cepat, untuk mengukur throughput dan memastikan agen benar-benar belajar.
+- **Langkah:** latih agen AlphaZero (atau Gumbel AlphaZero) di 4×4 dengan network kecil.
+- **Ukur:**
+  - throughput (game per jam);
+  - win rate melawan agen acak dan melawan agen "selalu menangkap jika bisa";
+  - akurasi terhadap solusi lengkap E5.
+- **Kegunaan:** dari throughput di sini, **perkirakan** waktu GPU untuk 6×6 sebelum menjalankan E9.
+- **Berhasil jika:** win rate melawan agen acak > 95% dan meningkat seiring training.
+
+### E9. Training 6×6
+- **Langkah:** training penuh dengan konfigurasi yang dicatat. **Simpan checkpoint secara berkala** (misalnya setiap N iterasi), karena K3 membutuhkan agen di berbagai tingkat kekuatan.
+- **Ukur:** kekuatan antar checkpoint (round-robin atau Elo), dan kekuatan melawan baseline alpha-beta sederhana buatan sendiri.
+- **Kalau sumber daya terbatas:** network lebih kecil dan training lebih pendek tetap sah untuk K3, karena yang diukur adalah **pola kesalahan**, bukan rekor kekuatan. Tulis batasan ini secara jujur.
+- **Berhasil jika:** kekuatan naik antar checkpoint, dan checkpoint terakhir mengalahkan baseline alpha-beta dengan jelas.
+
+---
+
+## 4. K3: Diagnosis (GPU untuk evaluasi + DB dari K1)
+
+### E10. Membangun set uji dari DB
+
+**Tulis bagian ini SEBELUM melihat hasil evaluasi apa pun** (pre-registrasi).
+
+**Definisi kategori** (hanya untuk posisi MENANG bagi pemain yang jalan):
+
+| Kategori | Definisi |
+|---|---|
+| **L** (loop) | **Semua** langkah menang (langkah ke anak KALAH) adalah tangkapan |
+| **N** (normal) | **Semua** langkah menang adalah langkah biasa |
+| **M** (campuran) | Ada langkah menang dari kedua jenis |
+
+Kategori tambahan untuk kesalahan bertahan:
+
+| Kategori | Definisi |
+|---|---|
+| **T** (ancaman loop) | Posisi SERI/MENANG di mana sebagian langkah membuat lawan **bisa menangkap lewat loop** dan nilai posisinya jatuh |
+
+**Pengambilan sampel:**
+- Ambil sampel acak dari DB untuk setiap kategori. Seimbangkan menurut **kelas bidak** (2v1 … 3v3) dan **DTW** (misalnya kelompok 1, 2–5, 6–15, >15 ply), supaya perbedaan L vs N tidak disebabkan oleh perbedaan tingkat kesulitan lain.
+- **Ukuran sampel:** untuk mendeteksi beda *blunder rate* 5% vs 8% (α = 0,05, power 0,8) dibutuhkan ±1.100 posisi per kelompok. **Target: ≥ 2.000 posisi per kategori** per kondisi.
+- Buang posisi yang memiliki tepat satu langkah legal.
+
+### E11. Evaluasi agen
+
+**Definisi blunder:**
+- Dari posisi **MENANG**: memilih langkah ke anak yang **bukan** KALAH (kemenangan hilang).
+- Dari posisi **SERI**: memilih langkah ke anak MENANG bagi lawan.
+
+**Metrik:**
+
+| Metrik | Arti |
+|---|---|
+| *Blunder rate* | % posisi di mana langkah pilihan agen adalah blunder |
+| Akurasi policy | % posisi di mana langkah dengan probabilitas policy tertinggi adalah langkah menang |
+| Akurasi tanda value | % posisi di mana tanda output value (+/0/−) sesuai label DB |
+| Error value per DTW | Bagaimana akurasi berubah seiring jarak ke kemenangan |
+
+**Kondisi evaluasi (faktor):**
+- **Search:** network mentah (policy argmax, tanpa MCTS), MCTS dengan simulasi 16 / 64 / 256 / 800.
+- **Checkpoint:** minimal 3 (awal, tengah, akhir training).
+- **Kategori posisi:** L / N / M / T.
+
+**Kontrol:** jalankan evaluasi yang sama pada **4×4** (E5 + E8). Di sana ground truth lengkap untuk seluruh permainan, jadi hasil 6×6 bisa dibandingkan dengan papan kecil.
+
+### E12. Uji H1
+- **Uji:** dua proporsi (*blunder rate* L vs N), untuk setiap kondisi. Laporkan **selang kepercayaan 95%** dan besar efek (selisih atau rasio).
+- **Koreksi uji berganda:** karena banyak kondisi diuji, pakai koreksi Holm atau Bonferroni.
+- **Kriteria keputusan (ditulis sekarang, bukan setelah melihat hasil):**
+  - **H1 didukung** jika *blunder rate* L > N secara signifikan setelah koreksi pada **sebagian besar** kondisi, termasuk network mentah.
+  - **H1 tidak didukung** jika tidak signifikan, atau L ≤ N. Laporkan dengan tegas, misalnya: "Contrary to the ladder analogy, loop captures are not harder for the agent."
+  - **Hasil campuran:** misalnya L > N hanya tanpa search, lalu hilang dengan MCTS. Laporkan apa adanya. Ini juga temuan (search menutupi kelemahan network).
+- **Peringatan yang harus diingat:** papan 6×6 kecil, dan receptive field CNN menutup seluruh papan setelah beberapa layer. Kalau H1 terbukti, penjelasannya harus berupa **bentuk lintasan yang membelok**, bukan jarak semata.
+
+### E13. Uji H2 (setelah H1, opsional di tahap awal)
+- **Tujuan:** apakah arsitektur dengan perhatian global (gaya ResTNet) mengurangi *blunder rate* pada kategori L.
+- **Desain:** latih dua agen dengan **anggaran yang sama** (jumlah game self-play, jumlah parameter sebanding, seed berbeda). Satu memakai ResNet biasa, satu memakai blok campuran Residual + Transformer. Pelajari dulu paper dan kode ResTNet dari halaman proyek lab Prof. Wu.
+- **Ukur:** E11 untuk kedua agen. Uji selisih *blunder rate* L di antara keduanya.
+- **Idealnya:** ≥ 2 seed per arsitektur, supaya perbedaannya bukan kebetulan satu run.
+
+---
+
+## 5. Risiko dan rencana cadangan
+
+| Risiko | Tanda | Rencana cadangan |
+|---|---|---|
+| MiniZero sulit dijalankan di Windows | E6 gagal | Pakai WSL2/Docker, atau dual-boot Linux. Kalau tetap buntu, jalankan K3 dengan implementasi AlphaZero sederhana sendiri di 4×4 dan laporkan. |
+| Training 6×6 terlalu lama | Perkiraan dari E8 melebihi waktu yang tersedia | Network lebih kecil, simulasi lebih sedikit, atau fokus K3 pada 4×4/5×5 |
+| Agen hampir sempurna (blunder ≈ 0) | E11: blunder < 0,1% di semua kategori | Pakai network mentah, checkpoint awal, simulasi sedikit, dan posisi DTW panjang; kurva "kapan kesalahan hilang" tetap informatif |
+| DB salah | Uji konsistensi gagal | Jangan lanjut ke K3. Bandingkan dengan E2 per kelas untuk mencari bug. |
+| Sampel kategori L terlalu sedikit | E10: posisi L < 2.000 | Gabungkan kelompok DTW, atau perluas ke DB ≤ 7 bidak |
+| Hasil tidak bisa diulang | Angka berubah saat dijalankan ulang | Cek seed, commit, dan config (bagian 1.3) |
+
+---
+
+## 6. Urutan kerja dan titik keputusan
+
+```
+E1 ──► E2 ──► E3 ──► E4
+              │
+              └──► E5 (4×4)
+E6 ──► E7 ──► E8 (4×4) ──► E9 (6×6)
+                            │
+E3 + E5 ───────────────────►┴──► E10 ──► E11 ──► E12 ──► E13
+```
+
+| Titik keputusan | Pertanyaan | Jika YA | Jika TIDAK |
+|---|---|---|---|
+| Setelah E1 | Perft cocok? | Lanjut | Perbaiki dulu; jangan lanjut |
+| Setelah E3 | DB identik dengan E2 dan konsisten? | Lanjut ke K3 | Cari bug |
+| Setelah E8 | Perkiraan waktu 6×6 masuk akal? | Jalankan E9 | Perkecil konfigurasi atau fokus ke papan kecil |
+| Setelah E11 | Ada kesalahan yang bisa diukur? | Uji H1 (E12) | Naikkan kesulitan (lihat tabel risiko) |
+
+Perkiraan waktu: K1 ±2–4 bulan, K2 ±3–6 bulan, K3 ±3–6 bulan. Revisi angka ini setelah E3 dan E8, karena keduanya memberi data waktu nyata.
+
+---
+
+## 7. Log percobaan
+
+Tambahkan satu baris setiap kali menjalankan percobaan.
+
+| ID run | Tanggal | Commit | Config / seed | Hasil singkat | Lulus? | Catatan |
+|---|---|---|---|---|---|---|
+| E1-run01 | | | | | | |
+
+---
+
+## 8. Bacaan pendukung per percobaan
+
+| Percobaan | Bacaan |
+|---|---|
+| E2–E3 | Thompson (1986); Romein & Bal (2003), *Solving Awari with Parallel Retrograde Analysis* |
+| E3 (implementasi cepat) | Browne (2014), *Bitboard Methods for Games* |
+| E5 | Schadd dkk. (2008), *Best Play in Fanorona Leads to Draw*; Allis (1994); Nagai (2002), df-pn |
+| E6–E9 | Paper MiniZero; Silver dkk. (2018), AlphaZero; Danihelka dkk. (2022), Gumbel |
+| E10–E12 | Haque, Wei & Müller (ACG 2021), Lc0 vs tablebase; arXiv 2609.09094 (*blunder rate*); arXiv 2301.11857 |
+| E13 | Ju, Wu, Shih & Wu (IJCAI 2025), ResTNet; Lan dkk. (NeurIPS 2022) |
