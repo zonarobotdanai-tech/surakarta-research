@@ -460,6 +460,10 @@
       "name": "Endgame databases & game solving"
     },
     {
+      "id": "eval",
+      "name": "Evaluating AlphaZero agents (exact ground truth)"
+    },
+    {
       "id": "sura",
       "name": "Surakarta"
     },
@@ -523,9 +527,9 @@
       "authors": "Ti-Rong Wu, Chung-Chin Shih, Ting Han Wei, et al.",
       "venue": "ICLR",
       "year": 2022,
-      "why": "Shows how an AlphaZero-style network can guide a proof search. Background for the NeurIPS 2023 paper.",
+      "why": "Shows how an AlphaZero-style network can guide a proof search. Background for the NeurIPS 2023 paper. ⟶ Access: Free on OpenReview (ICLR 2022). If the download fails here, open the Source page in your browser, follow the OpenReview link, then use 'Import PDF'.",
       "pdf": null,
-      "url": "https://openreview.net/forum?id=nKWjE4QF1hB",
+      "url": "https://iclr.cc/virtual/2022/poster/7121",
       "manual": true,
       "guide": [
         "What is a 'proof cost', and why is it a better target than win rate for solving?",
@@ -883,14 +887,15 @@
       "authors": "John W. Romein, Henri E. Bal",
       "venue": "IEEE Computer 36(10)",
       "year": 2003,
-      "why": "A whole game solved with retrograde analysis; awari is a mancala game, a cousin of congklak.",
+      "why": "A whole game solved with retrograde analysis; awari is a mancala game, a cousin of congklak. ⟶ Access: Not freely available (IEEE Computer 2003). Alternatives: Wu & Beal (free, in this Library) for the algorithm; the database sections of 'Best Play in Fanorona Leads to Draw' (free, in this Library).",
       "pdf": null,
       "url": "https://doi.org/10.1109/MC.2003.1236468",
       "guide": [
         "How many positions did they have to store, and how?",
         "How does retrograde analysis propagate values?",
         "What made the computation feasible?"
-      ]
+      ],
+      "manual": true
     },
     {
       "id": "thompson-1986",
@@ -901,10 +906,11 @@
       "authors": "Ken Thompson",
       "venue": "ICCA Journal 9(3)",
       "year": 1986,
-      "why": "The classic paper on building chess endgame databases. Listed with references on the Chess Programming Wiki page.",
+      "why": "The classic paper on building chess endgame databases. Listed with references on the Chess Programming Wiki page. ⟶ Access: Not freely available (ICCA Journal 1986). Alternatives: 'A Memory Efficient Retrograde Algorithm…' by Wu & Beal (free PDF in this Library) explains Thompson's algorithm; Wikipedia / Chess Programming Wiki pages on retrograde analysis.",
       "pdf": null,
       "url": "https://www.chessprogramming.org/Retrograde_Analysis",
-      "guide": []
+      "guide": [],
+      "manual": true
     },
     {
       "id": "schaeffer-checkers",
@@ -915,10 +921,11 @@
       "authors": "Jonathan Schaeffer, Neil Burch, Yngvi Björnsson, et al.",
       "venue": "Science 317(5844)",
       "year": 2007,
-      "why": "Endgame databases were a key part of solving checkers.",
+      "why": "Endgame databases were a key part of solving checkers. ⟶ Access: Science paywall. The University of Alberta Chinook page (Source) links the article; the Chinook site also explains the method.",
       "pdf": null,
-      "url": "https://doi.org/10.1126/science.1144079",
-      "guide": []
+      "url": "https://webdocs.cs.ualberta.ca/~chinook/publications/solving_checkers.html",
+      "guide": [],
+      "manual": true
     },
     {
       "id": "cpw-pns",
@@ -958,7 +965,7 @@
       "venue": "Communications in Computer and Information Science (Springer)",
       "year": 2016,
       "why": "How SIA, a five-time Computer Olympiad Surakarta winner, works. Check whether it uses endgame databases.",
-      "pdf": null,
+      "pdf": "https://dke.maastrichtuniversity.nl/m.winands/documents/CGW2015_surakarta.pdf",
       "url": "https://doi.org/10.1007/978-3-319-39402-2_6",
       "guide": [
         "Which search algorithm does SIA use?",
@@ -975,7 +982,7 @@
       "authors": "Yen-Chi Chen, Jia-Fong Yeh, Shun-Shii Lin",
       "venue": "ICGA Journal 40(4), 438–449",
       "year": 2018,
-      "why": "The Surakarta program Fuchou uses bitboards, iterative-deepening aspiration search and an endgame tablebase with a bijective position-to-index mapping. It is the baseline for research on board representation and on endgame databases.",
+      "why": "The Surakarta program Fuchou uses bitboards, iterative-deepening aspiration search and an endgame tablebase with a bijective position-to-index mapping. It is the baseline for research on board representation and on endgame databases. ⟶ Access: Not freely available (ICGA Journal). Ask the authors (NTNU, CSIE) by email or use 'Request full-text' on ResearchGate. Until then cite only what the abstract says; learn the techniques from Winands (2016) and the Chess Programming Wiki bitboard page.",
       "pdf": null,
       "url": "https://doi.org/10.3233/ICG-180071",
       "manual": true,
@@ -1120,10 +1127,11 @@
       "authors": "Levente Kocsis, Csaba Szepesvári",
       "venue": "ECML (LNCS 4212)",
       "year": 2006,
-      "why": "The original UCT paper behind modern MCTS.",
+      "why": "The original UCT paper behind modern MCTS. ⟶ Access: Free copy at the SZTAKI repository (Source). Download in the browser, then 'Import PDF'.",
       "pdf": null,
-      "url": "https://doi.org/10.1007/11871842_29",
-      "guide": []
+      "url": "https://eprints.sztaki.hu/4634/",
+      "guide": [],
+      "manual": true
     },
     {
       "id": "gumbel",
@@ -1134,9 +1142,9 @@
       "authors": "Ivo Danihelka, Arthur Guez, Julian Schrittwieser, David Silver",
       "venue": "ICLR",
       "year": 2022,
-      "why": "Gumbel AlphaZero/MuZero, two of the four algorithms in MiniZero.",
+      "why": "Gumbel AlphaZero/MuZero, two of the four algorithms in MiniZero. ⟶ Access: Free on OpenReview (ICLR 2022). Open the Source page in your browser, download the PDF, then use 'Import PDF'.",
       "pdf": null,
-      "url": "https://scholar.google.com/scholar?q=%22Policy+improvement+by+planning+with+Gumbel%22",
+      "url": "https://iclr.cc/virtual/2022/poster/6418",
       "manual": true,
       "guide": []
     },
@@ -1240,6 +1248,242 @@
       "pdf": null,
       "url": "https://tirongwu-5d.github.io",
       "guide": []
+    },
+    {
+      "id": "haque-lc0",
+      "cat": "eval",
+      "kind": "paper",
+      "priority": "core",
+      "title": "On the Road to Perfection? Evaluating Leela Chess Zero Against Endgame Tablebases",
+      "authors": "Rejwana Haque, Ting Han Wei, Martin Müller",
+      "venue": "Advances in Computer Games (ACG 2021), LNCS",
+      "year": 2022,
+      "why": "Closest prior work to this research: an AlphaZero-style chess engine is checked against 3–4 piece tablebases. Your study does the same for Surakarta, plus the loop-capture hypothesis.",
+      "pdf": "https://icga.org/wp-content/uploads/2021/11/ACG_2021_paper_13.pdf",
+      "url": "https://icga.org/wp-content/uploads/2021/11/ACG_2021_paper_13.pdf",
+      "guide": [
+        "How are test positions chosen?",
+        "How is a 'mistake' defined?",
+        "Raw network vs MCTS 400 simulations: what changes?",
+        "Which 3 metrics can you reuse, and what is different in your study?"
+      ]
+    },
+    {
+      "id": "sadmine-stockfish",
+      "cat": "eval",
+      "kind": "paper",
+      "priority": "rec",
+      "title": "Stockfish or Leela Chess Zero? A Comparison Against Endgame Tablebases",
+      "authors": "Qazi Asif Sadmine, Asmaul Husna, Martin Müller",
+      "venue": "Advances in Computer Games (ACG 2023)",
+      "year": 2023,
+      "why": "Follow-up to Haque et al.: compares a classical engine and an AlphaZero-style engine against tablebases. ⟶ Access: The University of Alberta author copy (webdocs.cs.ualberta.ca) returned 404 on 18 Dec 2026; try it again later via Martin Müller's publications page. Meanwhile: Haque et al. 2021 (free, in this Library) uses the same method.",
+      "pdf": null,
+      "url": "https://link.springer.com/chapter/10.1007/978-3-031-54968-7_3",
+      "manual": true
+    },
+    {
+      "id": "husna-katago",
+      "cat": "eval",
+      "kind": "paper",
+      "priority": "rec",
+      "title": "Analysing KataGo: A Comparative Evaluation Against Perfect Play in the Game of Go",
+      "authors": "Asmaul Husna, Martin Müller",
+      "venue": "Computers and Games (CG 2024)",
+      "year": 2024,
+      "why": "The same evaluation idea applied to Go (KataGo). Check the exact title on the PDF. ⟶ Access: The University of Alberta author copy (webdocs.cs.ualberta.ca) returned 404 on 18 Dec 2026; try it again later via Martin Müller's publications page. Alternatives: the longer MSc thesis by A. Husna on the University of Alberta repository (Source), or 'Request full-text' on ResearchGate.",
+      "pdf": null,
+      "url": "https://ualberta.scholaris.ca/items/8a56cb3e-420b-456c-a94e-b7869344154d",
+      "manual": true
+    },
+    {
+      "id": "wang-adversarial",
+      "cat": "eval",
+      "kind": "paper",
+      "priority": "rec",
+      "title": "Adversarial Policies Beat Superhuman Go AIs",
+      "authors": "Tony T. Wang et al.",
+      "venue": "ICML 2023 (arXiv 2211.00241)",
+      "year": 2023,
+      "why": "Shows systematic blind spots of strong AlphaZero-style Go agents that persist despite strength. Supports the idea that non-local patterns can be a weakness.",
+      "pdf": "https://arxiv.org/pdf/2211.00241",
+      "url": "https://arxiv.org/pdf/2211.00241"
+    },
+    {
+      "id": "avi-selfplay",
+      "cat": "eval",
+      "kind": "paper",
+      "priority": "rec",
+      "title": "The Surprising Effectiveness of Approximate Value Iteration in Self-Play",
+      "authors": "Raphaël Boige, Amine Boumaza, Bruno Scherrer",
+      "venue": "arXiv 2609.09094",
+      "year": 2026,
+      "why": "Uses solved games as ground truth and defines a blunder rate (moves that turn a guaranteed win into a loss). Read for the metric definition.",
+      "pdf": "https://arxiv.org/pdf/2609.09094",
+      "url": "https://arxiv.org/pdf/2609.09094"
+    },
+    {
+      "id": "grupen-alignment",
+      "cat": "eval",
+      "kind": "paper",
+      "priority": "rec",
+      "title": "Policy-Value Alignment and Robustness in Search-based Multi-Agent Learning",
+      "authors": "Niko A. Grupen et al.",
+      "venue": "arXiv 2301.11857",
+      "year": 2023,
+      "why": "Uses solved Connect Four as ground truth for AlphaZero; finds many states where value predictions are badly wrong.",
+      "pdf": "https://arxiv.org/pdf/2301.11857",
+      "url": "https://arxiv.org/pdf/2301.11857"
+    },
+    {
+      "id": "schadd-fanorona",
+      "cat": "solve",
+      "kind": "paper",
+      "priority": "core",
+      "title": "Best Play in Fanorona Leads to Draw",
+      "authors": "Maarten P.D. Schadd, Mark H.M. Winands, Jos W.H.M. Uiterwijk, H. Jaap van den Herik, Maurice H.J. Bergsma",
+      "venue": "New Mathematics and Natural Computation 4(3)",
+      "year": 2008,
+      "why": "Template for 'endgame databases + proof-number search' solving, and mentions that the same database code built Surakarta endgame databases.",
+      "pdf": "https://dke.maastrichtuniversity.nl/m.winands/documents/Fanorona.pdf",
+      "url": "https://dke.maastrichtuniversity.nl/m.winands/documents/Fanorona.pdf",
+      "guide": [
+        "How are the databases built and verified?",
+        "How do databases and proof-number search work together?",
+        "What does it say about Surakarta?"
+      ]
+    },
+    {
+      "id": "allis-thesis",
+      "cat": "solve",
+      "kind": "paper",
+      "priority": "rec",
+      "title": "Searching for Solutions in Games and Artificial Intelligence (PhD thesis)",
+      "authors": "L. Victor Allis",
+      "venue": "University of Limburg, Maastricht",
+      "year": 1994,
+      "why": "Origin of proof-number search and of the solved-game terminology (ultra-weak / weak / strong). Read the PNS chapter.",
+      "pdf": "https://project.dke.maastrichtuniversity.nl/games/files/phd/SearchingForSolutions.pdf",
+      "url": "https://project.dke.maastrichtuniversity.nl/games/files/phd/SearchingForSolutions.pdf"
+    },
+    {
+      "id": "kishimoto-pns-survey",
+      "cat": "solve",
+      "kind": "paper",
+      "priority": "rec",
+      "title": "Game-Tree Search Using Proof Numbers: The First Twenty Years",
+      "authors": "Akihiro Kishimoto, Mark H.M. Winands, Martin Müller, Jahn-Takeshi Saito",
+      "venue": "ICGA Journal 35(3)",
+      "year": 2012,
+      "why": "Survey of PNS and df-pn. Use it instead of Nagai's thesis (not freely available) to learn df-pn. ⟶ Access: The University of Alberta author copy (webdocs.cs.ualberta.ca) returned 404 on 18 Dec 2026; try it again later via Martin Müller's publications page. Alternatives (free, in this Library): Allis's thesis (PNS chapter) and Saito's PhD thesis (co-author of the survey; background chapters on PNS and df-pn).",
+      "pdf": null,
+      "url": "https://content.iospress.com/articles/icga-journal/icg35302",
+      "manual": true
+    },
+    {
+      "id": "kishimoto-ghi",
+      "cat": "solve",
+      "kind": "paper",
+      "priority": "opt",
+      "title": "A General Solution to the Graph History Interaction Problem",
+      "authors": "Akihiro Kishimoto, Martin Müller",
+      "venue": "AAAI 2004",
+      "year": 2004,
+      "why": "How to search correctly in games with repetitions (GHI). Needed for df-pn on Surakarta variants.",
+      "pdf": "https://cdn.aaai.org/AAAI/2004/AAAI04-102.pdf",
+      "url": "https://cdn.aaai.org/AAAI/2004/AAAI04-102.pdf"
+    },
+    {
+      "id": "vanderwerf-thesis",
+      "cat": "solve",
+      "kind": "paper",
+      "priority": "rec",
+      "title": "AI Techniques for the Game of Go (PhD thesis; chapter 'Solving Go on small boards')",
+      "authors": "Erik C.D. van der Werf",
+      "venue": "Maastricht University",
+      "year": 2004,
+      "why": "Free alternative to the 2003 ICGA paper 'Solving Go on Small Boards': the thesis chapter contains the same work. Model for how to define and report small-board results.",
+      "pdf": "https://project.dke.maastrichtuniversity.nl/games/files/phd/Van%20der%20Werf_thesis.pdf",
+      "url": "https://project.dke.maastrichtuniversity.nl/games/files/phd/Van%20der%20Werf_thesis.pdf"
+    },
+    {
+      "id": "takizawa-othello",
+      "cat": "solve",
+      "kind": "paper",
+      "priority": "opt",
+      "title": "Othello is Solved",
+      "authors": "Hiroki Takizawa",
+      "venue": "arXiv 2310.19387",
+      "year": 2023,
+      "why": "Recent solving result; read the introduction for how small-board Othello results are stated.",
+      "pdf": "https://arxiv.org/pdf/2310.19387",
+      "url": "https://arxiv.org/pdf/2310.19387"
+    },
+    {
+      "id": "wu-beal-retro",
+      "cat": "solve",
+      "kind": "paper",
+      "priority": "rec",
+      "title": "A Memory Efficient Retrograde Algorithm and Its Application to Chinese Chess Endgames",
+      "authors": "Ren Wu, Donald F. Beal",
+      "venue": "More Games of No Chance (MSRI Publications 42)",
+      "year": 2002,
+      "why": "Free alternative for Thompson (1986) and Romein & Bal (2003): explains Thompson's retrograde algorithm and a memory-efficient variant.",
+      "pdf": "https://library.slmath.org/books/Book42/files/wu.pdf",
+      "url": "https://library.slmath.org/books/Book42/files/wu.pdf"
+    },
+    {
+      "id": "silver-agz",
+      "cat": "found",
+      "kind": "paper",
+      "priority": "rec",
+      "title": "Mastering the Game of Go without Human Knowledge (AlphaGo Zero, accepted version)",
+      "authors": "David Silver et al.",
+      "venue": "Nature 550",
+      "year": 2017,
+      "why": "The clearest description of the self-play training loop that AlphaZero and MiniZero use. Free accepted version from UCL Discovery.",
+      "pdf": "https://discovery.ucl.ac.uk/id/eprint/10045895/1/agz_unformatted_nature.pdf",
+      "url": "https://discovery.ucl.ac.uk/id/eprint/10045895/1/agz_unformatted_nature.pdf"
+    },
+    {
+      "id": "mueller-pns-slides",
+      "cat": "solve",
+      "kind": "web",
+      "priority": "opt",
+      "title": "Proof-Number Search (AAAI-14 tutorial slides)",
+      "authors": "Martin Müller",
+      "venue": "AAAI 2014 tutorial",
+      "year": 2014,
+      "why": "Short visual introduction to PNS and df-pn before reading the survey. ⟶ Access: The University of Alberta author copy (webdocs.cs.ualberta.ca) returned 404 on 18 Dec 2026; try it again later via Martin Müller's publications page. Alternative: Chess Programming Wiki page on proof-number search.",
+      "pdf": null,
+      "url": "https://www.cs.ualberta.ca/~mmueller/courses/2014-AAAI-games-tutorial/slides/AAAI-14-Tutorial-Games-4-Proof-Number-Search.pdf",
+      "manual": true
+    },
+    {
+      "id": "cpw-bitboards",
+      "cat": "code",
+      "kind": "web",
+      "priority": "rec",
+      "title": "Bitboards (Chess Programming Wiki)",
+      "authors": "Chess Programming Wiki",
+      "venue": "chessprogramming.org",
+      "year": null,
+      "why": "Free alternative to Browne (2014) 'Bitboard Methods for Games' (not freely available).",
+      "pdf": null,
+      "url": "https://www.chessprogramming.org/Bitboards"
+    },
+    {
+      "id": "saito-thesis",
+      "cat": "solve",
+      "kind": "paper",
+      "priority": "opt",
+      "title": "Solving Difficult Game Positions (PhD thesis)",
+      "authors": "Jahn-Takeshi Saito",
+      "venue": "Maastricht University",
+      "year": 2010,
+      "why": "Free alternative while the PNS survey is unavailable: background chapters on proof-number search and df-pn by one of the survey's authors. Check the exact title on the PDF.",
+      "pdf": "https://project.dke.maastrichtuniversity.nl/games/files/phd/Saito_thesis.pdf",
+      "url": "https://project.dke.maastrichtuniversity.nl/games/files/phd/Saito_thesis.pdf"
     }
   ],
   "research": {
@@ -1299,7 +1543,7 @@
                 "text": "BACA DULU — Chen, Yeh & Lin (2018), Fuchou — ICGA J 40(4)",
                 "learn": [],
                 "read": [
-                  "Abstrak dan bagian representasi/bitboard (kalau bisa diakses). Catat: bagaimana mereka menghasilkan tangkapan loop."
+                  "Abstrak dan bagian representasi/bitboard (kalau bisa diakses). Catat: bagaimana mereka menghasilkan tangkapan loop. ⟶ Tidak gratis. Alternatif: email penulis / ResearchGate; sementara pakai abstrak + Winands (2016)."
                 ]
               },
               {
@@ -1351,7 +1595,7 @@
                 "text": "BACA DULU — Thompson (1986), Retrograde Analysis of Certain Endgames",
                 "learn": [],
                 "read": [
-                  "Hanya bagian cara posisi dipetakan ke indeks tabel. Catat idenya dalam 3 kalimat."
+                  "Hanya bagian cara posisi dipetakan ke indeks tabel. Catat idenya dalam 3 kalimat. ⟶ Tidak gratis. Alternatif: Wu & Beal (2002) di Library menjelaskan algoritma Thompson."
                 ]
               },
               {
@@ -1386,7 +1630,7 @@
                 "text": "BACA DULU — Thompson (1986) — bagian algoritma",
                 "learn": [],
                 "read": [
-                  "Bagaimana pelabelan mundur lapis demi lapis dilakukan. Catat: langkah-langkah algoritmanya dalam pseudocode Anda sendiri."
+                  "Bagaimana pelabelan mundur lapis demi lapis dilakukan. Catat: langkah-langkah algoritmanya dalam pseudocode Anda sendiri. ⟶ Tidak gratis. Alternatif: Wu & Beal (2002) di Library."
                 ]
               },
               {
@@ -1402,7 +1646,7 @@
                 "text": "BACA DULU — Romein & Bal (2003), Solving Awari with Parallel Retrograde Analysis",
                 "learn": [],
                 "read": [
-                  "Sekilas saja: ide versi cepat (counter + un-move). Belum diimplementasikan; cukup tahu bedanya dengan versi iterasi."
+                  "Sekilas saja: ide versi cepat (counter + un-move). Belum diimplementasikan; cukup tahu bedanya dengan versi iterasi. ⟶ Tidak gratis. Alternatif: Wu & Beal (2002) + bagian database paper Fanorona."
                 ]
               },
               {
@@ -1620,7 +1864,7 @@
                 "text": "BACA DULU — Browne (2014), Bitboard Methods for Games — ICGA J 37(2)",
                 "learn": [],
                 "read": [
-                  "Bagian representasi bitboard dan pembangkitan langkah. Catat: bagaimana lintasan melingkar bisa dibuat dengan bit operation."
+                  "Bagian representasi bitboard dan pembangkitan langkah. Catat: bagaimana lintasan melingkar bisa dibuat dengan bit operation. ⟶ Tidak gratis. Alternatif: Chess Programming Wiki 'Bitboards'."
                 ]
               },
               {
@@ -1628,7 +1872,7 @@
                 "text": "BACA DULU — Fuchou (2018) — bagian bitboard dan tablebase",
                 "learn": [],
                 "read": [
-                  "Catat: cara mereka mengindeks tablebase (bijective mapping) dan ukuran DB yang dicapai."
+                  "Catat: cara mereka mengindeks tablebase (bijective mapping) dan ukuran DB yang dicapai. ⟶ Tidak gratis. Alternatif: email penulis / ResearchGate."
                 ]
               },
               {
@@ -1661,7 +1905,7 @@
                 "text": "BACA DULU — Romein & Bal (2003) — bagian algoritma secara detail",
                 "learn": [],
                 "read": [
-                  "Counter jumlah anak yang belum terbukti, propagasi lewat predecessor. Catat: pseudocode Anda sendiri."
+                  "Counter jumlah anak yang belum terbukti, propagasi lewat predecessor. Catat: pseudocode Anda sendiri. ⟶ Tidak gratis. Alternatif: Wu & Beal (2002) di Library."
                 ]
               },
               {
@@ -1742,7 +1986,7 @@
                 "text": "BACA DULU — van der Werf, van den Herik & Uiterwijk (2003), Solving Go on Small Boards — ICGA J 26(2)",
                 "learn": [],
                 "read": [
-                  "Bagaimana mereka mendefinisikan varian kecil dan melaporkan hasilnya. Catat: format tabel hasil."
+                  "Bagaimana mereka mendefinisikan varian kecil dan melaporkan hasilnya. Catat: format tabel hasil. ⟶ Versi jurnal berbayar. Alternatif: tesis van der Werf (2004) di Library, bab 'Solving Go on small boards'."
                 ]
               },
               {
@@ -1789,7 +2033,7 @@
                 "text": "BACA DULU — Kishimoto, Winands, Müller & Saito (2012), Game-Tree Search Using Proof Numbers: The First Twenty Years — ICGA J 35(3)",
                 "learn": [],
                 "read": [
-                  "Survei: PNS, df-pn, dan variannya. Catat: varian mana yang cocok untuk game dengan siklus."
+                  "Survei: PNS, df-pn, dan variannya. Catat: varian mana yang cocok untuk game dengan siklus. ⟶ Link sedang 404. Alternatif: tesis Allis (bab PNS) + tesis Saito (2010) di Library."
                 ]
               },
               {
@@ -1797,7 +2041,7 @@
                 "text": "BACA DULU — Nagai (2002), df-pn (tesis) dan Kishimoto & Müller (2004), A General Solution to the Graph History Interaction Problem — AAAI",
                 "learn": [],
                 "read": [
-                  "Ide df-pn dan masalah GHI pada game dengan pengulangan."
+                  "Ide df-pn dan masalah GHI pada game dengan pengulangan. ⟶ Tesis Nagai tidak online. Alternatif: tesis Saito (2010); paper GHI ada di Library."
                 ]
               },
               {
@@ -1880,7 +2124,7 @@
                 "text": "BACA DULU — Danihelka dkk. (ICLR 2022), Policy Improvement by Planning with Gumbel",
                 "learn": [],
                 "read": [
-                  "Ide utama dan kapan Gumbel lebih baik (simulasi sedikit). Catat: relevan karena GPU terbatas."
+                  "Ide utama dan kapan Gumbel lebih baik (simulasi sedikit). Catat: relevan karena GPU terbatas. ⟶ Unduh manual dari OpenReview, lalu 'Import PDF'."
                 ]
               },
               {
@@ -2012,7 +2256,7 @@
                 "text": "BACA DULU — Sadmine, Husna & Müller (ACG 2023) dan Husna & Müller (CG 2024), Analysing KataGo",
                 "learn": [],
                 "read": [
-                  "Bagaimana mereka memperluas metode Haque. Catat: metrik tambahan."
+                  "Bagaimana mereka memperluas metode Haque. Catat: metrik tambahan. ⟶ Link sedang 404. Alternatif: coba lagi nanti; tesis Husna di repositori Alberta."
                 ]
               },
               {
@@ -2132,7 +2376,7 @@
                 "text": "BACA DULU — Wu dkk. (ICLR 2022), AlphaZero-based Proof Cost Network to Aid Game Solving",
                 "learn": [],
                 "read": [
-                  "Bagaimana network dipakai untuk memandu proof search. Catat: bisakah dipakai untuk varian Surakarta yang lebih besar?"
+                  "Bagaimana network dipakai untuk memandu proof search. Catat: bisakah dipakai untuk varian Surakarta yang lebih besar? ⟶ Unduh manual dari OpenReview, lalu 'Import PDF'."
                 ]
               },
               {
@@ -2462,6 +2706,76 @@
         ]
       }
     ],
-    "legend": "BACA DULU = baca sebelum mengerjakan langkah di bawahnya · PELAJARI = konsep/materi · KERJAKAN = implementasi atau tulisan · CEK = verifikasi; jangan lanjut kalau gagal · Brief E1–E13 = research/RESEARCH_BRIEF.md"
+    "legend": "BACA DULU = baca sebelum mengerjakan langkah di bawahnya · PELAJARI = konsep/materi · KERJAKAN = implementasi atau tulisan · CEK = verifikasi; jangan lanjut kalau gagal · Brief E1–E13 = research/RESEARCH_BRIEF.md",
+    "accessLog": {
+      "checked": "2026-12-18",
+      "rows": [
+        [
+          "Chen, Yeh & Lin (2018) — Fuchou, ICGA J",
+          "Berbayar",
+          "Email penulis (CSIE, National Taiwan Normal University) atau 'Request full-text' di ResearchGate. Sementara: kutip hanya isi abstrak; pelajari tekniknya dari Winands (2016) dan Chess Programming Wiki 'Bitboards'."
+        ],
+        [
+          "Thompson (1986) — Retrograde Analysis of Certain Endgames",
+          "Berbayar (jurnal lama)",
+          "Wu & Beal (2002), A Memory Efficient Retrograde Algorithm… (Library) — menjelaskan algoritma Thompson; Wikipedia / CPW 'Retrograde Analysis'."
+        ],
+        [
+          "Romein & Bal (2003) — Solving Awari with Parallel Retrograde Analysis",
+          "Berbayar (IEEE)",
+          "Wu & Beal (2002) untuk algoritmanya; bagian database di Schadd dkk. (2008) Fanorona (Library)."
+        ],
+        [
+          "Browne (2014) — Bitboard Methods for Games",
+          "Berbayar (ICGA J)",
+          "Chess Programming Wiki 'Bitboards' (Library); Wikipedia 'Bitboard'."
+        ],
+        [
+          "Kishimoto dkk. (2012) — Game-Tree Search Using Proof Numbers (survei)",
+          "Salinan Univ. of Alberta 404",
+          "Tesis Allis (1994) bab PNS dan tesis Saito (2010) (Library). Coba lagi link Alberta nanti."
+        ],
+        [
+          "Nagai (2002) — tesis df-pn",
+          "Tidak tersedia online",
+          "Tesis Saito (2010) dan survei Kishimoto dkk. (2012) bila sudah bisa diakses."
+        ],
+        [
+          "Sadmine, Husna & Müller (ACG 2023) — Stockfish or Leela Chess Zero?",
+          "Salinan Univ. of Alberta 404",
+          "Coba lagi via halaman publikasi Martin Müller; metodenya sama dengan Haque dkk. (2021) (Library)."
+        ],
+        [
+          "Husna & Müller (CG 2024) — Analysing KataGo",
+          "Salinan Univ. of Alberta 404",
+          "Tesis S2 A. Husna di repositori Univ. of Alberta, atau 'Request full-text' di ResearchGate."
+        ],
+        [
+          "Schaeffer dkk. (2007) — Checkers Is Solved",
+          "Berbayar (Science)",
+          "Halaman Chinook Univ. of Alberta menautkan artikelnya (Source di Library)."
+        ],
+        [
+          "van der Werf dkk. (2003) — Solving Go on Small Boards",
+          "Versi jurnal berbayar",
+          "Tesis van der Werf (2004), bab 'Solving Go on small boards' (Library)."
+        ],
+        [
+          "Wu dkk. (ICLR 2022) — Proof Cost Network",
+          "Gratis, tapi tidak bisa diunduh otomatis",
+          "Buka Source → OpenReview di browser → unduh PDF → 'Import PDF' di Library."
+        ],
+        [
+          "Danihelka dkk. (ICLR 2022) — Gumbel",
+          "Gratis, tapi tidak bisa diunduh otomatis",
+          "Buka Source → OpenReview di browser → unduh PDF → 'Import PDF' di Library."
+        ],
+        [
+          "Kocsis & Szepesvári (2006) — UCT",
+          "Gratis, tapi tidak bisa diunduh otomatis",
+          "Repositori SZTAKI (Source) di browser → 'Import PDF'."
+        ]
+      ]
+    }
   }
 }

@@ -533,6 +533,13 @@ VIEWS.research = () => {
         <ol class="small" style="margin:0;padding-left:20px">${R.priority.map(p => `<li>${esc(p)}</li>`).join('')}</ol>
       </div>
     </div>
+    ${R.accessLog ? `<details class="card" style="margin-bottom:22px" data-open="rs-access" ${S.open.has('rs-access') ? 'open' : ''}>
+      <summary style="cursor:pointer;font-weight:600">Log akses paper &amp; alternatif (${R.accessLog.rows.length} paper, dicek ${fmtD(R.accessLog.checked)})</summary>
+      <table class="small" style="width:100%;border-collapse:collapse;margin-top:10px">
+        <tr><th style="text-align:left;padding:6px;border-bottom:1px solid #ddd">Paper</th><th style="text-align:left;padding:6px;border-bottom:1px solid #ddd">Status</th><th style="text-align:left;padding:6px;border-bottom:1px solid #ddd">Alternatif</th></tr>
+        ${R.accessLog.rows.map(([a, b, c]) => `<tr><td style="padding:6px;border-bottom:1px solid #eee;vertical-align:top">${esc(a)}</td><td style="padding:6px;border-bottom:1px solid #eee;vertical-align:top;white-space:nowrap">${esc(b)}</td><td style="padding:6px;border-bottom:1px solid #eee;vertical-align:top">${esc(c)}</td></tr>`).join('')}
+      </table>
+    </details>` : ''}
     ${phases}`;
 };
 function addRsItem(box) {
