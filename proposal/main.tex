@@ -51,7 +51,7 @@
 % STRUKTUR RISET (K1 -> K2 -> K3):
 %   K1 Ground truth : DB endgame 6x6 <= 6 bidak + solve varian papan kecil
 %                     (tanpa GPU, hasil pasti).
-%   K2 Agen         : tambahkan Surakarta ke MiniZero, latih agen
+%   K2 Agen         : pakai agen Surakarta MiniZero (lab Prof. Wu, Olympiad 2024-2025) + varian terkontrol; latih agen
 %                     AlphaZero/Gumbel (butuh GPU).
 %   K3 Diagnosis    : ukur kesalahan agen terhadap K1; uji H1 (kesalahan
 %                     menumpuk pada tangkapan loop = "ladder"-nya Surakarta)
@@ -144,8 +144,13 @@ This proposal has three stages, each building on the previous one:
         $6\times6$ Surakarta with up to $k$ pieces (value and
         distance-to-win of each position), and solve small-board
         Surakarta variants from their initial positions.
-  \item \textbf{K2 -- Agents.} Add Surakarta to the MiniZero framework
-        \cite{wu2025minizero} and train AlphaZero-style agents.
+  \item \textbf{K2 -- Agents.} Obtain AlphaZero-style agents for
+        Surakarta with the MiniZero framework \cite{wu2025minizero}:
+        ideally the existing MiniZero Surakarta agent, which competed at
+        the 2024 and 2025 Computer Olympiads
+        \cite{cohensolal2025olympiad}, plus controlled variants
+        (network size, architecture, training budget) trained for this
+        study.
   \item \textbf{K3 -- Diagnosis.} Use K1 as ground truth to measure where
         these agents make errors, and test whether errors concentrate in
         positions that require loop captures---a long-range, non-local
@@ -178,7 +183,14 @@ databases: SIA reports databases up to eight pieces \cite{winands2016sia},
 and Fuchou uses bitboards and an endgame tablebase with a bijective
 position index \cite{chen2018fuchou}; neither publishes the database
 contents. A first AlphaZero-style Surakarta program was built in a
-master's thesis \cite{chen2019surakartarl}.}
+master's thesis \cite{chen2019surakartarl}. MiniZero (Gumbel
+AlphaZero, Prof.~Wu's lab) took silver in Surakarta behind Ath\'enan at
+the 2024 and 2025 Olympiads \cite{cohensolal2025olympiad}. Other
+learning-based Surakarta work: N-tuple networks with features along the
+two circuits \cite{kao2019ntuple}, DQN agents \cite{li2019surakartadqn,
+rajagede2022dueling}, and Monte Carlo reinforcement learning with a
+neural evaluator \cite{wang2020surakartarl}. None of these use exact
+endgame values to locate the agents' errors.}
 
 \subsection{Endgame Databases and Game Solving}
 \todo{Retrograde analysis for chess endgames \cite{thompson1986retrograde};
@@ -283,10 +295,13 @@ with a plain depth-limited minimax/alpha-beta search; check consistency
 artificial boards only as internal test cases.}
 
 \subsection{Evaluating a Learned Agent (RQ2)}
-\todo{Train an AlphaZero agent with MiniZero on full Surakarta, or use an
-existing one if available. Sample endgame positions; compare the agent's
-value output and chosen move with the database; report accuracy by piece
-count.}
+\todo{Use the existing MiniZero Surakarta agent if the lab agrees;
+otherwise train one with MiniZero on full Surakarta. Unlike
+\cite{chen2019surakartarl}, evaluate (i) the raw policy and value
+networks and (ii) the agent with search at several simulation budgets,
+on all positions including lost ones, and score both the game-theoretic
+value and the move choice against the database. Report accuracy by piece
+count and by position category (loop capture needed or not).}
 
 % =====================================================================
 \section{Preliminary Results}
@@ -331,8 +346,9 @@ the game itself.}
     Months 1--3  & K1: complete and verify endgame databases up to
                    $m=6$; solve the smallest board variants; write-up
                    for ACG/CG. \\
-    Months 3--6  & K2: study MiniZero; add a Surakarta environment;
-                   train agents on small boards, then on $6\times6$. \\
+    Months 3--6  & K2: study MiniZero; obtain or reproduce the
+                   MiniZero Surakarta agent; train controlled variants
+                   on small boards, then on $6\times6$. \\
     Months 6--9  & K3: measure agent errors against K1 (RQ2); test the
                    loop-capture hypothesis H1 and the architecture
                    comparison H2 (RQ3). \\
@@ -351,7 +367,10 @@ the game itself.}
   \item New facts about the game, such as which material balances are
         forced wins and the longest forced sequences.
   \item The first published solutions of small-board Surakarta variants.
-  \item A Surakarta environment for MiniZero, released as open source.
+  \item Small-board Surakarta environments (4$\times$4, 5$\times$5)
+        and an evaluation harness that connects MiniZero agents to the
+        databases. (A $6\times6$ Surakarta environment already exists
+        in Prof.~Wu's lab; it competed at the 2024--2025 Olympiads.)
   \item A ground-truth benchmark for evaluating AlphaZero-style agents in
         Surakarta endgames, and evidence on whether loop captures are a
         systematic blind spot for such agents.

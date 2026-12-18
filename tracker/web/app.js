@@ -310,7 +310,7 @@ function resCard(r) {
   if (local) main = `<button class="btn primary" data-act="read" data-res="${r.id}">📄 Read in app</button>`;
   else if (r.pdf) main = `<button class="btn primary" data-act="download" data-res="${r.id}">⬇ Download PDF</button>`;
   else main = '';
-  const canImport = !local && (r.kind === 'paper' || r.kind === 'report' || r.kind === 'book');
+  const canImport = !local && (r.kind === 'paper' || r.kind === 'report' || r.kind === 'book' || r.kind === 'thesis');
   return `<div class="card res-card ${d.status === 'done' ? 'done-read' : ''}">
     <div class="res-tags">
       <span class="pri pri-${r.priority}">${PRI[r.priority]}</span>
@@ -325,6 +325,7 @@ function resCard(r) {
     <div class="res-actions">
       ${main}
       ${canImport ? `<button class="btn" data-act="import" data-res="${r.id}">Import PDF</button>` : ''}
+      ${r.translation ? `<button class="btn" data-act="ext" data-url="${esc(location.origin + '/library/' + r.translation)}">🌐 English translation</button>` : ''}
       <button class="btn" data-act="ext" data-url="${esc(r.url)}">Source ↗</button>
       <select data-act="res-status" data-res="${r.id}">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${d.status === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
     </div>

@@ -13,3 +13,6 @@ proposal/*.out
 proposal/*.toc
 # Copyrighted textbook: keep local, never commit
 tracker/library/aima.pdf
+# Thesis PDF downloaded by the user and its private English translation: keep local, never commit
+tracker/library/chen-surakarta-rl.pdf
+tracker/library/chen-surakarta-rl-en.html
