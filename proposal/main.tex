@@ -153,8 +153,16 @@ This proposal has three stages, each building on the previous one:
         weakness of AlphaZero-style networks \cite{ju2025restnet}.
 \end{itemize}
 \todo{Novelty statement: evaluating AlphaZero-style engines against
-tablebases has been done in chess \cite{haque2021road}; the new parts here
-are the first exact results for Surakarta and the loop-capture hypothesis.}
+tablebases has been done in chess \cite{haque2021road}, and for Surakarta
+an endgame-specialised AlphaZero network was cross-validated against a
+4--5 piece DTC tablebase with about 99\% overall agreement
+\cite{chen2019surakartarl}. Surakarta tablebases also exist inside
+programs \cite{chen2018fuchou,winands2016sia} but their contents are
+unpublished. The new parts here are (i) published, verified databases and
+small-board solutions, (ii) agents trained on the full game rather than on
+endgames, and (iii) asking \emph{where} agents fail---the loop-capture
+hypothesis and the effect of global attention---instead of an overall
+agreement rate.}
 
 % =====================================================================
 \section{Background and Related Work}
@@ -165,14 +173,21 @@ are the first exact results for Surakarta and the loop-capture hypothesis.}
 \subsection{Surakarta in Computer Games Research}
 \todo{Computer Olympiad history; strong programs such as SIA
 \cite{winands2016sia} and Ath\'enan (Descent framework)
-\cite{cohensolal2020descent}. Do existing
-programs use endgame databases? (Check Olympiad reports.)}
+\cite{cohensolal2020descent}. Existing programs do use endgame
+databases: SIA reports databases up to eight pieces \cite{winands2016sia},
+and Fuchou uses bitboards and an endgame tablebase with a bijective
+position index \cite{chen2018fuchou}; neither publishes the database
+contents. A first AlphaZero-style Surakarta program was built in a
+master's thesis \cite{chen2019surakartarl}.}
 
 \subsection{Endgame Databases and Game Solving}
 \todo{Retrograde analysis for chess endgames \cite{thompson1986retrograde};
 awari \cite{romein2003awari}; checkers, where endgame databases were a key
 component of the solution \cite{schaeffer2007checkers}; proof-number search
-\cite{allis1994thesis}. Learning-aided solving from Prof.~Wu's group:
+\cite{allis1994thesis}. Bitboard move generation and collision-free
+bijective indexing for retrograde analysis, as used in Fuchou
+\cite{chen2018fuchou} and Chinese Dark Chess \cite{tang2020darkchess}.
+Learning-aided solving from Prof.~Wu's group:
 Proof Cost Network \cite{wu2022pcn}, relevance-zone based search
 \cite{shih2022goal}, online fine-tuning \cite{wu2023online}, and the
 7$\times$7 Killall-Go seki database \cite{tsai2025killall}.}
@@ -186,7 +201,10 @@ Strong agents can also be used to analyse a game, e.g., WallZero
 
 \subsection{Weaknesses of AlphaZero-style Agents and Exact Evaluation}
 \todo{Leela Chess Zero evaluated against 3--4 piece tablebases
-\cite{haque2021road} (closest prior work); adversarial perturbations
+\cite{haque2021road} (closest prior work in chess); for Surakarta,
+an endgame network checked against a 4--5 piece DTC tablebase
+\cite{chen2019surakartarl} (closest Surakarta-specific prior work; it
+reports only overall agreement, not where errors occur); adversarial perturbations
 mislead AlphaZero-like Go agents \cite{lan2022robust}; ladders as a
 non-local pattern and the ResTNet architecture \cite{ju2025restnet};
 Fanorona solved with endgame databases plus proof-number search

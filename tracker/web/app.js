@@ -31,7 +31,7 @@ const typeOrder = t => ['learn', 'build', 'explain', 'project', 'milestone'].ind
 const TYPES = { learn: 'Learn', build: 'Learn + Build', explain: 'Explain', project: 'Build', milestone: 'Milestone' };
 const PRI = { core: 'Core', rec: 'Recommended', opt: 'Optional' };
 const STATUS = { todo: 'To read', reading: 'Reading', done: 'Done' };
-const KIND = { paper: 'Paper', book: 'Book', web: 'Web page', code: 'Code', video: 'Video', report: 'Report' };
+const KIND = { paper: 'Paper', book: 'Book', web: 'Web page', code: 'Code', video: 'Video', report: 'Report', thesis: 'Thesis' };
 const TITLES = {
   today: 'Today', plan: 'Plan & To-Do', library: 'Library', reader: 'Reader', log: 'Learning Log',
   check: 'Weekly Check', vocab: 'Vocabulary', title: 'Research Title', research: 'Research',

@@ -1,611 +1,688 @@
 {
-  "version": 1,
-  "tasks": [
-    {
-      "id": "t-1214-rules",
-      "week": "w1",
-      "date": "2026-12-14",
-      "type": "learn",
-      "title": "Learn the exact Surakarta rules",
-      "details": "Normal moves, captures along the circuits (loops), end-of-game and draw rules. Play 3–5 games on a paper board, alone or with a friend. Write down every rule question you cannot answer yet.",
-      "output": "Written rule notes + list of open rule questions",
-      "resources": [
-        "wiki-surakarta",
-        "winands-sia"
-      ],
-      "done": true,
-      "notes": "",
-      "doneAt": "2026-12-15"
-    },
-    {
-      "id": "t-1215-minimax",
-      "week": "w1",
-      "date": "2026-12-15",
-      "type": "learn",
-      "title": "Game trees, minimax and alpha-beta",
-      "details": "Read the AIMA chapter 'Adversarial Search and Games'. Solve minimax and alpha-beta on a small tree by hand, on paper.",
-      "output": "A hand-worked minimax / alpha-beta example",
-      "resources": [
-        "aima"
-      ],
-      "done": true,
-      "notes": "",
-      "doneAt": "2026-12-16"
-    },
-    {
-      "id": "t-1216-board",
-      "week": "w1",
-      "date": "2026-12-16",
-      "type": "build",
-      "title": "Board representation and normal-move generator",
-      "details": "First learn how to write unit tests (pytest). Then implement the board and the normal (non-capturing) moves, with tests.",
-      "output": "Code for normal moves + tests",
-      "resources": [
-        "pytest"
-      ],
-      "done": true,
-      "notes": "",
-      "doneAt": "2026-12-17"
-    },
-    {
-      "id": "t-1217-loops",
-      "week": "w1",
-      "date": "2026-12-18",
-      "type": "build",
-      "title": "Loop captures",
-      "details": "Draw both circuits (inner and outer) on paper and trace several captures by hand. Then implement capture moves and turn your hand examples into tests.",
-      "output": "Capture generator + tests from hand examples",
-      "resources": [
-        "wiki-surakarta"
-      ],
-      "done": true,
-      "notes": "",
-      "doneAt": "2026-12-17",
-      "userDate": true
-    },
-    {
-      "id": "t-1218-perft",
-      "week": "w1",
-      "date": "2026-12-18",
-      "type": "build",
-      "title": "Verify the move generator with perft and random games",
-      "details": "Learn perft (counting legal moves per depth) as a way to check a move generator. Implement perft and play thousands of random games without a crash.",
-      "output": "Perft numbers + random-game report",
-      "resources": [
-        "cpw-perft"
-      ],
-      "done": true,
-      "notes": "",
-      "doneAt": "2026-12-17"
-    },
-    {
-      "id": "t-1219-tablebase",
-      "week": "w1",
-      "date": "2026-12-19",
-      "type": "learn",
-      "title": "Endgame databases and counting positions",
-      "details": "Read Wikipedia 'Endgame tablebase' and 'Retrograde analysis', then Thompson (1986) at overview level. Learn C(n,k) and recompute by yourself why there are about 270 million positions with at most 6 pieces.",
-      "output": "Your own state-space calculation",
-      "resources": [
-        "wiki-tablebase",
-        "wiki-retrograde",
-        "cpw-tablebases",
-        "thompson-1986"
-      ],
-      "done": true,
-      "notes": "",
-      "doneAt": "2026-12-18"
-    },
-    {
-      "id": "t-1220-section1",
-      "week": "w1",
-      "date": "2026-12-20",
-      "type": "explain",
-      "title": "Draft proposal Section 1 + literature check",
-      "details": "Write the rules and your motivation in your own words. Check whether a Surakarta endgame database already exists (Olympiad reports, ICGA Journal). Keep collecting research-title ideas.",
-      "output": "Draft of Section 1, literature notes",
-      "resources": [
-        "athenan-2025",
-        "athenan-2024",
-        "winands-sia"
-      ],
-      "done": false,
-      "notes": ""
-    },
-    {
-      "id": "t-1220-check",
-      "week": "w1",
-      "date": "2026-12-20",
-      "type": "milestone",
-      "title": "Week 1 oral check",
-      "details": "Record a 10-minute video explaining this week's material. Answer the Week 1 questions without notes (see 'Weekly Check').",
-      "output": "Video + Week 1 check completed",
-      "resources": [],
-      "done": false,
-      "notes": ""
-    },
-    {
-      "id": "t-1221-retro-hand",
-      "week": "w2",
-      "date": "2026-12-21",
-      "type": "learn",
-      "title": "Retrograde analysis by hand",
-      "details": "Take a tiny artificial board (e.g. 3x3, one piece each) and label win / loss / draw by hand, from the final positions backwards. Read Romein & Bal (2003).",
-      "output": "A hand-worked retrograde example",
-      "resources": [
-        "cpw-retro",
-        "romein-awari"
-      ],
-      "done": false,
-      "notes": ""
-    },
-    {
-      "id": "t-1222-index",
-      "week": "w2",
-      "date": "2026-12-22",
-      "type": "build",
-      "title": "Position indexing",
-      "details": "Learn the combinatorial number system (a way to give every position a unique number). Implement index → position and position → index, with round-trip tests.",
-      "output": "Index functions + tests",
-      "resources": [
-        "wiki-combinatorial"
-      ],
-      "done": false,
-      "notes": ""
-    },
-    {
-      "id": "t-1223-firstdb",
-      "week": "w2",
-      "date": "2026-12-23",
-      "type": "build",
-      "title": "First databases: 1 vs 1 and 2 vs 1 on 6x6",
-      "details": "Start with the simplest version that you fully understand (repeat forward sweeps until nothing changes). Optimise later.",
-      "output": "First endgame databases",
-      "resources": [
-        "cpw-retro"
-      ],
-      "done": false,
-      "notes": ""
-    },
-    {
-      "id": "t-1224-verify",
-      "week": "w2",
-      "date": "2026-12-24",
-      "type": "build",
-      "title": "Verify the database against alpha-beta (light day)",
-      "details": "Christmas: keep the target light. For random positions, compare the database value with a plain alpha-beta search. In your learning log: which bugs did you find, and why did they happen?",
-      "output": "Verification report",
-      "resources": [
-        "aima"
-      ],
-      "done": false,
-      "notes": ""
-    },
-    {
-      "id": "t-1225-rest",
-      "week": "w2",
-      "date": "2026-12-25",
-      "type": "explain",
-      "title": "Holiday: rest or catch up",
-      "details": "Optional. Catch up on unfinished tasks or reread your notes.",
-      "output": "—",
-      "resources": [],
-      "done": false,
-      "notes": ""
-    },
-    {
-      "id": "t-1226-extend",
-      "week": "w2",
-      "date": "2026-12-26",
-      "type": "build",
-      "title": "Extend to 2 vs 2, then up to 5–6 pieces in total",
-      "details": "Grow the databases as far as time and memory allow. Record running time and memory for each step.",
-      "output": "Table of real results",
-      "resources": [],
-      "done": false,
-      "notes": ""
-    },
-    {
-      "id": "t-1227-analyse",
-      "week": "w2",
-      "date": "2026-12-27",
-      "type": "explain",
-      "title": "Analyse results + draft proposal Sections 4–5",
-      "details": "Which material balances are wins? What is the longest forced win? Write the Method and Preliminary Results sections.",
-      "output": "Draft Sections 4–5",
-      "resources": [],
-      "done": false,
-      "notes": ""
-    },
-    {
-      "id": "t-1227-check",
-      "week": "w2",
-      "date": "2026-12-27",
-      "type": "milestone",
-      "title": "Week 2 oral check",
-      "details": "Record a 10-minute video. Answer the Week 2 questions without notes.",
-      "output": "Video + Week 2 check completed",
-      "resources": [],
-      "done": false,
-      "notes": ""
-    },
-    {
-      "id": "t-1228-mcts",
-      "week": "w3",
-      "date": "2026-12-28",
-      "type": "learn",
-      "title": "MCTS and AlphaZero",
-      "details": "Read the Monte Carlo Tree Search section in Sutton & Barto, then simulate 2–3 MCTS iterations on paper. Read the AlphaZero paper.",
-      "output": "Notes on MCTS + AlphaZero",
-      "resources": [
-        "sutton-barto",
-        "silver-alphazero",
-        "browne-mcts"
-      ],
-      "done": false,
-      "notes": ""
-    },
-    {
-      "id": "t-1229-minizero",
-      "week": "w3",
-      "date": "2026-12-29",
-      "type": "learn",
-      "title": "MiniZero: paper and codebase",
-      "details": "Read the MiniZero paper, then open the MiniZero GitHub repository. Understand the flow: where is a game environment defined, and how does training run? Running it is not required.",
-      "output": "Your own diagram of the MiniZero flow",
-      "resources": [
-        "wu-minizero",
-        "minizero-github"
-      ],
-      "done": false,
-      "notes": ""
-    },
-    {
-      "id": "t-1230-gsoft",
-      "week": "w3",
-      "date": "2026-12-30",
-      "type": "build",
-      "title": "Game Solving with Online Fine-Tuning + figures",
-      "details": "Read the NeurIPS 2023 paper. Guiding question: how does it relate to your database? Then make the board figure and the result charts.",
-      "output": "Reading notes + figures and charts",
-      "resources": [
-        "wu-gsoft",
-        "wu-killall-seki",
-        "wu-pcn"
-      ],
-      "done": false,
-      "notes": ""
-    },
-    {
-      "id": "t-1231-acg",
-      "week": "w3",
-      "date": "2026-12-31",
-      "type": "milestone",
-      "title": "ACG checkpoint: go / no-go",
-      "details": "Go only if the database is verified and there is at least one interesting finding about the game. Otherwise focus fully on the proposal.",
-      "output": "Decision written in your learning log",
-      "resources": [],
-      "done": false,
-      "notes": ""
-    },
-    {
-      "id": "t-1231-related",
-      "week": "w3",
-      "date": "2026-12-31",
-      "type": "explain",
-      "title": "Write Section 2 (Related Work) in your own words",
-      "details": "For each paper: one sentence on what it does, one sentence on how it relates to your proposal.",
-      "output": "Draft Section 2",
-      "resources": [
-        "wu-gsoft",
-        "wu-minizero",
-        "wu-killall-seki",
-        "wu-strength",
-        "wu-wallzero"
-      ],
-      "done": false,
-      "notes": ""
-    },
-    {
-      "id": "t-0101-title",
-      "week": "w3",
-      "date": "2027-01-01",
-      "type": "explain",
-      "title": "Decide the research title",
-      "details": "Now that the learning phase is done, choose the title from your 'Research Title' ideas. A good title names the game and the core method or question.",
-      "output": "Final research title",
-      "resources": [],
-      "done": false,
-      "notes": ""
-    },
-    {
-      "id": "t-0101-finish",
-      "week": "w3",
-      "date": "2027-01-01",
-      "type": "explain",
-      "title": "Complete abstract, research questions and timeline",
-      "details": "New Year: keep the target light. Remove all TODO markers from the proposal.",
-      "output": "Complete proposal draft",
-      "resources": [],
-      "done": false,
-      "notes": ""
-    },
-    {
-      "id": "t-0102-package",
-      "week": "w3",
-      "date": "2027-01-02",
-      "type": "project",
-      "title": "GitHub, CV and email draft",
-      "details": "Clean up the GitHub repository (README, how to run, results). Prepare your CV. Draft the email to Prof. Wu.",
-      "output": "Repository + CV + email draft",
-      "resources": [],
-      "done": false,
-      "notes": ""
-    },
-    {
-      "id": "t-0103-mock",
-      "week": "w3",
-      "date": "2027-01-03",
-      "type": "milestone",
-      "title": "Mock presentation + Week 3 oral check",
-      "details": "Present the proposal for 10 minutes to a friend or colleague and ask them to question you as hard as possible, like Dr. Lien did. Write down every question you could not answer.",
-      "output": "List of questions you could not answer yet",
-      "resources": [],
-      "done": false,
-      "notes": ""
-    },
-    {
-      "id": "t-0104-fix",
-      "week": "w4",
-      "date": "2027-01-04",
-      "type": "project",
-      "title": "Fix weak answers and reread the proposal (4–6 Jan)",
-      "details": "Improve the answers that were weak in the mock presentation. Check every reference marked 'TODO verify'.",
-      "output": "Final proposal PDF",
-      "resources": [],
-      "done": false,
-      "notes": ""
-    },
-    {
-      "id": "t-0107-email",
-      "week": "w4",
-      "date": "2027-01-07",
-      "type": "milestone",
-      "title": "Send the email to Prof. Wu",
-      "details": "Attach the proposal (PDF) and CV, include the GitHub link and one specific technical question about his work. Mention RA as the main goal and Master/PhD as the longer-term goal.",
-      "output": "Email sent",
-      "resources": [
-        "rlg-lab",
-        "wu-home"
-      ],
-      "done": false,
-      "notes": ""
-    },
-    {
-      "id": "t-0114-acg",
-      "week": "w4",
-      "date": "2027-01-14",
-      "type": "milestone",
-      "title": "ACG 2027 submission (only if checkpoint = go)",
-      "details": "Up to 12 pages, LNCS format, submitted via EasyChair. Official deadline: 15 January 2027, 23:59 AoE.",
-      "output": "Paper submitted (optional)",
-      "resources": [],
-      "done": false,
-      "notes": ""
-    }
-  ],
-  "deletedTasks": [],
-  "resourceData": {
-    "wu-minizero": {
-      "status": "todo",
-      "notes": ""
-    },
-    "wu-gsoft": {
-      "status": "todo",
-      "notes": ""
-    },
-    "wu-pcn": {
-      "status": "todo",
-      "notes": ""
-    },
-    "wu-killall-seki": {
-      "status": "todo",
-      "notes": ""
-    },
-    "wu-goal": {
-      "status": "todo",
-      "notes": ""
-    },
-    "wu-rz-reduction": {
-      "status": "todo",
-      "notes": ""
-    },
-    "wu-lifedeath": {
-      "status": "todo",
-      "notes": ""
-    },
-    "wu-strength": {
-      "status": "todo",
-      "notes": ""
-    },
-    "wu-wallzero": {
-      "status": "todo",
-      "notes": ""
-    },
-    "wu-demystify": {
-      "status": "todo",
-      "notes": ""
-    },
-    "wu-optionzero": {
-      "status": "todo",
-      "notes": ""
-    },
-    "wu-restnet": {
-      "status": "todo",
-      "notes": ""
-    },
-    "wu-regret": {
-      "status": "todo",
-      "notes": ""
-    },
-    "wu-maple": {
-      "status": "todo",
-      "notes": ""
-    },
-    "wu-pbt": {
-      "status": "todo",
-      "notes": ""
-    },
-    "wu-multilabel": {
-      "status": "todo",
-      "notes": ""
-    },
-    "wu-robust": {
-      "status": "todo",
-      "notes": ""
-    },
-    "wu-learn-stop": {
-      "status": "todo",
-      "notes": ""
-    },
-    "wu-strength-2019": {
-      "status": "todo",
-      "notes": ""
-    },
-    "wu-maq": {
-      "status": "todo",
-      "notes": ""
-    },
-    "cpw-retro": {
-      "status": "todo",
-      "notes": ""
-    },
-    "cpw-tablebases": {
-      "status": "todo",
-      "notes": ""
-    },
-    "wiki-tablebase": {
-      "status": "todo",
-      "notes": ""
-    },
-    "wiki-retrograde": {
-      "status": "todo",
-      "notes": ""
-    },
-    "wiki-combinatorial": {
-      "status": "todo",
-      "notes": ""
-    },
-    "romein-awari": {
-      "status": "todo",
-      "notes": ""
-    },
-    "thompson-1986": {
-      "status": "todo",
-      "notes": ""
-    },
-    "schaeffer-checkers": {
-      "status": "todo",
-      "notes": ""
-    },
-    "cpw-pns": {
-      "status": "todo",
-      "notes": ""
-    },
-    "wiki-surakarta": {
-      "status": "todo",
-      "notes": ""
-    },
-    "winands-sia": {
-      "status": "todo",
-      "notes": ""
-    },
-    "cohensolal-descent": {
-      "status": "todo",
-      "notes": ""
-    },
-    "athenan-2025": {
-      "status": "todo",
-      "notes": ""
-    },
-    "athenan-2024": {
-      "status": "todo",
-      "notes": ""
-    },
-    "aima": {
-      "status": "todo",
-      "notes": ""
-    },
-    "sutton-barto": {
-      "status": "todo",
-      "notes": ""
-    },
-    "silver-alphazero": {
-      "status": "todo",
-      "notes": ""
-    },
-    "schrittwieser-muzero": {
-      "status": "todo",
-      "notes": ""
-    },
-    "browne-mcts": {
-      "status": "todo",
-      "notes": ""
-    },
-    "kocsis-uct": {
-      "status": "todo",
-      "notes": ""
-    },
-    "gumbel": {
-      "status": "todo",
-      "notes": ""
-    },
-    "silver-course": {
-      "status": "todo",
-      "notes": ""
-    },
-    "minizero-github": {
-      "status": "todo",
-      "notes": ""
-    },
-    "cpw-perft": {
-      "status": "todo",
-      "notes": ""
-    },
-    "pytest": {
-      "status": "todo",
-      "notes": ""
-    },
-    "open-spiel": {
-      "status": "todo",
-      "notes": ""
-    },
-    "rlg-lab": {
-      "status": "todo",
-      "notes": ""
-    },
-    "wu-home": {
-      "status": "todo",
-      "notes": ""
-    },
-    "chen-fuchou": {
-      "status": "todo",
-      "notes": ""
-    }
+ "version": 1,
+ "tasks": [
+  {
+   "id": "t-1214-rules",
+   "week": "w1",
+   "date": "2026-12-14",
+   "type": "learn",
+   "title": "Learn the exact Surakarta rules",
+   "details": "Normal moves, captures along the circuits (loops), end-of-game and draw rules. Play 3–5 games on a paper board, alone or with a friend. Write down every rule question you cannot answer yet.",
+   "output": "Written rule notes + list of open rule questions",
+   "resources": [
+    "wiki-surakarta",
+    "winands-sia"
+   ],
+   "done": true,
+   "notes": "",
+   "doneAt": "2026-12-15"
   },
-  "customResources": [],
-  "quiz": {},
-  "videos": {},
-  "log": {},
-  "vocab": [],
-  "titleIdeas": [
-    {
-      "id": "chosen-umbrella",
-      "text": "Exact Surakarta Endgame Solutions as Ground Truth for Diagnosing Non-Local Tactical Errors in AlphaZero-style Agents",
-      "note": "Judul yang disepakati (18 Des 2026). Solusi Eksak Endgame Surakarta sebagai Ground Truth untuk Mendiagnosis Kesalahan Taktik Non-Lokal pada Agen Bergaya AlphaZero",
-      "added": "2026-12-18",
-      "fav": true
-    }
-  ],
-  "finalTitle": "Exact Surakarta Endgame Solutions as Ground Truth for Diagnosing Non-Local Tactical Errors in AlphaZero-style Agents"
+  {
+   "id": "t-1215-minimax",
+   "week": "w1",
+   "date": "2026-12-15",
+   "type": "learn",
+   "title": "Game trees, minimax and alpha-beta",
+   "details": "Read the AIMA chapter 'Adversarial Search and Games'. Solve minimax and alpha-beta on a small tree by hand, on paper.",
+   "output": "A hand-worked minimax / alpha-beta example",
+   "resources": [
+    "aima"
+   ],
+   "done": true,
+   "notes": "",
+   "doneAt": "2026-12-16"
+  },
+  {
+   "id": "t-1216-board",
+   "week": "w1",
+   "date": "2026-12-16",
+   "type": "build",
+   "title": "Board representation and normal-move generator",
+   "details": "First learn how to write unit tests (pytest). Then implement the board and the normal (non-capturing) moves, with tests.",
+   "output": "Code for normal moves + tests",
+   "resources": [
+    "pytest"
+   ],
+   "done": true,
+   "notes": "",
+   "doneAt": "2026-12-17"
+  },
+  {
+   "id": "t-1217-loops",
+   "week": "w1",
+   "date": "2026-12-18",
+   "type": "build",
+   "title": "Loop captures",
+   "details": "Draw both circuits (inner and outer) on paper and trace several captures by hand. Then implement capture moves and turn your hand examples into tests.",
+   "output": "Capture generator + tests from hand examples",
+   "resources": [
+    "wiki-surakarta"
+   ],
+   "done": true,
+   "notes": "",
+   "doneAt": "2026-12-17",
+   "userDate": true
+  },
+  {
+   "id": "t-1218-perft",
+   "week": "w1",
+   "date": "2026-12-18",
+   "type": "build",
+   "title": "Verify the move generator with perft and random games",
+   "details": "Learn perft (counting legal moves per depth) as a way to check a move generator. Implement perft and play thousands of random games without a crash.",
+   "output": "Perft numbers + random-game report",
+   "resources": [
+    "cpw-perft"
+   ],
+   "done": true,
+   "notes": "",
+   "doneAt": "2026-12-17"
+  },
+  {
+   "id": "t-1219-tablebase",
+   "week": "w1",
+   "date": "2026-12-19",
+   "type": "learn",
+   "title": "Endgame databases and counting positions",
+   "details": "Read Wikipedia 'Endgame tablebase' and 'Retrograde analysis', then Thompson (1986) at overview level. Learn C(n,k) and recompute by yourself why there are about 270 million positions with at most 6 pieces.",
+   "output": "Your own state-space calculation",
+   "resources": [
+    "wiki-tablebase",
+    "wiki-retrograde",
+    "cpw-tablebases",
+    "thompson-1986"
+   ],
+   "done": true,
+   "notes": "",
+   "doneAt": "2026-12-18"
+  },
+  {
+   "id": "t-1220-section1",
+   "week": "w1",
+   "date": "2026-12-20",
+   "type": "explain",
+   "title": "Draft proposal Section 1 + literature check",
+   "details": "Write the rules and your motivation in your own words. Check whether a Surakarta endgame database already exists (Olympiad reports, ICGA Journal). Keep collecting research-title ideas.",
+   "output": "Draft of Section 1, literature notes",
+   "resources": [
+    "athenan-2025",
+    "athenan-2024",
+    "winands-sia"
+   ],
+   "done": false,
+   "notes": ""
+  },
+  {
+   "id": "t-1220-check",
+   "week": "w1",
+   "date": "2026-12-20",
+   "type": "milestone",
+   "title": "Week 1 oral check",
+   "details": "Record a 10-minute video explaining this week's material. Answer the Week 1 questions without notes (see 'Weekly Check').",
+   "output": "Video + Week 1 check completed",
+   "resources": [],
+   "done": false,
+   "notes": ""
+  },
+  {
+   "id": "t-1221-retro-hand",
+   "week": "w2",
+   "date": "2026-12-21",
+   "type": "learn",
+   "title": "Retrograde analysis by hand",
+   "details": "Take a tiny artificial board (e.g. 3x3, one piece each) and label win / loss / draw by hand, from the final positions backwards. Read Romein & Bal (2003).",
+   "output": "A hand-worked retrograde example",
+   "resources": [
+    "cpw-retro",
+    "romein-awari"
+   ],
+   "done": false,
+   "notes": ""
+  },
+  {
+   "id": "t-1222-index",
+   "week": "w2",
+   "date": "2026-12-22",
+   "type": "build",
+   "title": "Position indexing",
+   "details": "Learn the combinatorial number system (a way to give every position a unique number). Implement index → position and position → index, with round-trip tests.",
+   "output": "Index functions + tests",
+   "resources": [
+    "wiki-combinatorial"
+   ],
+   "done": false,
+   "notes": ""
+  },
+  {
+   "id": "t-1223-firstdb",
+   "week": "w2",
+   "date": "2026-12-23",
+   "type": "build",
+   "title": "First databases: 1 vs 1 and 2 vs 1 on 6x6",
+   "details": "Start with the simplest version that you fully understand (repeat forward sweeps until nothing changes). Optimise later.",
+   "output": "First endgame databases",
+   "resources": [
+    "cpw-retro"
+   ],
+   "done": false,
+   "notes": ""
+  },
+  {
+   "id": "t-1224-verify",
+   "week": "w2",
+   "date": "2026-12-24",
+   "type": "build",
+   "title": "Verify the database against alpha-beta (light day)",
+   "details": "Christmas: keep the target light. For random positions, compare the database value with a plain alpha-beta search. In your learning log: which bugs did you find, and why did they happen?",
+   "output": "Verification report",
+   "resources": [
+    "aima"
+   ],
+   "done": false,
+   "notes": ""
+  },
+  {
+   "id": "t-1225-rest",
+   "week": "w2",
+   "date": "2026-12-25",
+   "type": "explain",
+   "title": "Holiday: rest or catch up",
+   "details": "Optional. Catch up on unfinished tasks or reread your notes.",
+   "output": "—",
+   "resources": [],
+   "done": false,
+   "notes": ""
+  },
+  {
+   "id": "t-1226-extend",
+   "week": "w2",
+   "date": "2026-12-26",
+   "type": "build",
+   "title": "Extend to 2 vs 2, then up to 5–6 pieces in total",
+   "details": "Grow the databases as far as time and memory allow. Record running time and memory for each step.",
+   "output": "Table of real results",
+   "resources": [],
+   "done": false,
+   "notes": ""
+  },
+  {
+   "id": "t-1227-analyse",
+   "week": "w2",
+   "date": "2026-12-27",
+   "type": "explain",
+   "title": "Analyse results + draft proposal Sections 4–5",
+   "details": "Which material balances are wins? What is the longest forced win? Write the Method and Preliminary Results sections.",
+   "output": "Draft Sections 4–5",
+   "resources": [],
+   "done": false,
+   "notes": ""
+  },
+  {
+   "id": "t-1227-check",
+   "week": "w2",
+   "date": "2026-12-27",
+   "type": "milestone",
+   "title": "Week 2 oral check",
+   "details": "Record a 10-minute video. Answer the Week 2 questions without notes.",
+   "output": "Video + Week 2 check completed",
+   "resources": [],
+   "done": false,
+   "notes": ""
+  },
+  {
+   "id": "t-1228-mcts",
+   "week": "w3",
+   "date": "2026-12-28",
+   "type": "learn",
+   "title": "MCTS and AlphaZero",
+   "details": "Read the Monte Carlo Tree Search section in Sutton & Barto, then simulate 2–3 MCTS iterations on paper. Read the AlphaZero paper.",
+   "output": "Notes on MCTS + AlphaZero",
+   "resources": [
+    "sutton-barto",
+    "silver-alphazero",
+    "browne-mcts"
+   ],
+   "done": false,
+   "notes": ""
+  },
+  {
+   "id": "t-1229-minizero",
+   "week": "w3",
+   "date": "2026-12-29",
+   "type": "learn",
+   "title": "MiniZero: paper and codebase",
+   "details": "Read the MiniZero paper, then open the MiniZero GitHub repository. Understand the flow: where is a game environment defined, and how does training run? Running it is not required.",
+   "output": "Your own diagram of the MiniZero flow",
+   "resources": [
+    "wu-minizero",
+    "minizero-github"
+   ],
+   "done": false,
+   "notes": ""
+  },
+  {
+   "id": "t-1230-gsoft",
+   "week": "w3",
+   "date": "2026-12-30",
+   "type": "build",
+   "title": "Game Solving with Online Fine-Tuning + figures",
+   "details": "Read the NeurIPS 2023 paper. Guiding question: how does it relate to your database? Then make the board figure and the result charts.",
+   "output": "Reading notes + figures and charts",
+   "resources": [
+    "wu-gsoft",
+    "wu-killall-seki",
+    "wu-pcn"
+   ],
+   "done": false,
+   "notes": ""
+  },
+  {
+   "id": "t-1231-acg",
+   "week": "w3",
+   "date": "2026-12-31",
+   "type": "milestone",
+   "title": "ACG checkpoint: go / no-go",
+   "details": "Go only if the database is verified and there is at least one interesting finding about the game. Otherwise focus fully on the proposal.",
+   "output": "Decision written in your learning log",
+   "resources": [],
+   "done": false,
+   "notes": ""
+  },
+  {
+   "id": "t-1231-related",
+   "week": "w3",
+   "date": "2026-12-31",
+   "type": "explain",
+   "title": "Write Section 2 (Related Work) in your own words",
+   "details": "For each paper: one sentence on what it does, one sentence on how it relates to your proposal.",
+   "output": "Draft Section 2",
+   "resources": [
+    "wu-gsoft",
+    "wu-minizero",
+    "wu-killall-seki",
+    "wu-strength",
+    "wu-wallzero"
+   ],
+   "done": false,
+   "notes": ""
+  },
+  {
+   "id": "t-0101-title",
+   "week": "w3",
+   "date": "2027-01-01",
+   "type": "explain",
+   "title": "Decide the research title",
+   "details": "Now that the learning phase is done, choose the title from your 'Research Title' ideas. A good title names the game and the core method or question.",
+   "output": "Final research title",
+   "resources": [],
+   "done": false,
+   "notes": ""
+  },
+  {
+   "id": "t-0101-finish",
+   "week": "w3",
+   "date": "2027-01-01",
+   "type": "explain",
+   "title": "Complete abstract, research questions and timeline",
+   "details": "New Year: keep the target light. Remove all TODO markers from the proposal.",
+   "output": "Complete proposal draft",
+   "resources": [],
+   "done": false,
+   "notes": ""
+  },
+  {
+   "id": "t-0102-package",
+   "week": "w3",
+   "date": "2027-01-02",
+   "type": "project",
+   "title": "GitHub, CV and email draft",
+   "details": "Clean up the GitHub repository (README, how to run, results). Prepare your CV. Draft the email to Prof. Wu.",
+   "output": "Repository + CV + email draft",
+   "resources": [],
+   "done": false,
+   "notes": ""
+  },
+  {
+   "id": "t-0103-mock",
+   "week": "w3",
+   "date": "2027-01-03",
+   "type": "milestone",
+   "title": "Mock presentation + Week 3 oral check",
+   "details": "Present the proposal for 10 minutes to a friend or colleague and ask them to question you as hard as possible, like Dr. Lien did. Write down every question you could not answer.",
+   "output": "List of questions you could not answer yet",
+   "resources": [],
+   "done": false,
+   "notes": ""
+  },
+  {
+   "id": "t-0104-fix",
+   "week": "w4",
+   "date": "2027-01-04",
+   "type": "project",
+   "title": "Fix weak answers and reread the proposal (4–6 Jan)",
+   "details": "Improve the answers that were weak in the mock presentation. Check every reference marked 'TODO verify'.",
+   "output": "Final proposal PDF",
+   "resources": [],
+   "done": false,
+   "notes": ""
+  },
+  {
+   "id": "t-0107-email",
+   "week": "w4",
+   "date": "2027-01-07",
+   "type": "milestone",
+   "title": "Send the email to Prof. Wu",
+   "details": "Attach the proposal (PDF) and CV, include the GitHub link and one specific technical question about his work. Mention RA as the main goal and Master/PhD as the longer-term goal.",
+   "output": "Email sent",
+   "resources": [
+    "rlg-lab",
+    "wu-home"
+   ],
+   "done": false,
+   "notes": ""
+  },
+  {
+   "id": "t-0114-acg",
+   "week": "w4",
+   "date": "2027-01-14",
+   "type": "milestone",
+   "title": "ACG 2027 submission (only if checkpoint = go)",
+   "details": "Up to 12 pages, LNCS format, submitted via EasyChair. Official deadline: 15 January 2027, 23:59 AoE.",
+   "output": "Paper submitted (optional)",
+   "resources": [],
+   "done": false,
+   "notes": ""
+  }
+ ],
+ "deletedTasks": [],
+ "resourceData": {
+  "wu-minizero": {
+   "status": "todo",
+   "notes": ""
+  },
+  "wu-gsoft": {
+   "status": "todo",
+   "notes": ""
+  },
+  "wu-pcn": {
+   "status": "todo",
+   "notes": ""
+  },
+  "wu-killall-seki": {
+   "status": "todo",
+   "notes": ""
+  },
+  "wu-goal": {
+   "status": "todo",
+   "notes": ""
+  },
+  "wu-rz-reduction": {
+   "status": "todo",
+   "notes": ""
+  },
+  "wu-lifedeath": {
+   "status": "todo",
+   "notes": ""
+  },
+  "wu-strength": {
+   "status": "todo",
+   "notes": ""
+  },
+  "wu-wallzero": {
+   "status": "todo",
+   "notes": ""
+  },
+  "wu-demystify": {
+   "status": "todo",
+   "notes": ""
+  },
+  "wu-optionzero": {
+   "status": "todo",
+   "notes": ""
+  },
+  "wu-restnet": {
+   "status": "todo",
+   "notes": ""
+  },
+  "wu-regret": {
+   "status": "todo",
+   "notes": ""
+  },
+  "wu-maple": {
+   "status": "todo",
+   "notes": ""
+  },
+  "wu-pbt": {
+   "status": "todo",
+   "notes": ""
+  },
+  "wu-multilabel": {
+   "status": "todo",
+   "notes": ""
+  },
+  "wu-robust": {
+   "status": "todo",
+   "notes": ""
+  },
+  "wu-learn-stop": {
+   "status": "todo",
+   "notes": ""
+  },
+  "wu-strength-2019": {
+   "status": "todo",
+   "notes": ""
+  },
+  "wu-maq": {
+   "status": "todo",
+   "notes": ""
+  },
+  "cpw-retro": {
+   "status": "todo",
+   "notes": ""
+  },
+  "cpw-tablebases": {
+   "status": "todo",
+   "notes": ""
+  },
+  "wiki-tablebase": {
+   "status": "todo",
+   "notes": ""
+  },
+  "wiki-retrograde": {
+   "status": "todo",
+   "notes": ""
+  },
+  "wiki-combinatorial": {
+   "status": "todo",
+   "notes": ""
+  },
+  "romein-awari": {
+   "status": "todo",
+   "notes": ""
+  },
+  "thompson-1986": {
+   "status": "todo",
+   "notes": ""
+  },
+  "schaeffer-checkers": {
+   "status": "todo",
+   "notes": ""
+  },
+  "cpw-pns": {
+   "status": "todo",
+   "notes": ""
+  },
+  "wiki-surakarta": {
+   "status": "todo",
+   "notes": ""
+  },
+  "winands-sia": {
+   "status": "reading",
+   "notes": "RINGKASAN SATU HALAMAN — Winands (2016), The Surakarta Bot Revealed (Computer Games, CCIS, Springer)\n\nMASALAH\nBagaimana membangun agen Surakarta yang kuat? SIA (Mark Winands) menjuarai Computer Olympiad 2007, 2008, 2010, 2013, 2015 (32/32 partai menang). Paper ini membuka cara kerjanya.\n\nGAME\n- Branching factor ±22, panjang game ±54 ply, game-tree complexity ±10^72, state space ±10^15 (dengan simetri).\n- Aturan seri di paper: posisi sama (pemain jalan sama) muncul ke-3 kalinya, atau 50 langkah tanpa tangkapan.\n\nMETODE 1 — PENCARIAN (bagian 4): alpha-beta PVS + variable-depth search\n- Quiescence search: di daun, hanya tangkapan yang dicari lagi, karena tangkapan membuat nilai berayun.\n- Multi-cut (forward pruning): sebelum mencari penuh, M=10 langkah pertama dicari dangkal (dikurangi R=2). Kalau C langkah (C=3 di node CUT, C=2 di node ALL) memberi nilai >= beta, node dipotong. Tidak dipakai di node PV. Tambahan SIA: langsung return kalau menemukan kemenangan; langkah yang memotong dipindah ke depan kalau multi-cut gagal.\n- Realization Probability Search (RPS): langkah yang sering dimainkan dicari lebih dalam. 20 kategori langkah (tangkap/tidak × wilayah asal → tujuan: sudut, outer rim, inner rim, tengah). Peluang dari 1000 partai self-play, diubah ke fractional ply FP = log_0.25(P), dibatasi 0,5–4,0. Semua tangkapan FP 0,5 (dicari paling dalam); langkah biasa inner rim → sudut FP 3,45 (paling dipersingkat). Re-search dengan minFP=0,5 untuk melawan horizon effect.\n- Hasil: semua teknik gabungan menang 95,2% vs alpha-beta kedalaman tetap; setiap teknik menambah ±70% win rate; multi-cut tetap berguna di atas RPS (63,5%).\n\nMETODE 2 — FUNGSI EVALUASI (bagian 5): jumlah fitur berbobot (bobot sebagian TD-learning, sebagian manual)\n- Material: tabel nilai per petak (sudut 3, titik silang inner 11, lainnya 10).\n- Mobility: jumlah langkah biasa saja (tangkapan tidak dihitung, demi kecepatan).\n- Player to move: bonus kecil untuk pihak yang jalan (karena daun berhenti di kedalaman berbeda).\n- Distribution: 25 × n / max(2, m), m = bidak terbanyak dalam satu baris/kolom.\n- Quads (2×2): bonus formasi renggang (Qd diagonal +10, Q1/Q2 +5), penalti blok padat (Q4 −5).\n- Caching fitur satu pihak: kecepatan naik ≥30%.\n- Hasil round-robin: setiap fitur menambah kekuatan; evaluator lengkap menang 67,8% vs material saja.\n\nKESIMPULAN & FUTURE WORK\n- Variable-depth search dan fitur sebaran bidak meningkatkan kekuatan secara nyata.\n- Belum ada: fitur \"siapa yang menguasai lintasan\".\n- \"Endgame databases up to 8 pieces have been generated\" — isi dan statistiknya tidak dipublikasikan.\n\nKALIMAT UNTUK RELATED WORK (EN)\nWinands [winands2016sia] describes SIA, the five-time Olympiad champion, which combines PVS with quiescence search, multi-cut forward pruning and Realization Probability Search, and a hand-crafted evaluation; the paper reports that endgame databases up to eight pieces were generated but does not publish their contents."
+  },
+  "cohensolal-descent": {
+   "status": "todo",
+   "notes": ""
+  },
+  "athenan-2025": {
+   "status": "todo",
+   "notes": ""
+  },
+  "athenan-2024": {
+   "status": "todo",
+   "notes": ""
+  },
+  "aima": {
+   "status": "todo",
+   "notes": ""
+  },
+  "sutton-barto": {
+   "status": "todo",
+   "notes": ""
+  },
+  "silver-alphazero": {
+   "status": "todo",
+   "notes": ""
+  },
+  "schrittwieser-muzero": {
+   "status": "todo",
+   "notes": ""
+  },
+  "browne-mcts": {
+   "status": "todo",
+   "notes": ""
+  },
+  "kocsis-uct": {
+   "status": "todo",
+   "notes": ""
+  },
+  "gumbel": {
+   "status": "todo",
+   "notes": ""
+  },
+  "silver-course": {
+   "status": "todo",
+   "notes": ""
+  },
+  "minizero-github": {
+   "status": "todo",
+   "notes": ""
+  },
+  "cpw-perft": {
+   "status": "todo",
+   "notes": ""
+  },
+  "pytest": {
+   "status": "todo",
+   "notes": ""
+  },
+  "open-spiel": {
+   "status": "todo",
+   "notes": ""
+  },
+  "rlg-lab": {
+   "status": "todo",
+   "notes": ""
+  },
+  "wu-home": {
+   "status": "todo",
+   "notes": ""
+  },
+  "chen-fuchou": {
+   "status": "todo",
+   "notes": ""
+  },
+  "haque-lc0": {
+   "status": "todo",
+   "notes": ""
+  },
+  "sadmine-stockfish": {
+   "status": "todo",
+   "notes": ""
+  },
+  "husna-katago": {
+   "status": "todo",
+   "notes": ""
+  },
+  "wang-adversarial": {
+   "status": "todo",
+   "notes": ""
+  },
+  "avi-selfplay": {
+   "status": "todo",
+   "notes": ""
+  },
+  "grupen-alignment": {
+   "status": "todo",
+   "notes": ""
+  },
+  "schadd-fanorona": {
+   "status": "todo",
+   "notes": ""
+  },
+  "allis-thesis": {
+   "status": "todo",
+   "notes": ""
+  },
+  "kishimoto-pns-survey": {
+   "status": "todo",
+   "notes": ""
+  },
+  "kishimoto-ghi": {
+   "status": "todo",
+   "notes": ""
+  },
+  "vanderwerf-thesis": {
+   "status": "todo",
+   "notes": ""
+  },
+  "takizawa-othello": {
+   "status": "todo",
+   "notes": ""
+  },
+  "wu-beal-retro": {
+   "status": "todo",
+   "notes": ""
+  },
+  "silver-agz": {
+   "status": "todo",
+   "notes": ""
+  },
+  "mueller-pns-slides": {
+   "status": "todo",
+   "notes": ""
+  },
+  "cpw-bitboards": {
+   "status": "todo",
+   "notes": ""
+  },
+  "saito-thesis": {
+   "status": "todo",
+   "notes": ""
+  }
+ },
+ "customResources": [],
+ "quiz": {},
+ "videos": {},
+ "log": {},
+ "vocab": [],
+ "titleIdeas": [
+  {
+   "id": "chosen-umbrella",
+   "text": "Exact Surakarta Endgame Solutions as Ground Truth for Diagnosing Non-Local Tactical Errors in AlphaZero-style Agents",
+   "note": "Judul yang disepakati (18 Des 2026). Solusi Eksak Endgame Surakarta sebagai Ground Truth untuk Mendiagnosis Kesalahan Taktik Non-Lokal pada Agen Bergaya AlphaZero",
+   "added": "2026-12-18",
+   "fav": true
+  }
+ ],
+ "finalTitle": "Exact Surakarta Endgame Solutions as Ground Truth for Diagnosing Non-Local Tactical Errors in AlphaZero-style Agents",
+ "research": {
+  "done": {
+   "f0a1": "2026-12-19"
+  },
+  "custom": [],
+  "notes": {
+   "f0a1": "RELEVANSI DENGAN RISET SAYA (judul: Exact Surakarta Endgame Solutions as Ground Truth for Diagnosing Non-Local Tactical Errors in AlphaZero-style Agents)\n\n1. POSISI NOVELTY (K1)\n- Winands menyebut DB sampai 8 bidak sudah dibuat, tapi isi, statistik, dan kodenya tidak dipublikasikan, dan DB itu tidak pernah dipakai sebagai ground truth untuk mengevaluasi agen.\n- Jadi saya TIDAK boleh mengklaim \"DB Surakarta pertama\". Klaim yang aman: DB pertama yang dipublikasikan dan terverifikasi, ditambah solusi varian papan kecil dan pemakaiannya untuk diagnosis agen.\n\n2. BUKTI PENDUKUNG HIPOTESIS NON-LOKAL (H1, K3)\n- Paper sendiri mengakui potensi tangkapan sulit dinilai: mobility mengabaikan tangkapan, quiescence tidak bisa menilai ancaman pihak yang tidak jalan, dan fitur \"penguasaan lintasan\" belum ada.\n- RPS sengaja memperpanjang pencarian tangkapan (FP 0,5): program ahli pun memperlakukan tangkapan sebagai bagian paling taktis.\n- Ini argumen bahwa ancaman tangkapan loop memang sulit — layak diuji apakah neural network AlphaZero juga kesulitan.\n\n3. KESALAHAN PROGRAM BERBASIS PENCARIAN\n- Multi-cut dan RPS memotong/mempersingkat cabang tanpa bukti, jadi SIA bisa salah. DB eksak bisa dipakai untuk mengukur kesalahan seperti ini — metode yang sama dengan audit agen AlphaZero di K3.\n\n4. BAHAN TEKNIS UNTUK IMPLEMENTASI\n- Aturan seri (pengulangan 3×, 50 langkah tanpa tangkapan) → dasar aturan seri di generator langkah dan DB saya.\n- Angka acuan untuk presentasi: b ±22, game ±54 ply, state space ±10^15.\n- Baseline alpha-beta untuk K2 (E9) bisa meniru komponen SIA: PVS + quiescence.\n\n5. JEMBATAN KE ALPHAZERO\n- RPS (tabel peluang langkah) ≈ policy network; fungsi evaluasi buatan tangan ≈ value network. Riset saya membandingkan keduanya dengan kebenaran pasti dari DB.\n\nPERTANYAAN TERBUKA\n- Apakah multi-cut/RPS pernah memotong langkah menang yang berupa tangkapan loop? (bisa diuji dengan DB)\n- Bagaimana merancang fitur \"penguasaan lintasan\", dan apakah DB bisa membuktikan fitur itu berguna?"
+  }
+ }
 }

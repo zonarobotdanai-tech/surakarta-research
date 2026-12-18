@@ -982,7 +982,7 @@
       "authors": "Yen-Chi Chen, Jia-Fong Yeh, Shun-Shii Lin",
       "venue": "ICGA Journal 40(4), 438–449",
       "year": 2018,
-      "why": "The Surakarta program Fuchou uses bitboards, iterative-deepening aspiration search and an endgame tablebase with a bijective position-to-index mapping. It is the baseline for research on board representation and on endgame databases. ⟶ Access: Not freely available (ICGA Journal). Ask the authors (NTNU, CSIE) by email or use 'Request full-text' on ResearchGate. Until then cite only what the abstract says; learn the techniques from Winands (2016) and the Chess Programming Wiki bitboard page.",
+      "why": "The Surakarta program Fuchou uses bitboards, iterative-deepening aspiration search and an endgame tablebase with a bijective position-to-index mapping. It is the baseline for research on board representation and on endgame databases. ⟶ Access: Not freely available (ICGA Journal). Ask the authors (NTNU, CSIE) by email or use 'Request full-text' on ResearchGate. Free substitutes from the same NTNU lab: Chen Yi-Tai (2019) thesis and Tang Hao (2020) thesis (see Library). Until then cite only what the abstract says; learn the techniques from Winands (2016) and the Chess Programming Wiki bitboard page.",
       "pdf": null,
       "url": "https://doi.org/10.3233/ICG-180071",
       "manual": true,
@@ -991,6 +991,45 @@
         "Up to how many pieces is the endgame tablebase, and how large is it?",
         "How does the bijective index map a position to an address? Compare it with the combinatorial number system.",
         "How much speed and accuracy does the tablebase add, and how was that measured?"
+      ]
+    },
+    {
+      "id": "chen-surakarta-rl",
+      "cat": "sura",
+      "kind": "thesis",
+      "priority": "core",
+      "title": "Research and Development of Surakarta Program with Reinforcement Learning (基於強化學習之Surakarta棋程式開發與研究)",
+      "authors": "Chen Yi-Tai (陳毅泰); advisor Shun-Shii Lin",
+      "venue": "Master's thesis, CSIE, National Taiwan Normal University (in Chinese)",
+      "year": 2019,
+      "why": "CLOSEST SURAKARTA-SPECIFIC PRIOR WORK — must be cited. Trains an AlphaZero-style Surakarta agent, splits the game into opening/middle/endgame networks, and cross-validates 4- and 5-piece endgame networks against a DTC tablebase (≈99% agreement). Differences from this research: endgame-specialised network vs. agents trained on the full game; overall agreement only vs. WHERE errors occur (loop vs non-loop, H1); no attention architecture (H2); tablebase not published. Also a free substitute for Fuchou: ch. 2.3 Endgame Tablebase, 3.1 data structure, 3.2 capture computation. ⟶ Access: open the NTNU page in a browser and try the 下載檔案 (download) button; otherwise NDLTD (CAPTCHA) or email the NTNU CSIE lab.",
+      "pdf": null,
+      "url": "https://etds.lib.ntnu.edu.tw/thesis/detail/0e534023181d23859db3e4baa6eca340",
+      "manual": true,
+      "guide": [
+        "How was the 4/5-piece DTC tablebase built and indexed?",
+        "How exactly was the ≈99% agreement measured (which positions, what counts as agreement)?",
+        "Which positions did the endgame network get wrong — are any of them loop captures?",
+        "How did they handle repetition/cycles in MCTS (ch. 3.3)?"
+      ]
+    },
+    {
+      "id": "tang-darkchess-egdb",
+      "cat": "sura",
+      "kind": "thesis",
+      "priority": "useful",
+      "title": "The Compression and Implementation of Chinese Dark Chess Endgame Database (暗棋殘局庫的壓縮與實做)",
+      "authors": "Tang Hao (唐豪); advisor Shun-Shii Lin",
+      "venue": "Master's thesis, CSIE, National Taiwan Normal University (in Chinese)",
+      "year": 2020,
+      "why": "Same lab as Fuchou and the same techniques: bitboards for move generation, collision-free bijective indexing of piece positions, retrograde analysis storing result + steps. Free substitute for the technical part of Fuchou (ch. 2.5 bijective indexing, 3.2.5 position indexing). ⟶ Access: open the NTNU page in a browser and try 下載檔案.",
+      "pdf": null,
+      "url": "https://etds.lib.ntnu.edu.tw/thesis/detail/57e6238b5c6b71b6b7de753a3bc0c183",
+      "manual": true,
+      "guide": [
+        "How is the bijective index computed, and how does it compare with the combinatorial number system?",
+        "How is the database verified after generation?",
+        "How are piece-type combinations used to reduce the number of databases?"
       ]
     },
     {
@@ -2713,7 +2752,7 @@
         [
           "Chen, Yeh & Lin (2018) — Fuchou, ICGA J",
           "Berbayar",
-          "Email penulis (CSIE, National Taiwan Normal University) atau 'Request full-text' di ResearchGate. Sementara: kutip hanya isi abstrak; pelajari tekniknya dari Winands (2016) dan Chess Programming Wiki 'Bitboards'."
+          "Gratis: tesis NTNU Chen Yi-Tai 2019 (bab 2.3, 3.1–3.2) dan Tang Hao 2020 (indeks bijektif, bab 2.5 & 3.2.5). Email penulis (CSIE, National Taiwan Normal University) atau 'Request full-text' di ResearchGate. Sementara: kutip hanya isi abstrak; pelajari tekniknya dari Winands (2016) dan Chess Programming Wiki 'Bitboards'."
         ],
         [
           "Thompson (1986) — Retrograde Analysis of Certain Endgames",
@@ -2774,6 +2813,16 @@
           "Kocsis & Szepesvári (2006) — UCT",
           "Gratis, tapi tidak bisa diunduh otomatis",
           "Repositori SZTAKI (Source) di browser → 'Import PDF'."
+        ],
+        [
+          "Chen Yi-Tai (2019) — tesis NTNU, AlphaZero Surakarta + tablebase DTC",
+          "Halaman terbuka; PDF belum pasti",
+          "Buka halaman NTNU di browser, klik 下載檔案. Bahasa Mandarin → Google Translate. WAJIB dikutip: prior work terdekat untuk K2/K3."
+        ],
+        [
+          "Tang Hao (2020) — tesis NTNU, endgame DB Dark Chess",
+          "Halaman terbuka; PDF belum pasti",
+          "Buka halaman NTNU di browser, klik 下載檔案. Pengganti teknik Fuchou (bitboard + indeks bijektif)."
         ]
       ]
     }
