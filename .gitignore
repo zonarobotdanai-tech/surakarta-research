@@ -11,6 +11,9 @@ __pycache__/
 proposal/*.aux
 proposal/*.out
 proposal/*.toc
+proposal/*.bbl
+proposal/*.fdb_latexmk
+proposal/*.fls
 # Copyrighted textbook: keep local, never commit
 tracker/library/aima.pdf
 # Thesis PDF downloaded by the user and its private English translation: keep local, never commit
