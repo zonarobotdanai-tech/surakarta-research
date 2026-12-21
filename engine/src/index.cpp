@@ -1,6 +1,9 @@
 #include "surakarta/index.hpp"
 
 #include <algorithm>
+#include <cstdio>
+#include <filesystem>
+#include <fstream>
 #include <limits>
 #include <stdexcept>
 
@@ -122,7 +125,34 @@ std::uint64_t canonical_index(const Board& board) {
     return best;
 }
 
-ClassIndex::ClassIndex(int b, int w) : b_(b), w_(w) {
+ClassIndex::ClassIndex(int b, int w) : b_(b), w_(w) { enumerate(); }
+
+ClassIndex::ClassIndex(int b, int w, const std::string& cache) : b_(b), w_(w) {
+    if (!cache.empty() && std::filesystem::exists(cache)) {
+        std::ifstream f(cache, std::ios::binary);
+        std::uint64_t n = 0;
+        f.read(reinterpret_cast<char*>(&n), sizeof n);
+        if (f && std::filesystem::file_size(cache) == sizeof n + 4 * n) {
+            reps_.resize(n);
+            f.read(reinterpret_cast<char*>(reps_.data()), static_cast<std::streamsize>(4 * n));
+            if (f) return;
+        }
+        reps_.clear();                                     // cache rusak: hitung ulang
+    }
+    enumerate();
+    if (!cache.empty()) {
+        const std::string tmp = cache + ".tmp";
+        std::ofstream f(tmp, std::ios::binary);
+        const std::uint64_t n = reps_.size();
+        f.write(reinterpret_cast<const char*>(&n), sizeof n);
+        f.write(reinterpret_cast<const char*>(reps_.data()), static_cast<std::streamsize>(4 * n));
+        f.close();
+        if (f) std::filesystem::rename(tmp, cache);        // tulis lengkap dulu, baru ganti nama
+    }
+}
+
+void ClassIndex::enumerate() {
+    const int b = b_, w = w_;
     const std::uint64_t size = class_size(b, w);
     if (size > std::numeric_limits<std::uint32_t>::max())
         throw std::length_error("kelas terlalu besar untuk indeks 32 bit");

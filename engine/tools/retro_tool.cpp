@@ -32,7 +32,7 @@ namespace {
 
 struct Args {
     std::string cmd, db, pydb, csv, longest;
-    int max_pieces = 6, samples = 2000, draw_samples = 300, max_dtw = 9;
+    int resume = 0, max_pieces = 6, samples = 2000, draw_samples = 300, max_dtw = 9;
     unsigned seed = 2026;
 };
 
@@ -64,31 +64,53 @@ int orbit_size(const Board& board) {
 }
 
 int cmd_build(const Args& a) {
-    Tablebase tb;
+    // Kelas dibangun dari yang terkecil dan langsung disimpan. Dengan --resume 1,
+    // kelas yang file-nya sudah ada dimuat, tidak dibangun ulang. Tangkapan dari kelas
+    // dengan t bidak menuju kelas t-1 bidak, jadi kelas < t-1 dilepas dari RAM.
+    Tablebase tb(a.db);
     std::FILE* csv = a.csv.empty() ? nullptr : std::fopen(a.csv.c_str(), "w");
-    if (csv) std::fprintf(csv, "class,rep_states,layers,build_seconds,peak_rss_mb\n");
+    if (csv) std::fprintf(csv, "class,rep_states,layers,build_seconds,peak_rss_mb,source\n");
     const auto t0 = std::chrono::steady_clock::now();
-    for (auto [b, w] : classes_up_to(a.max_pieces)) {
-        std::printf("%dv%d mulai\n", b, w);
-        std::fflush(stdout);
-        const BuildStats st = tb.build_class(b, w, true);
-        const auto n = tb.at(b, w).index.states();
-        std::printf("%dv%d selesai: %llu keadaan wakil, %d lapis, %.1f s, puncak memori %.0f MB\n",
-                    b, w, static_cast<unsigned long long>(n), st.layers, st.seconds, peak_rss_mb());
-        std::fflush(stdout);
-        if (csv)
-            std::fprintf(csv, "%dv%d,%llu,%d,%.2f,%.0f\n", b, w, static_cast<unsigned long long>(n),
-                         st.layers, st.seconds, peak_rss_mb());
+    for (int total = 2; total <= a.max_pieces; ++total) {
+        for (int b = 1; b < total - 2; ++b) tb.drop(b, total - 2 - b);
+        for (int b = 1; b < total; ++b) {
+            const int w = total - b;
+            if (a.resume && tb.on_disk(b, w)) {
+                const auto t1 = std::chrono::steady_clock::now();
+                tb.load_class(b, w);
+                std::printf("%dv%d dimuat dari disk (%llu keadaan wakil, %.1f s)\n", b, w,
+                            static_cast<unsigned long long>(tb.at(b, w).index.states()), since(t1));
+                std::fflush(stdout);
+                if (csv) std::fprintf(csv, "%dv%d,%llu,,%.2f,%.0f,disk\n", b, w,
+                                      static_cast<unsigned long long>(tb.at(b, w).index.states()),
+                                      since(t1), peak_rss_mb());
+                continue;
+            }
+            std::printf("%dv%d mulai\n", b, w);
+            std::fflush(stdout);
+            const BuildStats st = tb.build_class(b, w, true);
+            tb.save_class(b, w);
+            const auto n = tb.at(b, w).index.states();
+            std::printf("%dv%d selesai: %llu keadaan wakil, %d lapis, %.1f s, puncak memori %.0f MB "
+                        "(sejak mulai %.1f menit)\n",
+                        b, w, static_cast<unsigned long long>(n), st.layers, st.seconds, peak_rss_mb(),
+                        since(t0) / 60);
+            std::fflush(stdout);
+            if (csv) {
+                std::fprintf(csv, "%dv%d,%llu,%d,%.2f,%.0f,build\n", b, w,
+                             static_cast<unsigned long long>(n), st.layers, st.seconds, peak_rss_mb());
+                std::fflush(csv);
+            }
+        }
     }
-    tb.save(a.db);
     std::printf("build total %.1f s, disimpan di %s\n", since(t0), a.db.c_str());
     if (csv) std::fclose(csv);
     return 0;
 }
 
 int cmd_stats(const Args& a) {
-    Tablebase tb;
-    tb.load(a.db, a.max_pieces);
+    Tablebase tb(a.db);
+    tb.load(a.max_pieces);
     std::FILE* csv = a.csv.empty() ? nullptr : std::fopen(a.csv.c_str(), "w");
     std::FILE* lj = a.longest.empty() ? nullptr : std::fopen(a.longest.c_str(), "w");
     if (csv)
@@ -154,8 +176,8 @@ int cmd_stats(const Args& a) {
 }
 
 int cmd_check(const Args& a) {
-    Tablebase tb;
-    tb.load(a.db, a.max_pieces);
+    Tablebase tb(a.db);
+    tb.load(a.max_pieces);
     std::FILE* csv = a.csv.empty() ? nullptr : std::fopen(a.csv.c_str(), "w");
     if (csv) std::fprintf(csv, "class,rep_states,failures,seconds\n");
     std::uint64_t total_fail = 0, total = 0;
@@ -185,8 +207,8 @@ int cmd_check(const Args& a) {
 }
 
 int cmd_compare_python(const Args& a) {
-    Tablebase tb;
-    tb.load(a.db, a.max_pieces);
+    Tablebase tb(a.db);
+    tb.load(a.max_pieces);
     std::uint64_t total_fail = 0, total = 0;
     for (auto [b, w] : classes_up_to(a.max_pieces)) {
         const std::uint64_t n = 2 * class_size(b, w);
@@ -263,8 +285,8 @@ private:
 };
 
 int cmd_crosscheck(const Args& a) {
-    Tablebase tb;
-    tb.load(a.db, a.max_pieces);
+    Tablebase tb(a.db);
+    tb.load(a.max_pieces);
     std::mt19937_64 rng(a.seed);
     // Sampel acak seragam tanpa menyimpan semua keadaan: hitung dulu banyaknya
     // keadaan menang/kalah (DTW <= max_dtw) dan seri, pilih nomor urut acak, lalu sapu sekali.
@@ -360,7 +382,8 @@ int main(int argc, char** argv) {
     a.cmd = argv[1];
     for (int i = 2; i + 1 < argc; i += 2) {
         const std::string k = argv[i], v = argv[i + 1];
-        if (k == "--max-pieces") a.max_pieces = std::stoi(v);
+        if (k == "--resume") a.resume = std::stoi(v);
+        else if (k == "--max-pieces") a.max_pieces = std::stoi(v);
         else if (k == "--db") a.db = v;
         else if (k == "--pydb") a.pydb = v;
         else if (k == "--csv") a.csv = v;

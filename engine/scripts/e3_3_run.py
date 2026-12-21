@@ -34,7 +34,7 @@ TOOL = os.path.join(REPO, "engine", "build", "surakarta_retro")
 DB = os.path.join(REPO, "engine", "db")
 PYDB = os.path.join(REPO, "latihan", "representasi-1d", "db")
 # statistik acuan dari run sebelumnya; baris kelas yang sama harus identik
-REFERENCES = ["E2-run01", "E3.3-run01"]
+REFERENCES = ["E2-run01", "E3.3-run01", "E3.4-run01"]
 
 
 def run(log, args, label):
@@ -61,6 +61,8 @@ def main():
     ap.add_argument("--samples", type=int, default=2000)
     ap.add_argument("--draw-samples", type=int, default=300)
     ap.add_argument("--max-dtw", type=int, default=9)
+    ap.add_argument("--resume", action="store_true",
+                    help="kelas yang file DB-nya sudah ada di engine/db dimuat, tidak dibangun ulang")
     args = ap.parse_args()
 
     out = os.path.join(REPO, "research", "results", args.run_id)
@@ -71,7 +73,7 @@ def main():
     mp = str(args.max_pieces)
     steps = {}
     with open(os.path.join(out, "progress.log"), "w") as log:
-        steps["build"] = run(log, ["build", "--max-pieces", mp, "--db", DB,
+        steps["build"] = run(log, ["build", "--max-pieces", mp, "--db", DB, "--resume", str(int(args.resume)),
                                    "--csv", os.path.join(out, "build.csv")], "build")
         steps["compare_python"] = run(log, ["compare-python", "--max-pieces", str(min(4, args.max_pieces)),
                                             "--db", DB, "--pydb", PYDB], "C++ vs Python (E2)")

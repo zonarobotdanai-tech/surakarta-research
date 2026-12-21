@@ -12,6 +12,7 @@
 
 #include <array>
 #include <cstdint>
+#include <string>
 #include <vector>
 
 #include "surakarta/board.hpp"
@@ -45,6 +46,9 @@ std::uint64_t canonical_index(const Board& board);
 class ClassIndex {
 public:
     ClassIndex(int b, int w);                         // enumerasi semua posisi kelas
+    // Sama, tetapi memakai file cache jika ada (dan menulisnya jika belum ada).
+    // Format: uint64 jumlah wakil, lalu indeks penuh wakil sebagai uint32 (little-endian).
+    ClassIndex(int b, int w, const std::string& cache);
     int black() const { return b_; }
     int white() const { return w_; }
     std::uint64_t positions() const { return reps_.size(); }     // wakil (tanpa giliran)
@@ -57,6 +61,7 @@ public:
     Board rep_board(std::uint64_t id) const { return index_to_board(reps_[id], b_, w_); }
 
 private:
+    void enumerate();
     int b_, w_;
     std::vector<std::uint32_t> reps_;                 // indeks penuh wakil, urut naik
 };

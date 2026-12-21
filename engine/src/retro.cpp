@@ -14,8 +14,6 @@ namespace surakarta {
 
 namespace {
 
-constexpr std::uint16_t NONE = 0xFFFF;
-
 Piece turn_of(std::uint64_t state) { return (state & 1) ? WHITE : BLACK; }
 
 // Gabung vektor per-thread lalu urutkan + buang duplikat.
@@ -72,19 +70,27 @@ std::pair<Value, int> Tablebase::recompute(const Board& board, Piece player) con
 BuildStats Tablebase::build_class(int b, int w, bool verbose) {
     const auto t0 = std::chrono::steady_clock::now();
     auto& slot = dbs_[{b, w}];
-    slot = std::make_unique<ClassDB>(b, w);
+    slot = std::make_unique<ClassDB>(b, w, class_path(b, w, ".reps"));
     ClassDB& db = *slot;
     const std::uint64_t n_states = db.index.states();
     if (n_states > 0xFFFFFFFFull) throw std::length_error("terlalu banyak keadaan");
     const int T = num_threads();
 
     // 1. Benih dari tangkapan (anak di kelas lebih kecil, nilainya sudah pasti).
-    //    win_layer : 1 + jarak LOSS terkecil lewat tangkapan
-    //    loss_layer: 1 + jarak WIN terbesar lewat tangkapan, jika SEMUA tangkapan
-    //                menuju WIN (tanpa tangkapan: tidak ada benih KALAH)
-    std::vector<std::uint16_t> win_layer(n_states, NONE), loss_layer(n_states, NONE);
+    //    benih MENANG di lapis d+1: ada tangkapan ke LOSS-d (d terkecil)
+    //    benih KALAH  di lapis d+1: SEMUA tangkapan ke WIN, terjauh WIN-d
+    //    (tanpa tangkapan: tidak ada benih KALAH). Disimpan per thread dan per lapis,
+    //    hanya untuk keadaan yang punya benih, supaya hemat memori.
+    using Buckets = std::vector<std::vector<std::uint32_t>>;
+    std::vector<Buckets> win_seed(T), loss_seed(T);
+    std::vector<int> max_seed_t(T, 0);
+    auto bucket = [](Buckets& v, int n, std::uint32_t s) {
+        if (static_cast<int>(v.size()) <= n) v.resize(n + 1);
+        v[n].push_back(s);
+    };
 #pragma omp parallel for schedule(dynamic, 4096)
     for (std::int64_t r = 0; r < static_cast<std::int64_t>(db.index.positions()); ++r) {
+        const int tid = thread_id();
         const Board board = db.index.rep_board(static_cast<std::uint64_t>(r));
         std::vector<Move> caps;
         for (int t = 0; t < 2; ++t) {
@@ -100,25 +106,25 @@ BuildStats Tablebase::build_class(int b, int w, bool verbose) {
                 else if (v == WIN) worst_win = std::max(worst_win, d);
                 else all_win = false;
             }
-            const std::uint64_t s = 2 * static_cast<std::uint64_t>(r) + t;
-            if (best_loss >= 0) win_layer[s] = static_cast<std::uint16_t>(best_loss + 1);
-            else if (all_win) loss_layer[s] = static_cast<std::uint16_t>(worst_win + 1);
+            const auto s = static_cast<std::uint32_t>(2 * static_cast<std::uint64_t>(r) + t);
+            if (best_loss >= 0) {
+                bucket(win_seed[tid], best_loss + 1, s);
+                max_seed_t[tid] = std::max(max_seed_t[tid], best_loss + 1);
+            } else if (all_win) {
+                bucket(loss_seed[tid], worst_win + 1, s);
+                max_seed_t[tid] = std::max(max_seed_t[tid], worst_win + 1);
+            }
         }
     }
-    int max_seed = 0;
-    std::vector<std::vector<std::uint32_t>> win_seed(1), loss_seed(1);
-    auto bucket = [](std::vector<std::vector<std::uint32_t>>& v, int n, std::uint32_t s) {
-        if (static_cast<int>(v.size()) <= n) v.resize(n + 1);
-        v[n].push_back(s);
+    const int max_seed = *std::max_element(max_seed_t.begin(), max_seed_t.end());
+    // ambil (dan lepaskan dari memori) semua benih lapis n dari setiap thread
+    auto take = [](std::vector<Buckets>& seeds, int n, std::vector<std::uint32_t>& out) {
+        for (auto& per_thread : seeds)
+            if (n < static_cast<int>(per_thread.size())) {
+                out.insert(out.end(), per_thread[n].begin(), per_thread[n].end());
+                std::vector<std::uint32_t>().swap(per_thread[n]);
+            }
     };
-    for (std::uint64_t s = 0; s < n_states; ++s) {
-        if (win_layer[s] != NONE) bucket(win_seed, win_layer[s], static_cast<std::uint32_t>(s));
-        if (loss_layer[s] != NONE) bucket(loss_seed, loss_layer[s], static_cast<std::uint32_t>(s));
-        if (win_layer[s] != NONE) max_seed = std::max<int>(max_seed, win_layer[s]);
-        if (loss_layer[s] != NONE) max_seed = std::max<int>(max_seed, loss_layer[s]);
-    }
-    std::vector<std::uint16_t>().swap(win_layer);
-    std::vector<std::uint16_t>().swap(loss_layer);
 
     // Pendahulu satu keadaan: pemain sebelumnya (lawan dari yang giliran) baru saja
     // melakukan langkah biasa; balik langkah itu (bidak mundur satu petak ke petak kosong).
@@ -152,8 +158,7 @@ BuildStats Tablebase::build_class(int b, int w, bool verbose) {
     for (;; ++n) {
         // MENANG-n: pendahulu keadaan KALAH-(n-1), plus benih tangkapan.
         std::vector<std::uint32_t> cand = predecessors(prev_loss);
-        if (n < static_cast<int>(win_seed.size()))
-            cand.insert(cand.end(), win_seed[n].begin(), win_seed[n].end());
+        take(win_seed, n, cand);
         std::vector<std::uint32_t> new_win;
         for (std::uint32_t s : cand)
             if (db.dist[s] == 0) {
@@ -164,8 +169,7 @@ BuildStats Tablebase::build_class(int b, int w, bool verbose) {
 
         // KALAH-n: pendahulu keadaan MENANG-(n-1), plus benih; dicek maju.
         cand = predecessors(prev_win);
-        if (n < static_cast<int>(loss_seed.size()))
-            cand.insert(cand.end(), loss_seed[n].begin(), loss_seed[n].end());
+        take(loss_seed, n, cand);
         std::sort(cand.begin(), cand.end());
         cand.erase(std::unique(cand.begin(), cand.end()), cand.end());
         std::vector<std::uint8_t> is_loss(cand.size(), 0);
@@ -201,39 +205,50 @@ BuildStats Tablebase::build_class(int b, int w, bool verbose) {
     return st;
 }
 
-void Tablebase::save(const std::string& folder) const {
-    for (const auto& [key, db] : dbs_) {
-        const std::string path = folder + "/" + std::to_string(key.first) + "v" +
-                                 std::to_string(key.second) + ".bin";
-        std::ofstream f(path, std::ios::binary);
-        f.write(reinterpret_cast<const char*>(db->value.data()),
-                static_cast<std::streamsize>(db->value.size()));
-        for (std::uint16_t d : db->dist) {
-            const char le[2] = {static_cast<char>(d & 0xFF), static_cast<char>(d >> 8)};
-            f.write(le, 2);
-        }
-        if (!f) throw std::runtime_error("gagal menulis " + path);
-    }
+std::string Tablebase::class_path(int b, int w, const char* ext) const {
+    return folder_ + "/" + std::to_string(b) + "v" + std::to_string(w) + ext;
 }
 
-void Tablebase::load(const std::string& folder, int max_pieces) {
-    for (int total = 2; total <= max_pieces; ++total)
-        for (int b = 1; b < total; ++b) {
-            const int w = total - b;
-            const std::string path =
-                folder + "/" + std::to_string(b) + "v" + std::to_string(w) + ".bin";
-            auto db = std::make_unique<ClassDB>(b, w);
-            std::ifstream f(path, std::ios::binary);
-            f.read(reinterpret_cast<char*>(db->value.data()),
-                   static_cast<std::streamsize>(db->value.size()));
-            std::vector<unsigned char> raw(2 * db->dist.size());
-            f.read(reinterpret_cast<char*>(raw.data()), static_cast<std::streamsize>(raw.size()));
-            if (!f || f.peek() != std::char_traits<char>::eof())
-                throw std::runtime_error("ukuran file salah: " + path);
-            for (std::size_t i = 0; i < db->dist.size(); ++i)
-                db->dist[i] = static_cast<std::uint16_t>(raw[2 * i] | (raw[2 * i + 1] << 8));
-            dbs_[{b, w}] = std::move(db);
+bool Tablebase::on_disk(int b, int w) const {
+    std::ifstream f(class_path(b, w, ".bin"), std::ios::binary);
+    return static_cast<bool>(f);
+}
+
+void Tablebase::save_class(int b, int w) const {
+    const ClassDB& db = at(b, w);
+    const std::string path = class_path(b, w, ".bin"), tmp = path + ".tmp";
+    {
+        std::ofstream f(tmp, std::ios::binary);
+        f.write(reinterpret_cast<const char*>(db.value.data()),
+                static_cast<std::streamsize>(db.value.size()));
+        std::vector<unsigned char> raw(2 * db.dist.size());
+        for (std::size_t i = 0; i < db.dist.size(); ++i) {
+            raw[2 * i] = static_cast<unsigned char>(db.dist[i] & 0xFF);
+            raw[2 * i + 1] = static_cast<unsigned char>(db.dist[i] >> 8);
         }
+        f.write(reinterpret_cast<const char*>(raw.data()), static_cast<std::streamsize>(raw.size()));
+        if (!f) throw std::runtime_error("gagal menulis " + tmp);
+    }
+    std::rename(tmp.c_str(), path.c_str());
+}
+
+void Tablebase::load_class(int b, int w) {
+    const std::string path = class_path(b, w, ".bin");
+    auto db = std::make_unique<ClassDB>(b, w, class_path(b, w, ".reps"));
+    std::ifstream f(path, std::ios::binary);
+    f.read(reinterpret_cast<char*>(db->value.data()), static_cast<std::streamsize>(db->value.size()));
+    std::vector<unsigned char> raw(2 * db->dist.size());
+    f.read(reinterpret_cast<char*>(raw.data()), static_cast<std::streamsize>(raw.size()));
+    if (!f || f.peek() != std::char_traits<char>::eof())
+        throw std::runtime_error("ukuran file salah: " + path);
+    for (std::size_t i = 0; i < db->dist.size(); ++i)
+        db->dist[i] = static_cast<std::uint16_t>(raw[2 * i] | (raw[2 * i + 1] << 8));
+    dbs_[{b, w}] = std::move(db);
+}
+
+void Tablebase::load(int max_pieces) {
+    for (int total = 2; total <= max_pieces; ++total)
+        for (int b = 1; b < total; ++b) load_class(b, total - b);
 }
 
 }  // namespace surakarta

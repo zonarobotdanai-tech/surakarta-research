@@ -28,7 +28,8 @@ namespace surakarta {
 enum Value : std::uint8_t { DRAW = 0, WIN = 1, LOSS = 2 };
 
 struct ClassDB {
-    ClassDB(int b, int w) : index(b, w), value(index.states(), DRAW), dist(index.states(), 0) {}
+    ClassDB(int b, int w, const std::string& reps_cache = "")
+        : index(b, w, reps_cache), value(index.states(), DRAW), dist(index.states(), 0) {}
     ClassIndex index;
     std::vector<std::uint8_t> value;     // per keadaan wakil: 2 * rep_id + giliran
     std::vector<std::uint16_t> dist;
@@ -41,6 +42,14 @@ struct BuildStats {
 
 class Tablebase {
 public:
+    // Folder untuk file DB ({b}v{w}.bin) dan cache tabel wakil ({b}v{w}.reps).
+    explicit Tablebase(std::string folder) : folder_(std::move(folder)) {}
+    std::string class_path(int b, int w, const char* ext) const;
+    bool on_disk(int b, int w) const;           // file DB kelas ini sudah ada?
+    void load_class(int b, int w);
+    void save_class(int b, int w) const;        // tulis ke file sementara lalu ganti nama
+    void drop(int b, int w) { dbs_.erase({b, w}); }   // lepaskan dari RAM
+
     // Bangun satu kelas; semua kelas yang dicapai lewat tangkapan harus sudah ada.
     BuildStats build_class(int b, int w, bool verbose);
 
@@ -54,10 +63,11 @@ public:
     // Hitung ulang satu keadaan dari anak-anaknya (dipakai uji konsistensi).
     std::pair<Value, int> recompute(const Board& board, Piece player) const;
 
-    void save(const std::string& folder) const;   // {folder}/{b}v{w}.bin: nilai (1 byte) lalu jarak (2 byte LE)
-    void load(const std::string& folder, int max_pieces);
+    // Format file {b}v{w}.bin: nilai (1 byte per keadaan wakil), lalu jarak (2 byte LE).
+    void load(int max_pieces);                  // semua kelas b, w >= 1, b + w <= max
 
 private:
+    std::string folder_;
     std::map<std::pair<int, int>, std::unique_ptr<ClassDB>> dbs_;
 };
 
