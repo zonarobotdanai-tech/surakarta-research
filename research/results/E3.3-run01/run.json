@@ -1,0 +1,44 @@
+{
+  "run_id": "E3.3-run01",
+  "date": "2026-12-21T20:52:01",
+  "git_commit": "f5fa73c37c0b54126066c3f80e754d418c8ad0bf",
+  "git_dirty": true,
+  "python": "3.12.3",
+  "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor",
+  "threads_used": 1,
+  "logical_cpus": 16,
+  "config": {
+    "run_id": "E3.3-run01",
+    "max_pieces": 6,
+    "seed": 2026,
+    "samples": 2000,
+    "draw_samples": 300,
+    "max_dtw": 9
+  },
+  "omp_threads": "semua (default OpenMP)",
+  "passed": true,
+  "steps": {
+    "build": {
+      "ok": true,
+      "seconds": 148.3
+    },
+    "compare_python": {
+      "ok": true,
+      "seconds": 1.3
+    },
+    "consistency": {
+      "ok": true,
+      "seconds": 105.6
+    },
+    "stats": {
+      "ok": true,
+      "seconds": 98.7
+    },
+    "crosscheck": {
+      "ok": true,
+      "seconds": 186.7
+    }
+  },
+  "stats_vs_e2_diff": [],
+  "git_dirty_note": "dirty hanya karena folder hasil ini (untracked) dibuat sebelum run untuk jendela progres; engine/ dan latihan/ identik dengan commit f5fa73c"
+}
