@@ -166,3 +166,53 @@ Jika test ini hijau, fungsi indeks Anda **bijektif**. Itulah syarat endgame data
 2. Kenapa `state_index` memakai `2 * indeks + giliran`? Hubungkan dengan `to_index` (baris × 6 + kolom) di Level 1.
 3. Database untuk 23 Desember adalah kelas 1 vs 1 dan 2 vs 1. Berapa ukuran array-nya jika setiap posisi dengan giliran disimpan dalam 1 byte?
 4. Posisi yang dicerminkan (misalnya kiri ↔ kanan) punya nilai yang sama. Bagaimana sifat ini nanti bisa dipakai untuk **memperkecil** database?
+
+---
+
+# Level 8: Endgame database pertama (`database.py`)
+
+**Butuh:** Level 1–7 sudah lulus. **Jalankan:** `python -m pytest -v -k level8`, lalu `python database.py` (sampai 3 bidak) atau `python database.py 4`.
+
+**Tujuan:** menghitung nilai **pasti** (MENANG / KALAH / SERI) dan jarak (DTW, dalam ply) untuk **setiap** keadaan di kelas 1 vs 1, 2 vs 1, dan 1 vs 2 di papan 6×6. Ini output to-do 23 Desember dan langkah pertama K1.
+
+Algoritmanya **sama persis** dengan latihan `retrograde-kertas`, dengan tiga tambahan:
+
+| Latihan kertas | Database Surakarta |
+|---|---|
+| (p, q) tanpa warna | keadaan = posisi + giliran, dialamatkan dengan `state_index` (Level 7) |
+| M-1 = lawan bersebelahan | tangkapan bidak **terakhir** lawan = menang langsung |
+| semua langkah di papan yang sama | tangkapan **bukan terakhir** pindah ke kelas yang lebih kecil, yang nilainya **sudah jadi**. Karena itu kelas dibangun urut: 1 vs 1, lalu 2 vs 1 dan 1 vs 2, dan seterusnya. |
+
+Lapis demi lapis untuk n = 1, 2, 3, …:
+- **MENANG-n**: ada **satu** langkah ke keadaan KALAH-(n−1) bagi lawan;
+- **KALAH-n**: **semua** langkah menuju keadaan MENANG bagi lawan, dan yang terjauh adalah MENANG-(n−1);
+- yang tidak pernah berlabel = **SERI** (pengulangan, atau tidak punya langkah sah).
+
+Satu jebakan: anak dari kelas yang lebih kecil sudah punya jarak sejak awal, misalnya KALAH-6. Jadi lapis yang kosong **belum tentu** berarti selesai. Algoritma baru boleh berhenti jika lapis kosong **dan** n sudah melewati jarak terjauh anak dari kelas lain (`max_exit`).
+
+### Hasil (dari `python database.py`)
+
+| Kelas | Keadaan | MENANG | SERI | KALAH | MENANG terjauh | KALAH terjauh |
+|---|---|---|---|---|---|---|
+| 1 vs 1 | 2.520 | 67,0% | 26,7% | 6,3% | 3 ply | 2 ply |
+| 1 vs 2 | 42.840 | 53,3% | 15,2% | 31,5% | 7 ply | 6 ply |
+| 2 vs 1 | 42.840 | 53,3% | 15,2% | 31,5% | 7 ply | 6 ply |
+
+Persentase dihitung dari sudut pandang **pemain yang giliran jalan**.
+
+### Cara membuktikan database benar (`test_database.py`)
+
+1. **Uji konsistensi** (RESEARCH_BRIEF, K1) untuk setiap keadaan:
+   - MENANG-n punya anak KALAH-(n−1), dan tidak ada anak KALAH yang lebih dekat;
+   - KALAH-n: semua anak MENANG, dan yang terjauh MENANG-(n−1);
+   - SERI tidak punya anak KALAH, dan punya anak SERI (atau tidak punya langkah).
+2. **Simetri warna:** kelas 2 vs 1 dan 1 vs 2 harus sama setelah warna ditukar.
+3. **Search maju** (minimax dengan memo, tanpa memakai database) dari **setiap** keadaan 1 vs 1 dan 2 vs 1. MENANG-n harus bisa dipaksakan dalam n ply tetapi tidak dalam n−1 ply. Ini juga isi to-do 24 Desember (verifikasi terhadap search).
+
+### Pertanyaan (untuk oral check minggu 2)
+
+1. Kenapa kelas 1 vs 1 harus selesai **sebelum** 2 vs 1? Apa yang terjadi pada `children_of` jika urutannya dibalik?
+2. Di 1 vs 1, 26,7% keadaan SERI. Hubungkan dengan papan cincin di latihan kertas: kenapa dua bidak sendirian sering tidak bisa saling menangkap?
+3. Kenapa label lapis n ditulis **setelah** semua keadaan diperiksa (list `new`), bukan langsung? Apa yang bisa salah pada jarak DTW jika ditulis langsung?
+4. 2 vs 1 dan 1 vs 2 punya persentase yang sama persis. Kenapa? Bagaimana ini bisa menghemat waktu dan memori?
+5. Bagaimana Anda tahu database ini benar? Sebutkan ketiga cara pengecekan di atas dan apa yang dibuktikan masing-masing.
