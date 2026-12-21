@@ -23,3 +23,5 @@ tracker/library/chen-surakarta-rl-en.html
 .venv/
 # Endgame database files (rebuilt from code by e2_run.py)
 latihan/representasi-1d/db/
+# C++ engine build folders
+engine/build*/

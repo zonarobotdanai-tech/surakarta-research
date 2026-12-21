@@ -97,7 +97,8 @@ Prinsip: **hasil yang tidak bisa diulang tidak boleh masuk paper.** Simpan seed,
 
 ### E3. DB cepat ≤ 6 bidak
 - **Tujuan:** DB lengkap ±266 juta posisi.
-- **Metode:** implementasi cepat (C++ atau Numba), boleh memakai metode counter + un-move. Indeks posisi memakai ranking kombinatorial.
+- **Metode:** implementasi cepat dalam **C++** (diputuskan 21 Des 2026), boleh memakai metode counter + un-move. Indeks posisi memakai ranking kombinatorial, ditambah reduksi 8 simetri papan (terbukti di E4-run01: ≤ 6 bidak menjadi ±33,3 juta keadaan).
+- **Alasan C++:** MiniZero ditulis dalam C++ (self-play, MCTS, environment) + PyTorch (training). Generator langkah C++ yang sama dipakai untuk database (K1) dan environment Surakarta di MiniZero (E7), sehingga cukup diverifikasi sekali dengan perft dan aturan di K1 dan K2 dijamin identik untuk K3. Implementasi Python (Level 1–8, E2) menjadi acuan pembanding.
 - **Verifikasi wajib:**
   1. Untuk semua kelas ≤ 4 bidak, hasilnya **identik** dengan E2 (label dan DTW, posisi per posisi).
   2. Uji konsistensi seperti E2, untuk **semua** posisi ≤ 6 bidak.
