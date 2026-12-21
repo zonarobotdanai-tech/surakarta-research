@@ -1,0 +1,19 @@
+{
+  "run_id": "E3.1-run01",
+  "date": "2026-12-21T20:37:04",
+  "git_commit": "d37044f2ce140c96dd4217fac38125ee6c6e624f",
+  "git_dirty": false,
+  "python": "3.12.3",
+  "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor",
+  "threads_used": 1,
+  "logical_cpus": 16,
+  "config": {
+    "run_id": "E3.1-run01",
+    "seed": 2026,
+    "random": 20000,
+    "games": 300
+  },
+  "passed": true,
+  "compiler": "g++ (lihat engine/CMakeLists.txt), Release",
+  "total_seconds": 3.1
+}

@@ -1,0 +1,12 @@
+ awal perft(1) =         16  acuan         16  OK  (0.000 s)
+ awal perft(2) =        256  acuan        256  OK  (0.000 s)
+ awal perft(3) =       5382  acuan       5382  OK  (0.000 s)
+ awal perft(4) =     111122  acuan     111122  OK  (0.002 s)
+ awal perft(5) =    2572484  acuan    2572484  OK  (0.037 s)
+    B perft(1) =          6  acuan          6  OK  (0.000 s)
+    B perft(2) =         44  acuan         44  OK  (0.000 s)
+    B perft(3) =        247  acuan        247  OK  (0.000 s)
+    M perft(1) =         25  acuan         25  OK  (0.000 s)
+    M perft(2) =        603  acuan        603  OK  (0.000 s)
+    M perft(3) =      14580  acuan      14580  OK  (0.000 s)
+E3.1 perft LULUS

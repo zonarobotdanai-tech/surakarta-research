@@ -270,6 +270,7 @@ Tambahkan satu baris setiap kali menjalankan percobaan.
 | E1-run01 | 2026-12-21 | e963fb1 | perft posisi awal d1–5, B d1–3, M d1–3; 1000 random games, seed 2026 | semua 11 angka perft cocok; 1000/1000 game selesai capture-all, rata-rata 241 ply | ✅ | `research/results/E1-run01/` |
 | E2-run01 | 2026-12-21 | e963fb1 | ≤ 4 bidak; cek silang 10.000 sampel DTW ≤ 10 + 1.000 SERI, seed 2026; 1 thread | 1.737.540 keadaan; konsistensi 0 gagal; cek silang 0 beda; ukuran kelas cocok; bangun 82 s, puncak memori ±1 GB (3,8 GB termasuk search verifikasi) | ✅ | `research/results/E2-run01/`; DB di `latihan/representasi-1d/db/` (tidak di-commit) |
 | E4-run01 | 2026-12-21 | 1a4156f | 8 simetri persegi; DB ≤ 4 bidak dari E2-run01; cek langkah ≤ 3 bidak; proyeksi Burnside ≤ 6 bidak | 8/8 simetri berlaku: lintasan & loop OK, langkah beda 0/88.200, database beda 0/1.737.540 per simetri; orbit langsung = Burnside; ≤ 6 bidak: 265.883.268 → 33.260.236 wakil (7,99×); 152 s | ✅ | `research/results/E4-run01/` |
+| E3.1-run01 | 2026-12-21 | d37044f | C++20 g++ 13.3 Release; cek silang 20.000 posisi acak + posisi dari 300 random games, seed 2026 | perft C++ cocok semua 11 angka acuan (perft(5) 0,03 s); 91.559 posisi, 2.403.302 langkah (222.100 tangkapan): 0 beda dengan Python; unit test + build ASan/UBSan bersih | ✅ | `research/results/E3.1-run01/` |
 
 ---
 
