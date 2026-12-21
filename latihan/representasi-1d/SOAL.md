@@ -109,3 +109,60 @@ Jalankan `python perft.py`, lalu catat:
 - Dari 1000 permainan acak: berapa yang selesai karena semua bidak tertangkap, berapa karena tidak ada langkah, dan berapa yang mencapai batas ply.
 - Rata-rata panjang permainan acak. Bandingkan dengan sekitar 54 ply untuk permainan antar-program kuat (Winands). Kenapa berbeda?
 - Bug apa saja yang ditemukan oleh test atau perft, dan kenapa terjadi?
+
+---
+
+# Level 7: Indexing posisi (`indexing.py`)
+
+**Butuh:** Level 1–4 sudah lulus. **Jalankan:** `python -m pytest -v -k level7`, lalu `python indexing.py`
+
+**Tujuan:** setiap posisi dalam satu kelas materi (b Hitam, w Putih) mendapat **nomor unik** 0 … jumlah posisi − 1, dan nomor itu bisa dibalik lagi menjadi posisi. Nomor ini adalah **alamat kotak** di endgame database: hasil MENANG/KALAH/SERI posisi bernomor 826 disimpan di kotak 826.
+
+Ingat: **rank = nomor urut** sebuah himpunan petak di daftar semua himpunan yang diurutkan secara colex (petak terbesar dibandingkan dulu). **Unrank** adalah kebalikannya. Rumusnya, untuk petak c₁ < c₂ < … < c_k:
+
+```
+rank = C(c_k, k) + ... + C(c_2, 2) + C(c_1, 1)
+```
+
+Setiap suku menghitung **berapa himpunan yang datang sebelum** himpunan ini di tingkat itu.
+
+### Kerjakan di kertas dulu (test Level 7 berisi kunci jawabannya)
+
+1. **Segitiga Pascal.** Tulis C(n, k) untuk n = 0 … 7. Cek: C(7, 2) = 21 dan C(6, 3) = 20.
+2. **Daftar colex.** Tulis kesepuluh himpunan 2 petak dari petak {0, 1, 2, 3, 4}, urutkan secara colex, lalu beri nomor 0–9. Cocokkan nomornya dengan rumus rank.
+3. **Rank dengan tangan.** Hitung rank {1, 3}, {0, 1, 5}, dan {2, 4, 6}. Untuk setiap suku, tulis dalam kalimat: "ada … himpunan sebelum saya karena …".
+4. **Unrank dengan tangan.** Hitung `unrank(28, k=3)` dan `unrank(10, k=3)`. Jebakan di soal kedua: setelah mengambil c₃, sisanya 0. Berapa c₂ dan c₁? Ingat C(c, k) = 0 jika c < k.
+5. **Indeks posisi.** Hitam di petak {3, 7}, Putih di petak {12}.
+   - rank_H = rank {3, 7} = ?
+   - Buang petak 3 dan 7 dari papan, lalu nomori ulang. Petak 12 menjadi nomor berapa? (Ini `compress`.)
+   - rank_P = ?
+   - indeks = rank_H × C(34, 1) + rank_P = ?
+6. **Ukuran database.** Hitung `class_size` untuk 1 vs 1, 2 vs 1, 2 vs 2, dan 3 vs 3. Jika setiap posisi (dengan giliran) disimpan dalam 2 bit (cukup untuk M/K/S), berapa MB yang dibutuhkan kelas 3 vs 3?
+
+### Fungsi
+
+| Sub-level | Fungsi | Isi |
+|---|---|---|
+| 7a | `build_binomial` | Tabel C(n, k) dengan segitiga Pascal (dibuat sekali, seperti `NEIGHBORS`) |
+| 7b | `rank_subset`, `unrank_subset` | Himpunan petak ↔ nomor |
+| 7c | `squares_of`, `compress`, `expand` | Daftar petak berisi bidak tertentu; nomor petak setelah petak Hitam dibuang, dan kebalikannya |
+| 7d | `class_size`, `position_index`, `index_to_position`, `state_index`, `state_from_index` | Nomor posisi lengkap, dengan dan tanpa giliran |
+
+Fungsi `binom(n, k)` sudah jadi. Fungsi itu memakai tabel dari `build_binomial`, jadi kerjakan 7a dulu.
+
+### Test terpenting
+
+`test_level7_semua_posisi_kelas_kecil` mengecek kelas 1 vs 1, 2 vs 1, dan 1 vs 2 secara **lengkap**:
+- setiap posisi mendapat nomor di rentang yang benar;
+- **tidak ada nomor yang dipakai dua kali** (tidak ada tabrakan);
+- **semua nomor terpakai** (tidak ada celah);
+- `index_to_position` mengembalikan posisi yang sama.
+
+Jika test ini hijau, fungsi indeks Anda **bijektif**. Itulah syarat endgame database: satu posisi, satu kotak.
+
+### Pertanyaan setelah selesai (tanpa melihat kode)
+
+1. Kenapa petak Putih harus di-`compress` dulu sebelum di-rank? Apa yang salah jika langsung `rank_subset(petak Putih)`?
+2. Kenapa `state_index` memakai `2 * indeks + giliran`? Hubungkan dengan `to_index` (baris × 6 + kolom) di Level 1.
+3. Database untuk 23 Desember adalah kelas 1 vs 1 dan 2 vs 1. Berapa ukuran array-nya jika setiap posisi dengan giliran disimpan dalam 1 byte?
+4. Posisi yang dicerminkan (misalnya kiri ↔ kanan) punya nilai yang sama. Bagaimana sifat ini nanti bisa dipakai untuk **memperkecil** database?
