@@ -1,0 +1,82 @@
+database dimuat: 1,737,540 keadaan
+[1/8] identitas: cek lintasan, langkah, database ...
+  [identitas] database         0/1,737,540 ( 0.0%), beda sejauh ini 0
+  [identitas] database   250,000/1,737,540 (14.4%), beda sejauh ini 0
+  [identitas] database   500,000/1,737,540 (28.8%), beda sejauh ini 0
+  [identitas] database   750,000/1,737,540 (43.2%), beda sejauh ini 0
+  [identitas] database 1,000,000/1,737,540 (57.6%), beda sejauh ini 0
+  [identitas] database 1,250,000/1,737,540 (71.9%), beda sejauh ini 0
+  [identitas] database 1,500,000/1,737,540 (86.3%), beda sejauh ini 0
+identitas            lintasan OK | tetangga OK | langkah beda 0/88200 | database beda 0/1737540 | LULUS (13 s)
+[2/8] putar 90: cek lintasan, langkah, database ...
+  [putar 90] database         0/1,737,540 ( 0.0%), beda sejauh ini 0
+  [putar 90] database   250,000/1,737,540 (14.4%), beda sejauh ini 0
+  [putar 90] database   500,000/1,737,540 (28.8%), beda sejauh ini 0
+  [putar 90] database   750,000/1,737,540 (43.2%), beda sejauh ini 0
+  [putar 90] database 1,000,000/1,737,540 (57.6%), beda sejauh ini 0
+  [putar 90] database 1,250,000/1,737,540 (71.9%), beda sejauh ini 0
+  [putar 90] database 1,500,000/1,737,540 (86.3%), beda sejauh ini 0
+putar 90             lintasan OK | tetangga OK | langkah beda 0/88200 | database beda 0/1737540 | LULUS (13 s)
+[3/8] putar 180: cek lintasan, langkah, database ...
+  [putar 180] database         0/1,737,540 ( 0.0%), beda sejauh ini 0
+  [putar 180] database   250,000/1,737,540 (14.4%), beda sejauh ini 0
+  [putar 180] database   500,000/1,737,540 (28.8%), beda sejauh ini 0
+  [putar 180] database   750,000/1,737,540 (43.2%), beda sejauh ini 0
+  [putar 180] database 1,000,000/1,737,540 (57.6%), beda sejauh ini 0
+  [putar 180] database 1,250,000/1,737,540 (71.9%), beda sejauh ini 0
+  [putar 180] database 1,500,000/1,737,540 (86.3%), beda sejauh ini 0
+putar 180            lintasan OK | tetangga OK | langkah beda 0/88200 | database beda 0/1737540 | LULUS (13 s)
+[4/8] putar 270: cek lintasan, langkah, database ...
+  [putar 270] database         0/1,737,540 ( 0.0%), beda sejauh ini 0
+  [putar 270] database   250,000/1,737,540 (14.4%), beda sejauh ini 0
+  [putar 270] database   500,000/1,737,540 (28.8%), beda sejauh ini 0
+  [putar 270] database   750,000/1,737,540 (43.2%), beda sejauh ini 0
+  [putar 270] database 1,000,000/1,737,540 (57.6%), beda sejauh ini 0
+  [putar 270] database 1,250,000/1,737,540 (71.9%), beda sejauh ini 0
+  [putar 270] database 1,500,000/1,737,540 (86.3%), beda sejauh ini 0
+putar 270            lintasan OK | tetangga OK | langkah beda 0/88200 | database beda 0/1737540 | LULUS (13 s)
+[5/8] cermin kiri-kanan: cek lintasan, langkah, database ...
+  [cermin kiri-kanan] database         0/1,737,540 ( 0.0%), beda sejauh ini 0
+  [cermin kiri-kanan] database   250,000/1,737,540 (14.4%), beda sejauh ini 0
+  [cermin kiri-kanan] database   500,000/1,737,540 (28.8%), beda sejauh ini 0
+  [cermin kiri-kanan] database   750,000/1,737,540 (43.2%), beda sejauh ini 0
+  [cermin kiri-kanan] database 1,000,000/1,737,540 (57.6%), beda sejauh ini 0
+  [cermin kiri-kanan] database 1,250,000/1,737,540 (71.9%), beda sejauh ini 0
+  [cermin kiri-kanan] database 1,500,000/1,737,540 (86.3%), beda sejauh ini 0
+cermin kiri-kanan    lintasan OK | tetangga OK | langkah beda 0/88200 | database beda 0/1737540 | LULUS (13 s)
+[6/8] cermin atas-bawah: cek lintasan, langkah, database ...
+  [cermin atas-bawah] database         0/1,737,540 ( 0.0%), beda sejauh ini 0
+  [cermin atas-bawah] database   250,000/1,737,540 (14.4%), beda sejauh ini 0
+  [cermin atas-bawah] database   500,000/1,737,540 (28.8%), beda sejauh ini 0
+  [cermin atas-bawah] database   750,000/1,737,540 (43.2%), beda sejauh ini 0
+  [cermin atas-bawah] database 1,000,000/1,737,540 (57.6%), beda sejauh ini 0
+  [cermin atas-bawah] database 1,250,000/1,737,540 (71.9%), beda sejauh ini 0
+  [cermin atas-bawah] database 1,500,000/1,737,540 (86.3%), beda sejauh ini 0
+cermin atas-bawah    lintasan OK | tetangga OK | langkah beda 0/88200 | database beda 0/1737540 | LULUS (13 s)
+[7/8] cermin diagonal: cek lintasan, langkah, database ...
+  [cermin diagonal] database         0/1,737,540 ( 0.0%), beda sejauh ini 0
+  [cermin diagonal] database   250,000/1,737,540 (14.4%), beda sejauh ini 0
+  [cermin diagonal] database   500,000/1,737,540 (28.8%), beda sejauh ini 0
+  [cermin diagonal] database   750,000/1,737,540 (43.2%), beda sejauh ini 0
+  [cermin diagonal] database 1,000,000/1,737,540 (57.6%), beda sejauh ini 0
+  [cermin diagonal] database 1,250,000/1,737,540 (71.9%), beda sejauh ini 0
+  [cermin diagonal] database 1,500,000/1,737,540 (86.3%), beda sejauh ini 0
+cermin diagonal      lintasan OK | tetangga OK | langkah beda 0/88200 | database beda 0/1737540 | LULUS (13 s)
+[8/8] cermin antidiagonal: cek lintasan, langkah, database ...
+  [cermin antidiagonal] database         0/1,737,540 ( 0.0%), beda sejauh ini 0
+  [cermin antidiagonal] database   250,000/1,737,540 (14.4%), beda sejauh ini 0
+  [cermin antidiagonal] database   500,000/1,737,540 (28.8%), beda sejauh ini 0
+  [cermin antidiagonal] database   750,000/1,737,540 (43.2%), beda sejauh ini 0
+  [cermin antidiagonal] database 1,000,000/1,737,540 (57.6%), beda sejauh ini 0
+  [cermin antidiagonal] database 1,250,000/1,737,540 (71.9%), beda sejauh ini 0
+  [cermin antidiagonal] database 1,500,000/1,737,540 (86.3%), beda sejauh ini 0
+cermin antidiagonal  lintasan OK | tetangga OK | langkah beda 0/88200 | database beda 0/1737540 | LULUS (13 s)
+menghitung kelompok simetri dengan 8 simetri yang berlaku ...
+1v1:     2,520 keadaan ->       330 wakil (Burnside 330), 7.64x
+1v2:    42,840 keadaan ->     5,430 wakil (Burnside 5,430), 7.89x
+2v1:    42,840 keadaan ->     5,430 wakil (Burnside 5,430), 7.89x
+1v3:   471,240 keadaan ->    59,160 wakil (Burnside 59,160), 7.97x
+2v2:   706,860 keadaan ->    88,962 wakil (Burnside 88,962), 7.95x
+3v1:   471,240 keadaan ->    59,160 wakil (Burnside 59,160), 7.97x
+sampai 6 bidak: 265,883,268 keadaan -> 33,260,236 wakil (7.99x)
+simetri berlaku: 8/8 -> /home/pclab212/project/MIni-Research/Rise_Project/surakarta-research/research/results/E4-run01

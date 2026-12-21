@@ -1,0 +1,31 @@
+{
+  "run_id": "E4-run01",
+  "date": "2026-12-21T20:21:53",
+  "git_commit": "1a4156f4bed13d055077ac8144e3569e98135710",
+  "git_dirty": false,
+  "python": "3.12.3",
+  "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor",
+  "threads_used": 1,
+  "logical_cpus": 16,
+  "config": {
+    "run_id": "E4-run01",
+    "db_dir": "db",
+    "max_pieces": 4,
+    "move_check_pieces": 3,
+    "projection_pieces": 6
+  },
+  "passed": true,
+  "valid_symmetries": [
+    "identitas",
+    "putar 90",
+    "putar 180",
+    "putar 270",
+    "cermin kiri-kanan",
+    "cermin atas-bawah",
+    "cermin diagonal",
+    "cermin antidiagonal"
+  ],
+  "invalid_symmetries": [],
+  "total_seconds": 151.7,
+  "peak_rss_mb": 18.8
+}

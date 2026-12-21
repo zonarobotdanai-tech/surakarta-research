@@ -1,0 +1,9 @@
+transform,circuits_ok,neighbors_ok,move_states_checked,move_mismatches,db_states_checked,db_mismatches,passed,examples,seconds
+identitas,True,True,88200,0,1737540,0,True,,13.1
+putar 90,True,True,88200,0,1737540,0,True,,13.3
+putar 180,True,True,88200,0,1737540,0,True,,13.1
+putar 270,True,True,88200,0,1737540,0,True,,13.2
+cermin kiri-kanan,True,True,88200,0,1737540,0,True,,13.2
+cermin atas-bawah,True,True,88200,0,1737540,0,True,,13.3
+cermin diagonal,True,True,88200,0,1737540,0,True,,13.2
+cermin antidiagonal,True,True,88200,0,1737540,0,True,,13.1
