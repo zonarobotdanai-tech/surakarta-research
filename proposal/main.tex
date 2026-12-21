@@ -318,9 +318,14 @@ and 1 otherwise. Binomial coefficients come from a Pascal table built
 once. Bijectivity was checked exhaustively for the classes 1v1, 2v1 and
 1v2: every state receives a distinct index in range, every index is used,
 and decoding returns the original state. Table~\ref{tab:statespace} gives
-the resulting sizes. Reducing the index space with the board's symmetries
-is postponed until experiment E4 has confirmed which symmetries map both
-circuits onto themselves.
+the resulting sizes. The index space can be reduced further with the
+eight symmetries of the square (four rotations and four reflections),
+provided that each symmetry maps both circuits and their corner loops
+onto themselves. Experiment E4 confirmed this for all eight symmetries
+(Section~\ref{sec:prelim}), so each database needs to store only one
+representative per symmetry class. By Burnside's lemma, this reduces
+the states with up to six pieces from $265\,883\,268$ to
+$33\,260\,236$, a factor of 7.99.
 
 \begin{table}[t]
   \centering
@@ -376,7 +381,8 @@ The fifty-move counter is ignored, as discussed in the Introduction.
 
 This forward-sweep builder is deliberately simple, so that it is easy to
 verify; it is used for at most four pieces. Databases of up to six
-pieces (about $2.7\times10^{8}$ states) will be built by a faster
+pieces (about $3.3\times10^{7}$ states after symmetry reduction) will be
+built by a faster
 implementation in C++ that propagates values backwards with an unmove
 generator and per-state counters of unresolved successors. Its results
 must agree with the baseline, state by state, for every class of up to
@@ -468,6 +474,15 @@ against three still wins 1.3\% of its states.
 The longest forced win grows from 3 plies (1v1) to 13 plies (2v2). The
 databases with up to six pieces (Section~5) will show whether these
 trends continue.
+
+All eight symmetries of the square preserve the rules (run E4-run01).
+For each symmetry we checked that both circuits, including their corner
+loops, map onto themselves; that the legal moves of every state with at
+most three pieces map onto the legal moves of the transformed state; and
+that all 1\,737\,540 states with at most four pieces have the same value
+and distance as their transformed state. No check failed. The number of
+symmetry classes counted directly in the four-piece databases equals the
+number given by Burnside's lemma for every class.
 
 % =====================================================================
 \section{Research Plan and Timeline}
