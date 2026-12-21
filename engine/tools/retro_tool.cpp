@@ -75,6 +75,12 @@ int cmd_build(const Args& a) {
         for (int b = 1; b < total - 2; ++b) tb.drop(b, total - 2 - b);
         for (int b = 1; b < total; ++b) {
             const int w = total - b;
+            if (a.resume && tb.on_disk(b, w) && total == a.max_pieces) {
+                std::printf("%dv%d sudah ada di disk, dilewati\n", b, w);   // tidak dibutuhkan kelas lain
+                std::fflush(stdout);
+                if (csv) std::fprintf(csv, "%dv%d,,,,%.0f,disk\n", b, w, peak_rss_mb());
+                continue;
+            }
             if (a.resume && tb.on_disk(b, w)) {
                 const auto t1 = std::chrono::steady_clock::now();
                 tb.load_class(b, w);
@@ -91,6 +97,7 @@ int cmd_build(const Args& a) {
             const BuildStats st = tb.build_class(b, w, true);
             tb.save_class(b, w);
             const auto n = tb.at(b, w).index.states();
+            if (total == a.max_pieces) tb.drop(b, w);   // kelas terbesar: tidak dipakai kelas lain
             std::printf("%dv%d selesai: %llu keadaan wakil, %d lapis, %.1f s, puncak memori %.0f MB "
                         "(sejak mulai %.1f menit)\n",
                         b, w, static_cast<unsigned long long>(n), st.layers, st.seconds, peak_rss_mb(),

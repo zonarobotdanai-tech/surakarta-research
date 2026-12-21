@@ -153,41 +153,65 @@ BuildStats Tablebase::build_class(int b, int w, bool verbose) {
     };
 
     // 2. Lapis demi lapis. dist == 0 berarti "belum berlabel".
+    //    Pendahulu dihitung per potongan (CHUNK keadaan) supaya memori tetap kecil:
+    //    satu lapis bisa berisi ratusan juta keadaan, masing-masing puluhan pendahulu.
+    //    Label boleh langsung ditulis per potongan: label MENANG-n hanya bergantung
+    //    pada KALAH-(n-1); kandidat KALAH-n yang anaknya baru berlabel KALAH-n gagal,
+    //    sama seperti jika anak itu belum berlabel.
+    constexpr std::size_t CHUNK = std::size_t{1} << 21;
+    auto in_chunks = [&](const std::vector<std::uint32_t>& states, auto&& handle) {
+        for (std::size_t lo = 0; lo < states.size(); lo += CHUNK) {
+            const std::size_t hi = std::min(states.size(), lo + CHUNK);
+            handle(predecessors(std::vector<std::uint32_t>(states.begin() + lo, states.begin() + hi)));
+        }
+    };
     std::vector<std::uint32_t> prev_win, prev_loss;
     int n = 1;
     for (;; ++n) {
         // MENANG-n: pendahulu keadaan KALAH-(n-1), plus benih tangkapan.
-        std::vector<std::uint32_t> cand = predecessors(prev_loss);
-        take(win_seed, n, cand);
         std::vector<std::uint32_t> new_win;
-        for (std::uint32_t s : cand)
-            if (db.dist[s] == 0) {
-                db.value[s] = WIN;
-                db.dist[s] = static_cast<std::uint16_t>(n);
-                new_win.push_back(s);
-            }
+        auto mark_win = [&](const std::vector<std::uint32_t>& cand) {
+            for (std::uint32_t s : cand)
+                if (db.dist[s] == 0) {
+                    db.value[s] = WIN;
+                    db.dist[s] = static_cast<std::uint16_t>(n);
+                    new_win.push_back(s);
+                }
+        };
+        in_chunks(prev_loss, mark_win);
+        {
+            std::vector<std::uint32_t> seeds;
+            take(win_seed, n, seeds);
+            mark_win(seeds);
+        }
 
         // KALAH-n: pendahulu keadaan MENANG-(n-1), plus benih; dicek maju.
-        cand = predecessors(prev_win);
-        take(loss_seed, n, cand);
-        std::sort(cand.begin(), cand.end());
-        cand.erase(std::unique(cand.begin(), cand.end()), cand.end());
-        std::vector<std::uint8_t> is_loss(cand.size(), 0);
-#pragma omp parallel for schedule(dynamic, 1024)
-        for (std::int64_t k = 0; k < static_cast<std::int64_t>(cand.size()); ++k) {
-            const std::uint32_t s = cand[k];
-            if (db.dist[s] != 0) continue;
-            // anak berlabel di lapis ini (MENANG-n) atau belum berlabel -> bukan KALAH-n
-            auto [v, d] = recompute(db.index.rep_board(s >> 1), turn_of(s));
-            if (v == LOSS && d == n) is_loss[k] = 1;
-        }
         std::vector<std::uint32_t> new_loss;
-        for (std::size_t k = 0; k < cand.size(); ++k)
-            if (is_loss[k]) {
-                db.value[cand[k]] = LOSS;
-                db.dist[cand[k]] = static_cast<std::uint16_t>(n);
-                new_loss.push_back(cand[k]);
+        auto check_loss = [&](std::vector<std::uint32_t> cand) {
+            std::sort(cand.begin(), cand.end());
+            cand.erase(std::unique(cand.begin(), cand.end()), cand.end());
+            std::vector<std::uint8_t> is_loss(cand.size(), 0);
+#pragma omp parallel for schedule(dynamic, 1024)
+            for (std::int64_t k = 0; k < static_cast<std::int64_t>(cand.size()); ++k) {
+                const std::uint32_t s = cand[k];
+                if (db.dist[s] != 0) continue;
+                // anak berlabel di lapis ini (MENANG-n) atau belum berlabel -> bukan KALAH-n
+                auto [v, d] = recompute(db.index.rep_board(s >> 1), turn_of(s));
+                if (v == LOSS && d == n) is_loss[k] = 1;
             }
+            for (std::size_t k = 0; k < cand.size(); ++k)
+                if (is_loss[k]) {
+                    db.value[cand[k]] = LOSS;
+                    db.dist[cand[k]] = static_cast<std::uint16_t>(n);
+                    new_loss.push_back(cand[k]);
+                }
+        };
+        in_chunks(prev_win, check_loss);
+        {
+            std::vector<std::uint32_t> seeds;
+            take(loss_seed, n, seeds);
+            check_loss(std::move(seeds));
+        }
 
         if (verbose && (!new_win.empty() || !new_loss.empty())) {
             std::printf("  %dv%d lapis %3d: %10zu MENANG, %10zu KALAH\n", b, w, n,
@@ -197,6 +221,8 @@ BuildStats Tablebase::build_class(int b, int w, bool verbose) {
         if (new_win.empty() && new_loss.empty() && n > max_seed) break;
         prev_win.swap(new_win);
         prev_loss.swap(new_loss);
+        std::vector<std::uint32_t>().swap(new_win);
+        std::vector<std::uint32_t>().swap(new_loss);
     }
 
     BuildStats st;
