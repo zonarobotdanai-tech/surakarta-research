@@ -21,3 +21,5 @@ tracker/library/chen-surakarta-rl.pdf
 tracker/library/chen-surakarta-rl-en.html
 # Python virtual environment
 .venv/
+# Endgame database files (rebuilt from code by e2_run.py)
+latihan/representasi-1d/db/

@@ -171,6 +171,45 @@ def build_all(max_pieces, verbose=False):
     return dbs
 
 
+def save_class(path, values, dists):
+    """Simpan satu kelas ke file biner: n byte nilai, lalu n byte jarak.
+    Jarak muat di 1 byte (<= 255 ply) untuk database kecil ini; dicek di sini."""
+    if max(dists, default=0) > 255:
+        raise ValueError("jarak > 255 tidak muat di 1 byte")
+    with open(path, "wb") as f:
+        f.write(bytes(values))                    # nilai: 0 SERI, 1 MENANG, 2 KALAH
+        f.write(bytes(dists))                     # jarak dalam ply
+
+
+def load_class(path, b, w):
+    """Muat satu kelas dari file. Ukuran file harus 2 * (2 * class_size(b, w))."""
+    n_states = 2 * class_size(b, w)
+    with open(path, "rb") as f:
+        data = f.read()
+    if len(data) != 2 * n_states:                 # cegah salah file / file rusak
+        raise ValueError(f"{path}: ukuran {len(data)}, seharusnya {2 * n_states}")
+    return bytearray(data[:n_states]), bytearray(data[n_states:])
+
+
+def class_file(folder, b, w):
+    """Nama file untuk kelas (b, w), misalnya db/2v1.bin."""
+    return f"{folder}/{b}v{w}.bin"
+
+
+def save_all(dbs, folder):
+    """Simpan semua kelas di `dbs` ke `folder` (folder dibuat jika belum ada)."""
+    import os
+    os.makedirs(folder, exist_ok=True)
+    for (b, w), (values, dists) in dbs.items():
+        save_class(class_file(folder, b, w), values, dists)
+
+
+def load_all(folder, max_pieces):
+    """Muat semua kelas sampai `max_pieces` bidak dari `folder`."""
+    return {(b, w): load_class(class_file(folder, b, w), b, w)
+            for b, w in classes_up_to(max_pieces)}
+
+
 def stats(values, dists):
     """Ringkasan satu kelas: jumlah dan persentase tiap label, jarak terjauh."""
     n = len(values)

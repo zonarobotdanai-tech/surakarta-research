@@ -73,6 +73,16 @@ def test_level8_contoh_posisi(dbs):
     assert v != WIN or d > 1
 
 
+def test_level8_simpan_dan_muat(dbs, tmp_path):
+    from database import load_all, save_all
+    save_all(dbs, str(tmp_path))
+    dimuat = load_all(str(tmp_path), 3)
+    assert set(dimuat) == set(dbs)
+    for key, (values, dists) in dbs.items():
+        assert dimuat[key][0] == bytearray(values)
+        assert list(dimuat[key][1]) == list(dists)
+
+
 # ===========================================================================
 # 1. Uji konsistensi
 # ===========================================================================
