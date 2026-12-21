@@ -1,0 +1,49 @@
+{
+  "run_id": "E3.4-run01",
+  "date": "2026-12-21T21:17:49",
+  "git_commit": "df033ca9f1c455a4efd77078f49094a021c42438",
+  "git_dirty": true,
+  "python": "3.12.3",
+  "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor",
+  "threads_used": 1,
+  "logical_cpus": 16,
+  "config": {
+    "run_id": "E3.4-run01",
+    "max_pieces": 7,
+    "seed": 2026,
+    "samples": 2000,
+    "draw_samples": 300,
+    "max_dtw": 9
+  },
+  "omp_threads": "semua (default OpenMP)",
+  "passed": true,
+  "steps": {
+    "build": {
+      "ok": true,
+      "seconds": 837.1
+    },
+    "compare_python": {
+      "ok": true,
+      "seconds": 1.2
+    },
+    "consistency": {
+      "ok": true,
+      "seconds": 374.5
+    },
+    "stats": {
+      "ok": true,
+      "seconds": 90.6
+    },
+    "crosscheck": {
+      "ok": true,
+      "seconds": 408.4
+    }
+  },
+  "stats_compared_rows": {
+    "E2-run01": 12,
+    "E3.3-run01": 30
+  },
+  "stats_diff": [],
+  "git_dirty_note": "dirty hanya karena research/e34_time.txt (output /usr/bin/time, kini time_v.txt di folder ini) dibuat sebelum run; engine/ dan latihan/ identik dengan commit df033ca",
+  "wall_clock_total": "28:32"
+}
