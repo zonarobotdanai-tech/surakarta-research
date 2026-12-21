@@ -89,9 +89,10 @@ We propose to build endgame databases for the standard $6\times6$ board
 using retrograde analysis, giving the perfect-play value and
 distance-to-win of every position with few pieces remaining, and to solve
 small-board Surakarta variants (K1).
-\todo{Preliminary result with REAL numbers, e.g., ``We have solved all
-positions with up to $k$ pieces ($N$ positions) in $T$ minutes, and found
-that ...''}
+We have solved all $265\,883\,268$ positions with up to six pieces
+($33\,260\,236$ after symmetry reduction) in under three minutes on a
+desktop CPU, and found that with equal material the side to move wins
+about 70\% of positions, while the longest forced win takes 23 plies.
 These exact results then serve as ground truth for diagnosing where
 AlphaZero-style agents trained with MiniZero make errors (K2--K3), in
 particular on loop captures, a long-range tactic we hypothesise to be
@@ -259,10 +260,14 @@ Fanorona solved with endgame databases plus proof-number search
 \section{Proposed Method}
 % =====================================================================
 
-This section describes the method for K1. The first three steps (game
-implementation, position indexing, and a baseline database of up to four
-pieces) are implemented and tested; Section~\ref{sec:prelim} reports their
-results.
+This section describes the method for K1. All four steps below (game
+implementation, position indexing, retrograde analysis and verification)
+are implemented and tested for every class of up to six pieces;
+Section~\ref{sec:prelim} reports the results. Each step exists twice: a
+simple Python version that serves as the reference, and a fast C++
+version. The C++ move generator is the one that will also serve as the
+Surakarta environment in MiniZero (K2), so that the database and the
+learning agent use exactly the same rules.
 
 \subsection{Game Implementation}
 A position is stored as an immutable tuple of 36 cells in row-major order,
@@ -293,6 +298,10 @@ positions to depth 3; and (iii) 1\,000 random games in which every move
 is checked against invariants (a normal move keeps the piece counts, a
 capture removes exactly one opposing piece).
 \todo{State where the reference perft values come from.}
+The C++ move generator uses the same tables and reproduces every perft
+value; on $91\,559$ positions from random placements and random games it
+produces exactly the same move lists as the Python reference
+($2\,403\,302$ moves, of which $222\,100$ are captures).
 
 \subsection{Position Indexing}
 The database for one material class, $b$ Black and $w$ White pieces, is a
@@ -325,7 +334,16 @@ onto themselves. Experiment E4 confirmed this for all eight symmetries
 (Section~\ref{sec:prelim}), so each database needs to store only one
 representative per symmetry class. By Burnside's lemma, this reduces
 the states with up to six pieces from $265\,883\,268$ to
-$33\,260\,236$, a factor of 7.99.
+$33\,260\,236$, a factor of 7.99. The C++ index takes as representative
+of a placement the transform with the smallest index, and stores, for
+each class, the sorted list of representative indices; the position of a
+representative in that list is its dense index. We checked that the
+full index agrees with the Python reference on $50\,000$ random
+placements, that encoding and decoding are inverse for all
+$132\,941\,634$ placements with up to six pieces, that all eight
+transforms of every representative receive the same dense index, and
+that the number of representatives in each of the 15 classes equals the
+count given by Burnside's lemma.
 
 \begin{table}[t]
   \centering
@@ -380,13 +398,22 @@ ends it. A state without legal moves is a stalemate and is also a draw.
 The fifty-move counter is ignored, as discussed in the Introduction.
 
 This forward-sweep builder is deliberately simple, so that it is easy to
-verify; it is used for at most four pieces. Databases of up to six
-pieces (about $3.3\times10^{7}$ states after symmetry reduction) will be
-built by a faster
-implementation in C++ that propagates values backwards with an unmove
-generator and per-state counters of unresolved successors. Its results
-must agree with the baseline, state by state, for every class of up to
-four pieces.
+verify; it is used for at most four pieces. The C++ builder computes the
+same layers over symmetry representatives, but examines only the states
+that can change in each layer. Before the first layer, it looks up every
+capture once: a capture into a loss in $d$ makes the state a candidate
+win in layer $d+1$, and a state whose captures all lead to wins, the
+longest in $d$, becomes a candidate loss in layer $d+1$. In layer $n$,
+the predecessors of the losses in $n-1$, found with an unmove generator
+(a normal move taken back), are wins in $n$. The predecessors of the
+wins in $n-1$ are candidate losses in $n$; each candidate is accepted
+only if all its successors are wins with the longest in $n-1$, which is
+checked with the forward move generator. Because a normal move is its
+own reverse, the unmove generator is simply the move generator applied
+to the player who has just moved, with the side to move switched. The
+layers are processed in parallel with OpenMP. The results must agree
+with the baseline, state by state, for every class of up to four
+pieces.
 
 \subsection{Verification}
 \label{sec:verification}
@@ -404,7 +431,12 @@ Each database is checked in ways that do not depend on how it was built:
         within $n-1$, and likewise for losses. This is done for every
         state with up to three pieces and for a random sample of states
         with DTW at most 10 in the four-piece classes; sampled draws must
-        have no forced result within 10 plies.
+        have no forced result within 10 plies. The six-piece databases
+        are checked in the same way on 2\,000 random states with DTW at
+        most 9 and 300 random draws.
+  \item \emph{Agreement with the baseline}: for every class with up to
+        four pieces, the C++ databases must give the same value and
+        distance as the Python baseline for every state.
   \item \emph{Class sizes and colour symmetry}: each class contains
         exactly $2\binom{36}{b}\binom{36-b}{w}$ states, and the rules are
         the same for both colours, so the classes $b$v$w$ and $w$v$b$ must
@@ -471,9 +503,57 @@ states are draws. Second, one extra piece is decisive when the stronger
 side moves (2v1: 96.8\% wins), but when the weaker side moves it still
 wins 9.8\% of 2v1 states and draws 27.8\%, and a lone piece to move
 against three still wins 1.3\% of its states.
-The longest forced win grows from 3 plies (1v1) to 13 plies (2v2). The
-databases with up to six pieces (Section~5) will show whether these
-trends continue.
+The longest forced win grows from 3 plies (1v1) to 13 plies (2v2).
+
+The C++ databases cover every class with up to six pieces: $33\,260\,236$
+representative states, standing for all $265\,883\,268$ states (run
+E3.3-run01). They were built in 148\,s with 16 threads on the same CPU,
+with a peak memory of 884\,MB; the four-piece classes alone take 1.1\,s,
+compared with 82\,s for the Python baseline. All checks passed: for
+every class with up to four pieces, all 1\,737\,540 states have the same
+value and distance as in the baseline; all $33\,260\,236$
+representative states are consistent; all 2\,000 sampled decided states
+agree with the forward search; and none of the 300 sampled draws has a
+forced result within 9 plies. Table~\ref{tab:prelim6} gives the classes
+with five and six pieces, with values counted over all states (each
+representative weighted by the size of its symmetry class).
+
+\begin{table}[t]
+  \centering
+  \caption{Endgame databases with five and six pieces (run E3.3-run01).
+  Columns as in Table~\ref{tab:prelim}; build time with 16 threads,
+  over symmetry representatives. Rates of 0.0 and 100.0 are rounded;
+  for example, 5v1 has 144 drawn states with the stronger side to move,
+  and 476 won states with the weaker side to move.}
+  \label{tab:prelim6}
+  \begin{tabular}{@{}llrrrr@{}}
+    \toprule
+    Material & To move & States & Win / Draw / Loss (\%) & Longest win & Build \\
+    \midrule
+    3v2 & stronger & 7\,539\,840  & 96.6 / \phantom{0}2.4 / \phantom{0}0.9 & 17 ply & 3.8\,s \\
+        & weaker   &              & 15.9 / 30.7 / 53.4 & 15 ply & \\
+    4v1 & stronger & 3\,769\,920  & 100.0 / \phantom{0}0.0 / \phantom{0}0.0 & 7 ply & 1.7\,s \\
+        & weaker   &              & \phantom{0}0.1 / \phantom{0}1.0 / 98.9 & 9 ply & \\
+    3v3 & either   & 77\,911\,680 & 69.8 / 20.7 / \phantom{0}9.4 & 23 ply & 46.2\,s \\
+    4v2 & stronger & 58\,433\,760 & 99.7 / \phantom{0}0.3 / \phantom{0}0.1 & 17 ply & 32.3\,s \\
+        & weaker   &              & \phantom{0}2.4 / \phantom{0}5.2 / 92.4 & 21 ply & \\
+    5v1 & stronger & 23\,373\,504 & 100.0 / \phantom{0}0.0 / \phantom{0}0.0 & 7 ply & 11.5\,s \\
+        & weaker   &              & \phantom{0}0.0 / \phantom{0}0.1 / 99.9 & 9 ply & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The trends of the four-piece databases continue. With equal material the
+side to move again dominates (3v3: 69.8\% wins, 9.4\% losses), and the
+longest forced win grows to 23 plies, so exact play in Surakarta
+endgames can require looking more than 20 plies ahead. An extra piece
+is still not always decisive: with 3v2 and the weaker side to move,
+15.9\% of states are wins for the weaker side and 30.7\% are draws. Two
+extra pieces are nearly always decisive. Notably, the longest win in
+4v2 belongs to the weaker side (21 plies, against 17 for the stronger
+side), which suggests positions where a small tactical resource must be
+found deep in the line; such positions are natural test cases for the
+learned agent in K3.
 
 All eight symmetries of the square preserve the rules (run E4-run01).
 For each symmetry we checked that both circuits, including their corner
