@@ -15,8 +15,13 @@ if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
 endif()
 
 # Inti engine: papan, generator langkah, perft
-add_library(surakarta_core src/board.cpp src/index.cpp)
+add_library(surakarta_core src/board.cpp src/index.cpp src/retro.cpp)
 target_include_directories(surakarta_core PUBLIC include)
+# OpenMP untuk retrograde (E3.3); tanpa OpenMP kode tetap jalan di 1 thread.
+find_package(OpenMP)
+if(OpenMP_CXX_FOUND)
+  target_link_libraries(surakarta_core PUBLIC OpenMP::OpenMP_CXX)
+endif()
 
 add_executable(surakarta_perft tools/perft.cpp)
 target_link_libraries(surakarta_perft PRIVATE surakarta_core)
@@ -26,6 +31,9 @@ target_link_libraries(surakarta_movegen_dump PRIVATE surakarta_core)
 
 add_executable(surakarta_index tools/index_tool.cpp)
 target_link_libraries(surakarta_index PRIVATE surakarta_core)
+
+add_executable(surakarta_retro tools/retro_tool.cpp)
+target_link_libraries(surakarta_retro PRIVATE surakarta_core)
 
 enable_testing()
 add_executable(test_board tests/test_board.cpp)

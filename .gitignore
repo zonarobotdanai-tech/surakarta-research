@@ -25,3 +25,5 @@ tracker/library/chen-surakarta-rl-en.html
 latihan/representasi-1d/db/
 # C++ engine build folders
 engine/build*/
+# Endgame database C++ (dibangun ulang oleh surakarta_retro build)
+engine/db/
