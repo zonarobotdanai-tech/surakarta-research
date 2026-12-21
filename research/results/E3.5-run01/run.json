@@ -1,0 +1,52 @@
+{
+  "run_id": "E3.5-run01",
+  "date": "2026-12-21T22:34:39",
+  "git_commit": "d01851818749828301074ec467b25e033e368afb",
+  "git_dirty": false,
+  "python": "3.12.3",
+  "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor",
+  "threads_used": 1,
+  "logical_cpus": 16,
+  "config": {
+    "run_id": "E3.5-run01",
+    "max_pieces": 8,
+    "seed": 2026,
+    "samples": 2000,
+    "draw_samples": 300,
+    "max_dtw": 9,
+    "resume": true
+  },
+  "omp_threads": "semua (default OpenMP)",
+  "passed": true,
+  "steps": {
+    "build": {
+      "ok": true,
+      "seconds": 9715.6
+    },
+    "compare_python": {
+      "ok": true,
+      "seconds": 0.9
+    },
+    "consistency": {
+      "ok": true,
+      "seconds": 2626.5
+    },
+    "stats": {
+      "ok": true,
+      "seconds": 148.4
+    },
+    "crosscheck": {
+      "ok": true,
+      "seconds": 559.3
+    }
+  },
+  "stats_compared_rows": {
+    "E2-run01": 12,
+    "E3.3-run01": 30,
+    "E3.4-run01": 42
+  },
+  "stats_diff": [],
+  "resume_note": "Run pertama (commit 0cdff32) membangun 1v7 dan 2v6 lalu dihentikan karena memori 2v6 16,7 GB (4v4 akan melebihi RAM). Run ini (d018518) memuat <=7 bidak dari E3.4 dan 1v7, 2v6 dari run pertama; kode berubah hanya pada pengelolaan memori, hasil terbukti identik byte demi byte; semua kelas tetap lolos uji konsistensi di run ini.",
+  "wall_clock_total": "3:37:30 (ditambah ~13 menit build 1v7 dan 2v6 di run pertama)",
+  "peak_rss_gb_all_steps": 13.6
+}

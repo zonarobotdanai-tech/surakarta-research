@@ -1,0 +1,23 @@
+	Command being timed: ".venv/bin/python engine/scripts/e3_3_run.py --run-id E3.5-run01 --max-pieces 8 --seed 2026 --resume"
+	User time (seconds): 177846.46
+	System time (seconds): 312.81
+	Percent of CPU this job got: 1365%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:37:30
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 13578244
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6
+	Minor (reclaiming a frame) page faults: 88133683
+	Voluntary context switches: 102083
+	Involuntary context switches: 12267686
+	Swaps: 0
+	File system inputs: 17241424
+	File system outputs: 14452984
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
