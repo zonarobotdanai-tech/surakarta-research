@@ -1,0 +1,17 @@
+1v1:        2520 keadaan ->        330 wakil (7.64x) | bolak-balik gagal 0 | simetri gagal 0 | 0.0 s
+1v2:       42840 keadaan ->       5430 wakil (7.89x) | bolak-balik gagal 0 | simetri gagal 0 | 0.0 s
+2v1:       42840 keadaan ->       5430 wakil (7.89x) | bolak-balik gagal 0 | simetri gagal 0 | 0.0 s
+1v3:      471240 keadaan ->      59160 wakil (7.97x) | bolak-balik gagal 0 | simetri gagal 0 | 0.2 s
+2v2:      706860 keadaan ->      88962 wakil (7.95x) | bolak-balik gagal 0 | simetri gagal 0 | 0.4 s
+3v1:      471240 keadaan ->      59160 wakil (7.97x) | bolak-balik gagal 0 | simetri gagal 0 | 0.2 s
+1v4:     3769920 keadaan ->     472020 wakil (7.99x) | bolak-balik gagal 0 | simetri gagal 0 | 2.1 s
+2v3:     7539840 keadaan ->     943740 wakil (7.99x) | bolak-balik gagal 0 | simetri gagal 0 | 4.0 s
+3v2:     7539840 keadaan ->     943740 wakil (7.99x) | bolak-balik gagal 0 | simetri gagal 0 | 4.0 s
+4v1:     3769920 keadaan ->     472020 wakil (7.99x) | bolak-balik gagal 0 | simetri gagal 0 | 2.0 s
+1v5:    23373504 keadaan ->    2923716 wakil (7.99x) | bolak-balik gagal 0 | simetri gagal 0 | 13.5 s
+2v4:    58433760 keadaan ->    7309896 wakil (7.99x) | bolak-balik gagal 0 | simetri gagal 0 | 33.4 s
+3v3:    77911680 keadaan ->    9743020 wakil (8.00x) | bolak-balik gagal 0 | simetri gagal 0 | 44.2 s
+4v2:    58433760 keadaan ->    7309896 wakil (7.99x) | bolak-balik gagal 0 | simetri gagal 0 | 32.5 s
+5v1:    23373504 keadaan ->    2923716 wakil (7.99x) | bolak-balik gagal 0 | simetri gagal 0 | 12.8 s
+total sampai 6 bidak: 265883268 keadaan -> 33260236 wakil (7.99x)
+E3.2 verify LULUS

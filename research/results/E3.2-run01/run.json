@@ -1,0 +1,19 @@
+{
+  "run_id": "E3.2-run01",
+  "date": "2026-12-21T20:44:06",
+  "git_commit": "c409da49520246cfcbdf2663f3f1ec2324608d97",
+  "git_dirty": false,
+  "python": "3.12.3",
+  "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor",
+  "threads_used": 1,
+  "logical_cpus": 16,
+  "config": {
+    "run_id": "E3.2-run01",
+    "max_pieces": 6,
+    "seed": 2026,
+    "samples": 50000
+  },
+  "passed": true,
+  "total_seconds": 149.8,
+  "peak_rss_mb_python": 43.0
+}
