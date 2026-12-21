@@ -138,8 +138,9 @@
     "cpw-retro",
     "romein-awari"
    ],
-   "done": false,
-   "notes": ""
+   "done": true,
+   "notes": "",
+   "doneAt": "2026-12-21"
   },
   {
    "id": "t-1222-index",
@@ -152,8 +153,9 @@
    "resources": [
     "wiki-combinatorial"
    ],
-   "done": false,
-   "notes": ""
+   "done": true,
+   "notes": "",
+   "doneAt": "2026-12-21"
   },
   {
    "id": "t-1223-firstdb",
@@ -166,8 +168,9 @@
    "resources": [
     "cpw-retro"
    ],
-   "done": false,
-   "notes": ""
+   "done": true,
+   "notes": "",
+   "doneAt": "2026-12-21"
   },
   {
    "id": "t-1224-verify",
@@ -180,8 +183,9 @@
    "resources": [
     "aima"
    ],
-   "done": false,
-   "notes": ""
+   "done": true,
+   "notes": "",
+   "doneAt": "2026-12-21"
   },
   {
    "id": "t-1225-rest",
