@@ -115,8 +115,19 @@ Surakarta is played on a $6\times6$ grid with 12 pieces per player.
 \todo{Rules in 3--4 sentences: a piece moves one square in any of eight
 directions to an empty square; captures are made by travelling along the
 inner or outer circuit, passing through at least one corner loop, with a
-clear path, onto an opponent's piece. State the termination and draw rules
-you use, with a source.}
+clear path, onto an opponent's piece.}
+
+A player wins by capturing every opposing piece. The game can also end
+in a draw, through repetition or through stalemate, where the player to
+move has no legal move~\cite{handscomb2003surakarta,winands2016sia}. We
+follow the termination rules of the Surakarta program SIA~\cite{winands2016sia}:
+the game is a draw when the same position, with the same player to move,
+appears for the third time, or when fifty consecutive moves pass without
+a capture. Our endgame databases record game-theoretic values and ignore
+the fifty-move counter, as chess endgame databases
+do~\cite{thompson1986retrograde}. A position that retrograde analysis
+never resolves can be kept from ending by both sides indefinitely, so we
+score it as a draw by repetition.
 
 \begin{figure}[t]
   \centering
