@@ -126,9 +126,27 @@ ClassIndex::ClassIndex(int b, int w) : b_(b), w_(w) {
     const std::uint64_t size = class_size(b, w);
     if (size > std::numeric_limits<std::uint32_t>::max())
         throw std::length_error("kelas terlalu besar untuk indeks 32 bit");
-    for (std::uint64_t idx = 0; idx < size; ++idx)
-        if (canonical_index(index_to_board(idx, b, w)) == idx)
-            reps_.push_back(static_cast<std::uint32_t>(idx));   // idx adalah wakil
+    // Paralel: rentang indeks dibagi menjadi potongan berurutan; hasil tiap potongan
+    // sudah urut naik, jadi digabung sesuai urutan potongan.
+    const std::uint64_t chunk = 1 << 20;
+    const std::int64_t n_chunks = static_cast<std::int64_t>((size + chunk - 1) / chunk);
+    std::vector<std::vector<std::uint32_t>> parts(static_cast<std::size_t>(n_chunks));
+#pragma omp parallel for schedule(dynamic, 1)
+    for (std::int64_t c = 0; c < n_chunks; ++c) {
+        const std::uint64_t lo = static_cast<std::uint64_t>(c) * chunk;
+        const std::uint64_t hi = std::min(size, lo + chunk);
+        auto& out = parts[static_cast<std::size_t>(c)];
+        for (std::uint64_t idx = lo; idx < hi; ++idx)
+            if (canonical_index(index_to_board(idx, b, w)) == idx)
+                out.push_back(static_cast<std::uint32_t>(idx));   // idx adalah wakil
+    }
+    std::size_t total = 0;
+    for (const auto& p : parts) total += p.size();
+    reps_.reserve(total);
+    for (auto& p : parts) {
+        reps_.insert(reps_.end(), p.begin(), p.end());
+        std::vector<std::uint32_t>().swap(p);
+    }
 }
 
 std::uint64_t ClassIndex::rep_id(const Board& board) const {

@@ -1,4 +1,4 @@
-"""E3.3: endgame database C++ <= 6 bidak, dengan tiga verifikasi wajib (brief E3).
+"""E3.3/E3.4: endgame database C++ (<= 6 bidak di E3.3, <= 7 di E3.4), dengan tiga verifikasi wajib (brief E3).
 
 Pakai (dari root repo, setelah build engine):
     python engine/scripts/e3_3_run.py [--run-id E3.3-run01] [--max-pieces 6] [--seed 2026]
@@ -15,7 +15,7 @@ Syarat lulus:
   1. <= 4 bidak identik dengan database.py (E2), label dan DTW, posisi per posisi;
   2. uji konsistensi 0 gagal untuk semua keadaan wakil <= 6 bidak;
   3. cek silang dengan search maju (tanpa DB) pada sampel acak: 0 beda;
-  4. statistik <= 4 bidak sama dengan research/results/E2-run01/by_side_to_move.csv.
+  4. statistik per kelas sama dengan run acuan (E2-run01, E3.3-run01) untuk kelas yang sama.
 """
 
 import argparse
@@ -33,7 +33,8 @@ from runinfo import run_info, write_json  # noqa: E402
 TOOL = os.path.join(REPO, "engine", "build", "surakarta_retro")
 DB = os.path.join(REPO, "engine", "db")
 PYDB = os.path.join(REPO, "latihan", "representasi-1d", "db")
-E2_SIDE = os.path.join(REPO, "research", "results", "E2-run01", "by_side_to_move.csv")
+# statistik acuan dari run sebelumnya; baris kelas yang sama harus identik
+REFERENCES = ["E2-run01", "E3.3-run01"]
 
 
 def run(log, args, label):
@@ -85,20 +86,28 @@ def main():
                                         "--max-dtw", str(args.max_dtw), "--seed", str(args.seed)],
                                   "cek silang search maju")
 
-    # statistik <= 4 bidak harus sama dengan E2
-    with open(E2_SIDE) as f:
-        e2 = {(r["class"], r["to_move"]): r for r in csv.DictReader(f)}
+    # statistik harus sama dengan run acuan untuk kelas yang ada di keduanya
     with open(os.path.join(out, "by_side_to_move.csv")) as f:
         cpp = {(r["class"], r["to_move"]): r for r in csv.DictReader(f)}
     cols = ["states", "win", "draw", "loss", "longest_win_ply", "longest_loss_ply"]
-    stats_diff = [k for k, r in e2.items() if k in cpp and any(int(r[c]) != int(cpp[k][c]) for c in cols)]
-    print(f"statistik vs E2: {len(stats_diff)} baris beda dari {len(e2)}", flush=True)
+    stats_diff, stats_compared = [], {}
+    for ref in REFERENCES:
+        path = os.path.join(REPO, "research", "results", ref, "by_side_to_move.csv")
+        if ref == args.run_id or not os.path.exists(path):
+            continue
+        with open(path) as f:
+            rows = {(r["class"], r["to_move"]): r for r in csv.DictReader(f)}
+        common = [k for k in rows if k in cpp]
+        diff = [[ref] + list(k) for k in common if any(int(rows[k][c]) != int(cpp[k][c]) for c in cols)]
+        stats_diff += diff
+        stats_compared[ref] = len(common)
+        print(f"statistik vs {ref}: {len(diff)} baris beda dari {len(common)}", flush=True)
 
     passed = all(ok for ok, _ in steps.values()) and not stats_diff
     info.update({"passed": passed, "steps": {k: {"ok": ok, "seconds": s} for k, (ok, s) in steps.items()},
-                 "stats_vs_e2_diff": [list(k) for k in stats_diff]})
+                 "stats_compared_rows": stats_compared, "stats_diff": stats_diff})
     write_json(os.path.join(out, "run.json"), info)
-    print("E3.3", "LULUS" if passed else "GAGAL", "->", out, flush=True)
+    print(args.run_id, "LULUS" if passed else "GAGAL", "->", out, flush=True)
     sys.exit(0 if passed else 1)
 
 

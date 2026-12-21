@@ -13,6 +13,7 @@
 //         search maju dengan memo, TANPA database, pada sampel acak
 #include <sys/resource.h>
 
+#include <algorithm>
 #include <chrono>
 #include <cstdio>
 #include <cstring>
@@ -56,9 +57,10 @@ const char* name(Value v) { return v == WIN ? "MENANG" : v == LOSS ? "KALAH" : "
 
 // Ukuran orbit papan (banyaknya papan berbeda di antara 8 transformasinya).
 int orbit_size(const Board& board) {
-    std::set<std::uint64_t> seen;
-    for (int s = 0; s < NUM_SYMMETRIES; ++s) seen.insert(position_index(transform(board, s)));
-    return static_cast<int>(seen.size());
+    std::uint64_t idx[NUM_SYMMETRIES];
+    for (int s = 0; s < NUM_SYMMETRIES; ++s) idx[s] = position_index(transform(board, s));
+    std::sort(idx, idx + NUM_SYMMETRIES);
+    return static_cast<int>(std::unique(idx, idx + NUM_SYMMETRIES) - idx);
 }
 
 int cmd_build(const Args& a) {
@@ -100,9 +102,21 @@ int cmd_stats(const Args& a) {
             std::uint64_t cnt[3] = {0, 0, 0};
             int longest[3] = {0, 0, 0};
             std::uint64_t arg_win = 0;
-            for (std::uint64_t r = 0; r < db.index.positions(); ++r) {
+            const std::int64_t n_rep = static_cast<std::int64_t>(db.index.positions());
+            std::uint64_t c0 = 0, c1 = 0, c2 = 0;
+#pragma omp parallel for schedule(dynamic, 65536) reduction(+ : c0, c1, c2)
+            for (std::int64_t r = 0; r < n_rep; ++r) {
+                const std::uint64_t s = 2 * static_cast<std::uint64_t>(r) + t;
+                const int o = orbit_size(db.index.rep_board(static_cast<std::uint64_t>(r)));
+                if (db.value[s] == DRAW) c0 += o;
+                else if (db.value[s] == WIN) c1 += o;
+                else c2 += o;
+            }
+            cnt[DRAW] = c0;
+            cnt[WIN] = c1;
+            cnt[LOSS] = c2;
+            for (std::uint64_t r = 0; r < db.index.positions(); ++r) {   // terjauh: urutan pasti
                 const std::uint64_t s = 2 * r + t;
-                cnt[db.value[s]] += orbit_size(db.index.rep_board(r));
                 if (db.dist[s] > longest[db.value[s]]) {
                     longest[db.value[s]] = db.dist[s];
                     if (db.value[s] == WIN) arg_win = r;
@@ -252,25 +266,49 @@ int cmd_crosscheck(const Args& a) {
     Tablebase tb;
     tb.load(a.db, a.max_pieces);
     std::mt19937_64 rng(a.seed);
-    // kumpulan semua keadaan wakil: menang/kalah dengan DTW <= max_dtw, dan seri
-    std::vector<std::pair<std::pair<int, int>, std::uint64_t>> decided, draws;
+    // Sampel acak seragam tanpa menyimpan semua keadaan: hitung dulu banyaknya
+    // keadaan menang/kalah (DTW <= max_dtw) dan seri, pilih nomor urut acak, lalu sapu sekali.
+    using Item = std::pair<std::pair<int, int>, std::uint64_t>;
+    auto is_decided = [&](const ClassDB& db, std::uint64_t s) {
+        return db.value[s] != DRAW && db.dist[s] <= a.max_dtw;
+    };
+    std::uint64_t n_dec = 0, n_draw = 0;
     for (auto [b, w] : classes_up_to(a.max_pieces)) {
         const ClassDB& db = tb.at(b, w);
         for (std::uint64_t s = 0; s < db.index.states(); ++s) {
-            if (db.value[s] == DRAW) draws.push_back({{b, w}, s});
-            else if (db.dist[s] <= a.max_dtw) decided.push_back({{b, w}, s});
+            if (db.value[s] == DRAW) ++n_draw;
+            else if (is_decided(db, s)) ++n_dec;
         }
     }
-    auto sample = [&](auto& pool, int k) {
-        std::vector<std::pair<std::pair<int, int>, std::uint64_t>> out;
-        std::sample(pool.begin(), pool.end(), std::back_inserter(out),
-                    std::min<std::size_t>(k, pool.size()), rng);
-        return out;
+    auto pick = [&](std::uint64_t pool, int k) {
+        std::set<std::uint64_t> chosen;
+        std::uniform_int_distribution<std::uint64_t> u(0, pool ? pool - 1 : 0);
+        while (pool && chosen.size() < std::min<std::uint64_t>(k, pool)) chosen.insert(u(rng));
+        return std::vector<std::uint64_t>(chosen.begin(), chosen.end());
     };
+    const auto want_dec = pick(n_dec, a.samples), want_draw = pick(n_draw, a.draw_samples);
+    std::vector<Item> dec, dr;
+    {
+        std::uint64_t i_dec = 0, i_draw = 0;
+        std::size_t p_dec = 0, p_draw = 0;
+        for (auto [b, w] : classes_up_to(a.max_pieces)) {
+            const ClassDB& db = tb.at(b, w);
+            for (std::uint64_t s = 0; s < db.index.states(); ++s) {
+                if (db.value[s] == DRAW) {
+                    if (p_draw < want_draw.size() && want_draw[p_draw] == i_draw) dr.push_back({{b, w}, s}), ++p_draw;
+                    ++i_draw;
+                } else if (is_decided(db, s)) {
+                    if (p_dec < want_dec.size() && want_dec[p_dec] == i_dec) dec.push_back({{b, w}, s}), ++p_dec;
+                    ++i_dec;
+                }
+            }
+        }
+    }
+    std::shuffle(dec.begin(), dec.end(), rng);
+    std::shuffle(dr.begin(), dr.end(), rng);
     const auto t0 = std::chrono::steady_clock::now();
     Search search;
     int bad_decided = 0, bad_draw = 0, done = 0;
-    const auto dec = sample(decided, a.samples), dr = sample(draws, a.draw_samples);
     for (const auto& [cls, s] : dec) {
         const ClassDB& db = tb.at(cls.first, cls.second);
         const Board board = db.index.rep_board(s >> 1);
