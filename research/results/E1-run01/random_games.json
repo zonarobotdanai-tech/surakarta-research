@@ -1,0 +1,12 @@
+{
+  "games": 1000,
+  "reasons": {
+    "capture-all": 1000,
+    "no-moves": 0,
+    "max-ply": 0
+  },
+  "black_wins": 507,
+  "white_wins": 493,
+  "mean_ply": 241.221,
+  "seconds": 3.53
+}

@@ -136,7 +136,7 @@ def main():
                         "value": NAMES[WIN], "dtw_ply": st["longest_win"],
                         "board": to_string(pos).split("\n")})
         print(f"{b}v{w}: {n:>9,} keadaan, {secs:6.1f} s, "
-              f"puncak memori {peak_rss_mb():7.1f} MB")
+              f"puncak memori {peak_rss_mb():7.1f} MB", flush=True)
     build_seconds = time.time() - t_all
     save_all(dbs, args.db_dir)
 
@@ -151,7 +151,7 @@ def main():
     consistency = {"checked": sum(r["states"] for r in rows),
                    "failures": len(bad), "examples": bad[:20],
                    "seconds": round(time.time() - t0, 1)}
-    print("konsistensi:", consistency["failures"], "gagal dari", consistency["checked"])
+    print("konsistensi:", consistency["failures"], "gagal dari", consistency["checked"], flush=True)
 
     # --- Verifikasi 2: cek silang dengan search maju ---
     rng = random.Random(args.seed)
@@ -193,7 +193,7 @@ def main():
     }
     print("cek silang:", crosscheck["decided_mismatches"], "beda dari",
           crosscheck["decided_sampled"], "|", crosscheck["draw_mismatches"],
-          "beda dari", crosscheck["draws_sampled"], "SERI")
+          "beda dari", crosscheck["draws_sampled"], "SERI", flush=True)
 
     # --- Simpan output mentah ---
     with open(os.path.join(out, "classes.csv"), "w", newline="") as f:
@@ -214,7 +214,7 @@ def main():
         "db_files": os.path.abspath(args.db_dir),
     })
     write_json(os.path.join(out, "run.json"), info)
-    print("E2", "LULUS" if passed else "GAGAL", "->", out)
+    print("E2", "LULUS" if passed else "GAGAL", "->", out, flush=True)
 
 
 if __name__ == "__main__":

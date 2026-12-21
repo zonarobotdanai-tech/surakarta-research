@@ -1,0 +1,19 @@
+{
+  "seed": 2026,
+  "max_dtw": 10,
+  "decided_sampled": 10000,
+  "decided_mismatches": 0,
+  "draws_sampled": 1000,
+  "draw_mismatches": 0,
+  "draw_check_note": "SERI diperiksa: tidak ada menang/kalah paksa dalam <= 10 ply (batas atas, bukan bukti penuh)",
+  "examples": [],
+  "by_class": {
+    "1v1": 21,
+    "1v2": 207,
+    "2v1": 260,
+    "1v3": 2990,
+    "2v2": 3627,
+    "3v1": 2895
+  },
+  "seconds": 119.4
+}

@@ -9,45 +9,45 @@ Reallocated singl_function (elt_size=4) to 100 items from 50.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
 Database file #1: references.bib
 Warning--there's a number but no volume in wang2020surakartarl
-You've used 30 entries,
+You've used 31 entries,
             2943 wiz_defined-function locations,
-            811 strings with 10956 characters,
-and the built_in function-call counts, 14332 in all, are:
-= -- 1477
-> -- 627
+            817 strings with 11126 characters,
+and the built_in function-call counts, 14667 in all, are:
+= -- 1511
+> -- 635
 < -- 7
-+ -- 236
-- -- 202
-* -- 795
-:= -- 2101
-add.period$ -- 116
-call.type$ -- 30
-change.case$ -- 188
++ -- 240
+- -- 204
+* -- 803
+:= -- 2149
+add.period$ -- 120
+call.type$ -- 31
+change.case$ -- 191
 chr.to.int$ -- 0
-cite$ -- 31
-duplicate$ -- 388
-empty$ -- 1312
-format.name$ -- 202
-if$ -- 3660
+cite$ -- 32
+duplicate$ -- 400
+empty$ -- 1350
+format.name$ -- 204
+if$ -- 3753
 int.to.chr$ -- 0
-int.to.str$ -- 30
-missing$ -- 25
-newline$ -- 175
-num.names$ -- 60
-pop$ -- 350
+int.to.str$ -- 31
+missing$ -- 27
+newline$ -- 181
+num.names$ -- 62
+pop$ -- 362
 preamble$ -- 1
-purify$ -- 159
+purify$ -- 162
 quote$ -- 0
-skip$ -- 944
+skip$ -- 971
 stack$ -- 0
-substring$ -- 492
-swap$ -- 91
+substring$ -- 498
+swap$ -- 92
 text.length$ -- 19
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 120
+type$ -- 122
 warning$ -- 1
-while$ -- 88
-width$ -- 32
-write$ -- 373
+while$ -- 90
+width$ -- 33
+write$ -- 385
 (There was 1 warning)

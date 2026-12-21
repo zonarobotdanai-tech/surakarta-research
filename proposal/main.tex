@@ -259,16 +259,68 @@ Fanorona solved with endgame databases plus proof-number search
 \section{Proposed Method}
 % =====================================================================
 
+This section describes the method for K1. The first three steps (game
+implementation, position indexing, and a baseline database of up to four
+pieces) are implemented and tested; Section~\ref{sec:prelim} reports their
+results.
+
 \subsection{Game Implementation}
-\todo{Move generation including loop captures; how correctness is tested
-(unit tests, move counts on reference positions, cross-check with an
-existing implementation if available). Precise termination and draw rules.}
+A position is stored as an immutable tuple of 36 cells in row-major order,
+each cell empty, Black, or White. Because tuples are hashable, positions
+can be used directly as keys in tables and caches. Normal moves use a
+neighbour table computed once at start-up: for every cell, the cells
+reachable in one step in any of the eight directions.
+
+Each circuit is stored as a cyclic list of 24 entries. The four lines of
+a circuit contribute six cells each, so the four crossing cells of the
+circuit appear twice, and a corner loop lies between list positions 5 and
+6, 11 and 12, 17 and 18, and 23 and 0. To generate captures for a piece,
+we start from every entry of that piece's cell in both circuits and walk
+in both directions, counting the loops passed. The moving piece's own
+cell counts as empty, since the piece leaves it. The walk stops at the
+first piece it meets. The move is a legal capture if that piece belongs
+to the opponent and at least one loop has been passed. Different walks
+can reach the same target, so captures are collected in a set. Corner
+cells lie on neither circuit, so a piece in a corner can neither capture
+nor be captured.
+
+Correctness of move generation is tested in three ways: (i) unit tests
+for coordinates, neighbours, capture paths through loops, blocking, and
+crossing cells; (ii) move-path counts (perft) from reference positions,
+which match the reference values exactly: 16, 256, 5\,382, 111\,122 and
+2\,572\,484 from the initial position at depths 1--5, and two mid-game
+positions to depth 3; and (iii) 1\,000 random games in which every move
+is checked against invariants (a normal move keeps the piece counts, a
+capture removes exactly one opposing piece).
+\todo{State where the reference perft values come from.}
 
 \subsection{Position Indexing}
-\todo{Map each position (piece placement + side to move) to a unique
-integer index, so the database can be stored as a compact array.
-Combinatorial ranking per material configuration (a, b) = number of pieces
-of each side. Optional reduction by the board's symmetries.}
+The database for one material class, $b$ Black and $w$ White pieces, is a
+flat array with one entry per state (placement plus side to move). This
+needs a bijection between states and the integers
+$0,\dots,2\binom{36}{b}\binom{36-b}{w}-1$. We use the combinatorial number
+system~\cite{knuth2011taocp4a}. A set of $k$ cells $c_1<\dots<c_k$ has
+colexicographic rank
+\[
+  \operatorname{rank}(\{c_1,\dots,c_k\}) = \sum_{i=1}^{k}\binom{c_i}{i},
+\]
+which counts the $k$-subsets that precede it, and is inverted greedily by
+choosing, from $i=k$ down to $1$, the largest $c$ with
+$\binom{c}{i}$ not exceeding the remaining rank. The Black cells are
+ranked among all 36 cells. The White cells are ranked among the $36-b$
+cells left free, after renumbering those cells consecutively, so that
+every index is used and no two placements share one. The state index is
+\[
+  \operatorname{idx} = 2\left(r_B\binom{36-b}{w} + r_W\right) + t,
+\]
+where $r_B$ and $r_W$ are the two ranks and $t$ is 0 if Black is to move
+and 1 otherwise. Binomial coefficients come from a Pascal table built
+once. Bijectivity was checked exhaustively for the classes 1v1, 2v1 and
+1v2: every state receives a distinct index in range, every index is used,
+and decoding returns the original state. Table~\ref{tab:statespace} gives
+the resulting sizes. Reducing the index space with the board's symmetries
+is postponed until experiment E4 has confirmed which symmetries map both
+circuits onto themselves.
 
 \begin{table}[t]
   \centering
@@ -292,18 +344,68 @@ of each side. Optional reduction by the board's symmetries.}
 \end{table}
 
 \subsection{Retrograde Analysis}
-\todo{Build databases in order of increasing piece count, since a capture
-leads to a database with one fewer piece. Within one material
-configuration: initialise terminal positions, propagate wins and losses
-backwards with unmove generation (or iterate forward-search sweeps),
-record distance-to-win; positions never resolved are draws by repetition
--- check that this matches the rules you use.}
+Every capture removes one piece, so it leads into a material class with
+fewer pieces. The classes are therefore built in order of increasing
+piece count (1v1; then 2v1 and 1v2; then 3v1, 2v2 and 1v3; and so on),
+and a capture can always be looked up in a class that is already
+complete. Capturing the opponent's last piece wins at once.
+
+For each state we store the value for the side to move (win, loss or
+draw) and the distance to win in plies (DTW), counting the final capture.
+The baseline builder first lists the successors of every state once: a
+successor reached by a normal move stays in the same class and is
+referred to by its index, while a successor reached by a capture already
+has a known value from a smaller class. Values are then assigned in
+layers $n=1,2,\dots$:
+\begin{itemize}
+  \item a state is a \emph{win in $n$} if some move leads to a state that
+        is a loss in $n-1$ for the opponent;
+  \item a state is a \emph{loss in $n$} if every move leads to a win for
+        the opponent and the longest of these wins is $n-1$.
+\end{itemize}
+Labels found in layer $n$ are written only after the whole layer has
+been scanned, so that each layer uses the results of earlier layers
+only; this makes the stored distances minimal for wins and maximal for
+losses. A capture can lead to a state with a large distance, so an empty
+layer does not by itself end the computation: the builder stops when a
+layer is empty and $n$ exceeds the largest distance among successors in
+smaller classes. States that are never labelled are draws: neither side
+can force a win, so with best play the game continues until a repetition
+ends it. A state without legal moves is a stalemate and is also a draw.
+The fifty-move counter is ignored, as discussed in the Introduction.
+
+This forward-sweep builder is deliberately simple, so that it is easy to
+verify; it is used for at most four pieces. Databases of up to six
+pieces (about $2.7\times10^{8}$ states) will be built by a faster
+implementation in C++ that propagates values backwards with an unmove
+generator and per-state counters of unresolved successors. Its results
+must agree with the baseline, state by state, for every class of up to
+four pieces.
 
 \subsection{Verification}
-\todo{Independent check: for random positions, compare the database value
-with a plain depth-limited minimax/alpha-beta search; check consistency
-(a win must have a move to a loss for the opponent, etc.). Use small
-artificial boards only as internal test cases.}
+\label{sec:verification}
+Each database is checked in ways that do not depend on how it was built:
+\begin{enumerate}
+  \item \emph{Consistency} for every state: a win in $n$ has a successor
+        that is a loss in $n-1$ and none that is a shorter loss; a loss
+        in $n$ has only winning successors, the longest being a win in
+        $n-1$; a draw has no losing successor, and has a drawn successor
+        unless it has no legal move.
+  \item \emph{Forward search}: a separate minimax search with memoisation,
+        which does not read the database, decides whether the side to
+        move can force a win (or the opponent can force a win) within
+        $d$ plies. A win in $n$ must be forced within $n$ plies but not
+        within $n-1$, and likewise for losses. This is done for every
+        state with up to three pieces and for a random sample of states
+        with DTW at most 10 in the four-piece classes; sampled draws must
+        have no forced result within 10 plies.
+  \item \emph{Class sizes and colour symmetry}: each class contains
+        exactly $2\binom{36}{b}\binom{36-b}{w}$ states, and the rules are
+        the same for both colours, so the classes $b$v$w$ and $w$v$b$ must
+        agree after swapping colours and the side to move.
+\end{enumerate}
+The tests and the experiment scripts record the random seed, the code
+version (git commit), the run time and the peak memory of every run.
 
 \subsection{Evaluating a Learned Agent (RQ2)}
 \todo{Use the existing MiniZero Surakarta agent if the lab agrees;
@@ -316,30 +418,56 @@ count and by position category (loop capture needed or not).}
 
 % =====================================================================
 \section{Preliminary Results}
+\label{sec:prelim}
 % =====================================================================
 % BAGIAN TERPENTING. Isi HANYA dengan hasil yang benar-benar Anda
 % jalankan. Jika belum ada hasil, tulis jujur apa yang sudah berjalan.
 
-\todo{What has been implemented (repository link) and how it was tested.}
+The move generator, the position index and the baseline database builder
+of Section~5 are implemented in Python with unit tests.
+\todo{Repository link.} The move generator reproduces all reference perft
+counts (run E1-run01). The baseline databases cover every class with at
+most four pieces, 1\,737\,540 states in total (run E2-run01). They were
+built in 82\,s on one thread of an AMD Ryzen~7 9800X3D, with a peak memory
+of about 1\,GB. All three checks of Section~\ref{sec:verification} passed:
+every state is consistent; all 10\,000 sampled states with DTW at most
+10 agree with the forward search in both value and distance, as do all
+states of the classes 1v1 and 2v1 in the unit tests; none of 1\,000
+sampled draws has a forced result within 10 plies; every class has the
+expected size; and the classes $b$v$w$ and $w$v$b$ agree after swapping
+colours. Table~\ref{tab:prelim} summarises the results.
 
 \begin{table}[t]
   \centering
-  \caption{Preliminary endgame database results.
-  \todo{fill in with real numbers only}}
+  \caption{Endgame databases with up to four pieces on the $6\times6$
+  board (run E2-run01). Values are for the side to move. States count
+  both sides to move. Classes $w$v$b$ give the same values as $b$v$w$
+  with colours swapped and are not listed.}
   \label{tab:prelim}
-  \begin{tabular}{@{}lcccc@{}}
+  \begin{tabular}{@{}llrrrr@{}}
     \toprule
-    Material & Positions & Win / Draw / Loss (\%) & Longest win & Time \\
+    Material & To move & States & Win / Draw / Loss (\%) & Longest win & Build \\
     \midrule
-    1 vs 1 & \todo{} & \todo{} & \todo{} & \todo{} \\
-    2 vs 1 & \todo{} & \todo{} & \todo{} & \todo{} \\
-    2 vs 2 & \todo{} & \todo{} & \todo{} & \todo{} \\
+    1v1 & either   & 2\,520    & 67.0 / 26.7 / \phantom{0}6.3 & 3 ply  & 0.1\,s \\
+    2v1 & stronger & 42\,840   & 96.8 / \phantom{0}2.7 / \phantom{0}0.6 & 7 ply & 1.4\,s \\
+        & weaker   &           & \phantom{0}9.8 / 27.8 / 62.4 & 5 ply  & \\
+    3v1 & stronger & 471\,240  & 99.6 / \phantom{0}0.4 / \phantom{0}0.0 & 7 ply & 20.3\,s \\
+        & weaker   &           & \phantom{0}1.3 / \phantom{0}5.7 / 93.1 & 7 ply & \\
+    2v2 & either   & 706\,860  & 68.9 / 22.9 / \phantom{0}8.2 & 13 ply & 36.9\,s \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\todo{Short interpretation: one or two findings that are interesting about
-the game itself.}
+Two observations stand out. First, the side to move has a large
+advantage when material is equal: it wins 67\% of 1v1 states and 69\% of
+2v2 states but loses only 6\% and 8\%, while about a quarter of these
+states are draws. Second, one extra piece is decisive when the stronger
+side moves (2v1: 96.8\% wins), but when the weaker side moves it still
+wins 9.8\% of 2v1 states and draws 27.8\%, and a lone piece to move
+against three still wins 1.3\% of its states.
+The longest forced win grows from 3 plies (1v1) to 13 plies (2v2). The
+databases with up to six pieces (Section~5) will show whether these
+trends continue.
 
 % =====================================================================
 \section{Research Plan and Timeline}

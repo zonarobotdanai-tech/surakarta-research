@@ -1,0 +1,16 @@
+{
+  "run_id": "E1-run01",
+  "date": "2026-12-21T19:58:54",
+  "git_commit": "e963fb1fa49534d4da425dca8374ed431c720664",
+  "git_dirty": false,
+  "python": "3.12.3",
+  "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor",
+  "threads_used": 1,
+  "logical_cpus": 16,
+  "config": {
+    "seed": 2026,
+    "games": 1000
+  },
+  "passed": true,
+  "peak_rss_mb": 13.7
+}

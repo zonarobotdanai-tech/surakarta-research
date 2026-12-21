@@ -1,0 +1,12 @@
+position,depth,expected,got,ok,seconds
+awal,1,16,16,True,0.0
+awal,2,256,256,True,0.0
+awal,3,5382,5382,True,0.006
+awal,4,111122,111122,True,0.114
+awal,5,2572484,2572484,True,2.399
+B,1,6,6,True,0.0
+B,2,44,44,True,0.0
+B,3,247,247,True,0.0
+M,1,25,25,True,0.0
+M,2,603,603,True,0.0
+M,3,14580,14580,True,0.008

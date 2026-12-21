@@ -266,7 +266,8 @@ Tambahkan satu baris setiap kali menjalankan percobaan.
 
 | ID run | Tanggal | Commit | Config / seed | Hasil singkat | Lulus? | Catatan |
 |---|---|---|---|---|---|---|
-| E1-run01 | | | | | | |
+| E1-run01 | 2026-12-21 | e963fb1 | perft posisi awal d1–5, B d1–3, M d1–3; 1000 random games, seed 2026 | semua 11 angka perft cocok; 1000/1000 game selesai capture-all, rata-rata 241 ply | ✅ | `research/results/E1-run01/` |
+| E2-run01 | 2026-12-21 | e963fb1 | ≤ 4 bidak; cek silang 10.000 sampel DTW ≤ 10 + 1.000 SERI, seed 2026; 1 thread | 1.737.540 keadaan; konsistensi 0 gagal; cek silang 0 beda; ukuran kelas cocok; bangun 82 s, puncak memori ±1 GB (3,8 GB termasuk search verifikasi) | ✅ | `research/results/E2-run01/`; DB di `latihan/representasi-1d/db/` (tidak di-commit) |
 
 ---
 
