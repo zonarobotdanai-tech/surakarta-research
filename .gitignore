@@ -27,3 +27,5 @@ latihan/representasi-1d/db/
 engine/build*/
 # Endgame database C++ (dibangun ulang oleh surakarta_retro build)
 engine/db/
+# Sutton & Barto RL book (73 MB, free from the authors): keep local, not in git
+tracker/library/sutton-barto.pdf

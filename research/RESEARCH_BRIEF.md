@@ -136,11 +136,26 @@ Prinsip: **hasil yang tidak bisa diulang tidak boleh masuk paper.** Simpan seed,
 
 ### E7. Environment Surakarta di MiniZero
 - **Tujuan:** menambahkan Surakarta (6×6 dan varian kecil) sebagai environment MiniZero.
+- **Temuan (2026-12-22): MiniZero sudah punya environment Surakarta** (`minizero/environment/surakarta`, ditambahkan 2024-09-20 oleh lab), tetapi **aturan akhirnya berbeda dengan K1**:
+
+  | Situasi | MiniZero (`surakarta.cpp`) | Database K1 |
+  |---|---|---|
+  | `env_surakarta_no_capture_plies` (default 50) ply tanpa tangkapan | Game berakhir, **bidak terbanyak menang** (`eval()`) | Seri |
+  | Tidak ada langkah legal | **Bidak terbanyak menang** | Seri |
+  | Pengulangan posisi | Tidak ada aturan; hanya batas 50 ply | Seri |
+
+  Akibatnya, nilai agen MiniZero default **tidak bisa langsung dibandingkan** dengan K1. Contoh: posisi 5v3 yang seri di DB menjadi menang bagi pihak 5 bidak di MiniZero, cukup dengan bertahan 50 ply.
+- **Keputusan:**
+  1. Untuk agen yang kita latih sendiri, ubah environment agar batas 50 ply dan posisi tanpa langkah legal menjadi **seri**, sama dengan K1. Perubahannya kecil, di `eval()`/`getEvalScore()`.
+  2. Untuk agen yang dilatih dengan aturan asli (misalnya agen Olympiad milik lab), bandingkan **hanya pada posisi yang menurut DB menang atau kalah**, dengan penghitung 50 ply dimulai dari 0.
+     - Alasannya: setiap kemenangan paksa di DB selesai dalam ≤ 35 ply, sebelum batas 50 ply. Pihak yang kalah juga tidak punya jalan ke posisi tanpa langkah, karena itu seri di DB dan berarti lebih baik baginya. Jadi nilainya sama di kedua aturan.
+     - Kesalahan langkah menang → kalah tetap sah. Menang → seri menurut DB bisa saja tetap menang menurut aturan bidak terbanyak, jadi dicatat terpisah.
+  3. Generator langkah MiniZero tetap harus dicocokkan dengan perft E1 (lihat Verifikasi).
 - **Pelajari dulu:** cara environment lain (Othello/Go) diimplementasikan: representasi state, daftar langkah legal, fitur input network, dan kondisi akhir.
 - **Keputusan desain yang harus ditulis:**
   1. **Ruang aksi.** Cara langkah dikodekan sebagai indeks, misalnya (petak asal, petak tujuan) = 36 × 36. Tangkapan dan langkah biasa ke petak yang sama perlu dibedakan atau tidak?
   2. **Fitur input.** Bidak sendiri, bidak lawan, giliran. Opsional: riwayat beberapa langkah. Jangan menambahkan fitur "petak yang bisa ditangkap lewat loop", karena itu justru yang ingin diuji apakah dipelajari sendiri oleh network. Catat keputusan ini di laporan.
-  3. **Aturan seri dan batas panjang game**, konsisten dengan K1.
+  3. **Aturan seri dan batas panjang game**, konsisten dengan K1 (lihat temuan di atas: MiniZero memakai bidak terbanyak menang).
 - **Verifikasi:** perft lewat environment MiniZero harus **identik** dengan E1. Kalau berbeda, environment-nya salah.
 - **Berhasil jika:** perft identik dan permainan acak berjalan sampai selesai tanpa error.
 
@@ -233,6 +248,7 @@ Kategori tambahan untuk kesalahan bertahan:
 | MiniZero sulit dijalankan di Windows | E6 gagal | Pakai WSL2/Docker, atau dual-boot Linux. Kalau tetap buntu, jalankan K3 dengan implementasi AlphaZero sederhana sendiri di 4×4 dan laporkan. |
 | Training 6×6 terlalu lama | Perkiraan dari E8 melebihi waktu yang tersedia | Network lebih kecil, simulasi lebih sedikit, atau fokus K3 pada 4×4/5×5 |
 | Agen hampir sempurna (blunder ≈ 0) | E11: blunder < 0,1% di semua kategori | Pakai network mentah, checkpoint awal, simulasi sedikit, dan posisi DTW panjang; kurva "kapan kesalahan hilang" tetap informatif |
+| Aturan MiniZero ≠ K1 | Agen menilai posisi seri di DB sebagai menang/kalah | Ubah `eval()` agar seri (agen sendiri); untuk agen lab, batasi evaluasi ke posisi menang/kalah di DB (lihat E7) |
 | DB salah | Uji konsistensi gagal | Jangan lanjut ke K3. Bandingkan dengan E2 per kelas untuk mencari bug. |
 | Sampel kategori L terlalu sedikit | E10: posisi L < 2.000 | Gabungkan kelompok DTW, atau perluas ke DB ≤ 7 bidak |
 | Hasil tidak bisa diulang | Angka berubah saat dijalankan ulang | Cek seed, commit, dan config (bagian 1.3) |

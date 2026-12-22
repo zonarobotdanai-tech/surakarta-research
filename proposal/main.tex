@@ -259,6 +259,7 @@ Fanorona solved with endgame databases plus proof-number search
 
 % =====================================================================
 \section{Proposed Method}
+\label{sec:method}
 % =====================================================================
 
 This section describes the method for K1. All four steps below (game
@@ -266,9 +267,24 @@ implementation, position indexing, retrograde analysis and verification)
 are implemented and tested for every class of up to eight pieces;
 Section~\ref{sec:prelim} reports the results. Each step exists twice: a
 simple Python version that serves as the reference, and a fast C++
-version. The C++ move generator is the one that will also serve as the
-Surakarta environment in MiniZero (K2), so that the database and the
-learning agent use exactly the same rules.
+version. The C++ move generator will be checked against, and if needed
+substituted into, the Surakarta environment of MiniZero (K2), so that the
+database and the learning agent use exactly the same rules.
+
+MiniZero already contains a Surakarta environment, but its termination
+rules differ from ours. When fifty plies pass without a capture, or when
+the player to move has no legal move, the game ends and the player with
+more pieces wins; there is no repetition rule. In our databases both
+cases are draws. An agent trained under these rules may therefore
+correctly value as a win a position that the database scores as a draw.
+For agents trained in this study, we will change the environment so
+that both cases are draws, as in the databases. For agents trained under
+the original rules, such as the lab's Olympiad agent, we will compare
+values only on positions that the database marks as won or lost, with
+the fifty-ply counter at zero. Every forced win in the databases ends
+within 35 plies, before the limit, and the losing side cannot reach a
+position without moves, since that would be a draw. These positions
+therefore have the same value under both rule sets.
 
 \subsection{Game Implementation}
 A position is stored as an immutable tuple of 36 cells in row-major order,
@@ -463,7 +479,9 @@ otherwise train one with MiniZero on full Surakarta. Unlike
 \cite{chen2019surakartarl}, evaluate (i) the raw policy and value
 networks and (ii) the agent with search at several simulation budgets,
 on all positions including lost ones, and score both the game-theoretic
-value and the move choice against the database. Report accuracy by piece
+value and the move choice against the database. For an agent trained
+under MiniZero's original termination rules, restrict the comparison to
+positions won or lost in the database (Section~\ref{sec:method}). Report accuracy by piece
 count and by position category (loop capture needed or not).}
 
 % =====================================================================
@@ -474,7 +492,7 @@ count and by position category (loop capture needed or not).}
 % jalankan. Jika belum ada hasil, tulis jujur apa yang sudah berjalan.
 
 The move generator, the position index and the baseline database builder
-of Section~5 are implemented in Python with unit tests.
+of Section~\ref{sec:method} are implemented in Python with unit tests.
 \todo{Repository link.} The move generator reproduces all reference perft
 counts (run E1-run01). The baseline databases cover every class with at
 most four pieces, 1\,737\,540 states in total (run E2-run01). They were
