@@ -1,0 +1,11 @@
+{
+  "positions": 336154,
+  "random_positions": 100000,
+  "game_positions": 236154,
+  "moves_compared": 8910527,
+  "captures_compared": 837683,
+  "mismatches": 0,
+  "examples": [],
+  "perft_raw_passed": true,
+  "seconds": 33.7
+}

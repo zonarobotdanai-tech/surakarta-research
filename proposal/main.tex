@@ -267,24 +267,31 @@ implementation, position indexing, retrograde analysis and verification)
 are implemented and tested for every class of up to eight pieces;
 Section~\ref{sec:prelim} reports the results. Each step exists twice: a
 simple Python version that serves as the reference, and a fast C++
-version. The C++ move generator will be checked against, and if needed
-substituted into, the Surakarta environment of MiniZero (K2), so that the
-database and the learning agent use exactly the same rules.
+version. The C++ move generator has been checked against the Surakarta
+environment of MiniZero (K2), so that the database and the learning
+agent use the same rules.
 
 MiniZero already contains a Surakarta environment, but its termination
 rules differ from ours. When fifty plies pass without a capture, or when
 the player to move has no legal move, the game ends and the player with
-more pieces wins; there is no repetition rule. In our databases both
-cases are draws. An agent trained under these rules may therefore
+more pieces wins; a move that would repeat any earlier position of the
+game is illegal. In our databases the first two cases are draws, and
+repetition is a draw. An agent trained under these rules may therefore
 correctly value as a win a position that the database scores as a draw.
 For agents trained in this study, we will change the environment so
-that both cases are draws, as in the databases. For agents trained under
+that both cases are draws and a repeated position ends the game in a
+draw instead of being illegal, as in the databases. For agents trained under
 the original rules, such as the lab's Olympiad agent, we will compare
 values only on positions that the database marks as won or lost, with
 the fifty-ply counter at zero. Every forced win in the databases ends
-within 35 plies, before the limit, and the losing side cannot reach a
-position without moves, since that would be a draw. These positions
-therefore have the same value under both rule sets.
+within 35 plies, before the limit; the losing side cannot reach a
+position without moves, since that would be a draw; and along an optimal
+line the distance to win falls every ply, so the winning side never
+needs to repeat a position. These positions therefore have the same
+value under both rule sets. Apart from these termination rules, the
+move generator of MiniZero agrees with ours: it reproduces all reference
+perft counts and the exact list of legal moves on 336{,}154 random and
+in-game positions (run E7.1-run01).
 
 \subsection{Game Implementation}
 A position is stored as an immutable tuple of 36 cells in row-major order,

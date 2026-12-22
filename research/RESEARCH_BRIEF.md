@@ -142,15 +142,16 @@ Prinsip: **hasil yang tidak bisa diulang tidak boleh masuk paper.** Simpan seed,
   |---|---|---|
   | `env_surakarta_no_capture_plies` (default 50) ply tanpa tangkapan | Game berakhir, **bidak terbanyak menang** (`eval()`) | Seri |
   | Tidak ada langkah legal | **Bidak terbanyak menang** | Seri |
-  | Pengulangan posisi | Tidak ada aturan; hanya batas 50 ply | Seri |
+  | Langkah yang menghasilkan posisi yang sudah pernah muncul dalam permainan | **Dilarang** (`isCircularAction`, dipakai di self-play dan MCTS; mirip superko di Go) | Pengulangan = seri |
 
   Akibatnya, nilai agen MiniZero default **tidak bisa langsung dibandingkan** dengan K1. Contoh: posisi 5v3 yang seri di DB menjadi menang bagi pihak 5 bidak di MiniZero, cukup dengan bertahan 50 ply.
 - **Keputusan:**
-  1. Untuk agen yang kita latih sendiri, ubah environment agar batas 50 ply dan posisi tanpa langkah legal menjadi **seri**, sama dengan K1. Perubahannya kecil, di `eval()`/`getEvalScore()`.
+  1. Untuk agen yang kita latih sendiri, ubah environment agar batas 50 ply dan posisi tanpa langkah legal menjadi **seri**, dan posisi yang berulang mengakhiri permainan dengan **seri** (bukan langkah terlarang), sama dengan K1. Perubahannya kecil, di `eval()`/`getEvalScore()`, `isTerminal()` dan `isLegalAction()`.
   2. Untuk agen yang dilatih dengan aturan asli (misalnya agen Olympiad milik lab), bandingkan **hanya pada posisi yang menurut DB menang atau kalah**, dengan penghitung 50 ply dimulai dari 0.
      - Alasannya: setiap kemenangan paksa di DB selesai dalam ≤ 35 ply, sebelum batas 50 ply. Pihak yang kalah juga tidak punya jalan ke posisi tanpa langkah, karena itu seri di DB dan berarti lebih baik baginya. Jadi nilainya sama di kedua aturan.
      - Kesalahan langkah menang → kalah tetap sah. Menang → seri menurut DB bisa saja tetap menang menurut aturan bidak terbanyak, jadi dicatat terpisah.
-  3. Generator langkah MiniZero tetap harus dicocokkan dengan perft E1 (lihat Verifikasi).
+  3. Generator langkah MiniZero tetap harus dicocokkan dengan perft E1 (lihat Verifikasi). ✅ **Sudah: E7.1-run01** (aturan gerak/tangkap identik).
+  - Larangan mengulang posisi tidak mengubah nilai posisi menang/kalah di DB: di jalur optimal DTW turun setiap ply, jadi pihak menang tidak pernah mengulang posisi; larangan bagi pihak kalah hanya mempersempit pilihannya. Untuk posisi seri di DB, larangan ini bisa membuat satu pihak kehabisan langkah lalu diputus dengan bidak terbanyak, jadi tetap dikecualikan untuk agen beraturan asli.
 - **Pelajari dulu:** cara environment lain (Othello/Go) diimplementasikan: representasi state, daftar langkah legal, fitur input network, dan kondisi akhir.
 - **Keputusan desain yang harus ditulis:**
   1. **Ruang aksi.** Cara langkah dikodekan sebagai indeks, misalnya (petak asal, petak tujuan) = 36 × 36. Tangkapan dan langkah biasa ke petak yang sama perlu dibedakan atau tidak?
@@ -291,6 +292,7 @@ Tambahkan satu baris setiap kali menjalankan percobaan.
 | E3.3-run01 | 2026-12-21 | f5fa73c | C++20 g++ 13.3 Release, OpenMP 16 thread; un-move + benih tangkapan, reduksi 8 simetri; cek silang 2.000 menang/kalah (DTW ≤ 9) + 300 SERI, seed 2026 | DB ≤ 6 bidak: 33.260.236 keadaan wakil (= 265.883.268 keadaan), build 148 s, puncak 884 MB; ≤ 4 bidak identik dengan E2 (0 beda dari 1.737.540, label + DTW); konsistensi 0 gagal dari 33.260.236; cek silang search maju 0 beda; statistik ≤ 4 bidak = E2; DTW terpanjang 3v3 = 23 ply, 2v4 = 21 ply | ✅ | `research/results/E3.3-run01/` |
 | E3.4-run01 | 2026-12-21 | df033ca | C++20 g++ 13.3 Release, OpenMP 16 thread; sama dengan E3.3, max 7 bidak; cek silang 2.000 menang/kalah (DTW ≤ 9) + 300 SERI, seed 2026 | DB ≤ 7 bidak: 296.265.556 keadaan wakil (≈ 2,37 × 10⁹ keadaan), build 837 s, puncak 5,0 GB, file 848 MB; ≤ 4 bidak identik dengan E2 (0 beda dari 1.737.540); konsistensi 0 gagal dari 296.265.556; cek silang 0 beda; statistik = E2 (12 baris) dan = E3.3 (30 baris); DTW terpanjang 3v4/4v3 = 29 ply; 1v6/6v1: pihak 6 bidak yang jalan menang 100 %; total 28,5 menit | ✅ | `research/results/E3.4-run01/` |
 | E3.5-run01 | 2026-12-21 | d018518 | C++20 g++ 13.3 Release, OpenMP 16 thread; resume dari DB E3.4 (≤ 7) + 1v7, 2v6 dari run pertama yang dihentikan (0cdff32, memori 16,7 GB); pendahulu per potongan; cek silang 2.000 + 300, seed 2026 | DB ≤ 8 bidak: 2.217.991.012 keadaan wakil (= 17.741.751.348 keadaan), build kelas 8 bidak 9.716 s (4v4: 4.017 s), puncak build 6,9 GB, puncak semua tahap 13,6 GB, file 11 GB; ≤ 4 bidak identik dengan E2; konsistensi 0 gagal dari 2.217.991.012; cek silang 0 beda; statistik = E2, E3.3, E3.4; DTW terpanjang 4v4 = 35 ply; total 3 j 37 m | ✅ | `research/results/E3.5-run01/` |
+| E7.1-run01 | 2026-12-22 | ed322e7 | MiniZero `06bcbef` (surakarta.cpp apa adanya, dikompilasi di host g++ 13.3 -O2, stub boost iostreams); 100.000 posisi acak + 1.000 permainan acak, seed 2026 | Perft acuan E1 identik (awal d1–d5 s.d. 2.572.484, B d1–3, M d1–3); daftar langkah identik dengan surakarta_movegen_dump: 0 beda dari 336.154 posisi (8.910.527 langkah, 837.683 tangkapan). Catatan: larangan mengulang posisi MiniZero membuang 256 simpul di awal d4 dan 9.222 di d5; 34 s, puncak 375 MB | ✅ | `research/results/E7.1-run01/` |
 
 ---
 

@@ -1,0 +1,16 @@
+[15:41:24] Langkah 1/3: kompilasi MiniZero Surakarta (commit 06bcbef)
+[15:41:28] Langkah 2/3: perft posisi acuan E1
+[15:41:28]   awal d=1: acuan 16  MiniZero mentah 16 OK  | dengan larangan ulang 16
+[15:41:28]   awal d=2: acuan 256  MiniZero mentah 256 OK  | dengan larangan ulang 256
+[15:41:28]   awal d=3: acuan 5,382  MiniZero mentah 5,382 OK  | dengan larangan ulang 5,382
+[15:41:28]   awal d=4: acuan 111,122  MiniZero mentah 111,122 OK  | dengan larangan ulang 110,866
+[15:41:35]   awal d=5: acuan 2,572,484  MiniZero mentah 2,572,484 OK  | dengan larangan ulang 2,563,262
+[15:41:35]   B d=1: acuan 6  MiniZero mentah 6 OK  | dengan larangan ulang 6
+[15:41:35]   B d=2: acuan 44  MiniZero mentah 44 OK  | dengan larangan ulang 44
+[15:41:35]   B d=3: acuan 247  MiniZero mentah 247 OK  | dengan larangan ulang 247
+[15:41:35]   M d=1: acuan 25  MiniZero mentah 25 OK  | dengan larangan ulang 25
+[15:41:35]   M d=2: acuan 603  MiniZero mentah 603 OK  | dengan larangan ulang 603
+[15:41:35]   M d=3: acuan 14,580  MiniZero mentah 14,580 OK  | dengan larangan ulang 14,580
+[15:41:35] Langkah 3/3: daftar langkah, 100,000 posisi acak + 1,000 permainan acak
+[15:41:58]   336,154 posisi, 8,910,527 langkah (837,683 tangkapan): 0 beda
+[15:41:58] E7.1-run01 LULUS -> /home/pclab212/project/MIni-Research/Rise_Project/surakarta-research/research/results/E7.1-run01

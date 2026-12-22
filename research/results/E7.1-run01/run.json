@@ -1,0 +1,28 @@
+{
+  "run_id": "E7.1-run01",
+  "date": "2026-12-22T15:41:24",
+  "git_commit": "ed322e7071d23d698042b3c1a956dcf6e069732d",
+  "git_dirty": true,
+  "python": "3.12.3",
+  "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor",
+  "threads_used": 1,
+  "logical_cpus": 16,
+  "config": {
+    "minizero": "/home/pclab212/project/MIni-Research/Rise_Project/minizero",
+    "run_id": "E7.1-run01",
+    "seed": 2026,
+    "random": 100000,
+    "games": 1000
+  },
+  "minizero_commit": "06bcbef9e85936e47e2d2df3efa172cae2d2b4fd",
+  "minizero_dirty": false,
+  "passed": true,
+  "total_seconds": 33.7,
+  "notes": [
+    "Boost iostreams diganti stub (engine/third_party_shim) karena tidak terpasang di host; fungsi gzip MiniZero tidak dipakai di sini dan stub menghentikan program jika dipanggil.",
+    "Pembanding: aturan gerak/tangkap saja. Aturan akhir MiniZero (bidak terbanyak menang) dan larangan mengulang posisi dicatat terpisah, tidak dihitung sebagai beda.",
+    "git_dirty=true hanya karena folder hasil yang belum di-commit (research/results/E6-run01 sedang menulis log unduhan, dan E7.1-run01 sendiri); kode alat sudah di-commit di ed322e7."
+  ],
+  "wall_clock": "0:33.74",
+  "peak_rss_mb": 375
+}

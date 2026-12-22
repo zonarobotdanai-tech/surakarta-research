@@ -1,0 +1,12 @@
+position,depth,expected,minizero_raw,raw_ok,minizero_no_repeat,removed_by_repeat_rule,seconds
+awal,1,16,16,True,16,0,0.0
+awal,2,256,256,True,256,0,0.0
+awal,3,5382,5382,True,5382,0,0.02
+awal,4,111122,111122,True,110866,256,0.32
+awal,5,2572484,2572484,True,2563262,9222,6.65
+B,1,6,6,True,6,0,0.0
+B,2,44,44,True,44,0,0.0
+B,3,247,247,True,247,0,0.0
+M,1,25,25,True,25,0,0.0
+M,2,603,603,True,603,0,0.0
+M,3,14580,14580,True,14580,0,0.02
