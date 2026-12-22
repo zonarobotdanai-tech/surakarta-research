@@ -227,3 +227,61 @@ UJI DIRI
 4. Q agen adalah rata-rata simulasi dari permainan agen sendiri yang belum sempurna, sedangkan Q\* dari permainan sempurna.
 5. Q = (1 + 0 + 1 + 1) / 4 = **0,75**.
 6. Lawan, di ply ke-4 (ply 1 dan 3 milik Anda, ply 2 dan 4 milik lawan).
+
+---
+
+# Tambahan (22 Des 2026): V vs Q vs π, jangan tertukar
+
+**V tidak menyangkut langkah tertentu.** V menilai posisinya saja, sebelum memilih langkah.
+
+| Simbol | Pertanyaan | Masukan |
+|---|---|---|
+| **V(s)** | "**Posisi ini** seberapa bagus untuk saya?" | Posisi saja |
+| **Q(s, a)** | "Kalau saya **mainkan langkah a** di sini, seberapa bagus hasilnya?" | Posisi dan langkah |
+| **π(a\|s)** | "Seberapa **sering** saya memilih langkah a?" (peluang) | Posisi dan langkah |
+
+"Seberapa besar saya ambil action ini" adalah **π**, bukan V.
+
+Contoh:
+
+| Langkah | π(a\|s) | Q(s,a) |
+|---|---|---|
+| a₁ | 0,5 | +0,4 |
+| a₂ | 0,3 | +0,8 |
+| a₃ | 0,2 | −0,6 |
+
+```
+V(s) = 0,5·(0,4) + 0,3·(0,8) + 0,2·(−0,6) = 0,20 + 0,24 − 0,12 = 0,32
+```
+
+**Analogi persimpangan jalan:**
+- **V** = seberapa bagus posisi saya **di persimpangan ini** (sebelum memilih jalan);
+- **Q** = seberapa bagus kalau saya ambil **jalan kiri**;
+- **π** = seberapa **sering** saya memilih jalan kiri.
+
+**V besar vs v kecil:** V(s) = nilai secara teori; V\* = nilai pasti dengan permainan sempurna (database); **v** = tebakan value head untuk V(s).
+
+## ✍️ Untuk ditulis di buku (tambahan)
+
+```
+═══════════════════════════════════════════════
+ V vs Q vs π
+═══════════════════════════════════════════════
+  V(s)    = nilai POSISI        (belum pilih langkah)
+  Q(s,a)  = nilai LANGKAH a dari posisi s
+  π(a|s)  = PELUANG memilih langkah a
+  V(s) = Σ π(a|s) · Q(s,a)
+
+  Persimpangan: V = posisi saya di simpang
+                Q = nilai jalan kiri
+                π = seberapa sering pilih kiri
+
+  V  = teori | V* = pasti (DB) | v = tebakan network
+───────────────────────────────────────────────
+UJI DIRI
+  7. π = (0,5; 0,5), Q = (+0,8; 0) → V = ?
+  8. "Seberapa sering saya pilih a" itu V, Q, atau π?
+═══════════════════════════════════════════════
+```
+
+**Jawaban:** 7. V = 0,4 + 0 = **0,4**. 8. **π**.
