@@ -113,3 +113,117 @@ UJI DIRI
 1. "Pi theta dari a, diberikan s" dan "Q dari s, a".
 2. π adalah peluang bersyarat (peluang a *diberikan* s). Q adalah fungsi nilai dengan dua masukan, bukan peluang.
 3. V = 0,5·(+1) + 0,5·(−1) = **0**.
+
+---
+
+# Tambahan (22 Des 2026): rentang Q, Q vs Q*, dan DTW
+
+## Rentang nilai Q
+Di riset Anda, **Q(s,a) selalu antara −1 dan +1**, karena:
+- reward hanya ada di akhir permainan: menang **+1**, seri **0**, kalah **−1**;
+- γ = 1 (tanpa diskon);
+- rata-rata dari angka antara −1 dan +1 pasti juga antara −1 dan +1.
+
+Ini **bukan** aturan umum RL. Rentang Q mengikuti besar reward:
+- **Atari:** skor bisa ratusan, jadi Q juga ratusan. MuZero/MiniZero untuk Atari menormalkan Q ke [0, 1] sebelum dipakai di PUCT.
+- **Board game (AlphaZero):** Q ∈ [−1, +1].
+
+Q dihitung dari sudut pandang **pemain yang jalan di s**. Bagi lawan, tandanya terbalik (prinsip negamax).
+
+## Q* (nilai sebenarnya) vs Q (tebakan agen)
+
+| | **Q\*(s,a): nilai sebenarnya** | **Q(s,a): tebakan agen** |
+|---|---|---|
+| Sumber | Database (permainan sempurna) | Rata-rata simulasi MCTS dan value head v |
+| Nilai | **Hanya −1, 0, atau +1** | **Berapa saja di antara −1 dan +1** |
+| Pada ≤8 bidak | Diketahui pasti | Tetap tebakan, karena agen tidak membaca database |
+
+Cara mengambil Q\* dari database:
+
+```
+Q*(s,a) = − V*(s')     (s' = posisi setelah langkah a; tanda dibalik karena giliran berganti)
+```
+
+Contoh perbandingan (inti K3):
+
+| Posisi | Q\* (DB) | Q agen | Penilaian |
+|---|---|---|---|
+| P1 | +1 | +0,92 | ✅ benar dan yakin |
+| P2 | 0 | +0,15 | ✅ hampir benar |
+| P3 | −1 | **+0,60** | ❌ salah besar: yakin unggul padahal kalah |
+
+Catatan: untuk **diagnosis (K3)**, agen **tidak boleh** membaca database. Memberi agen akses database, seperti tablebase di engine catur, adalah ide untuk **RQ4** (memperbaiki agen).
+
+## Apakah Q merata-rata?
+Q(s,a) mengukur seberapa bagus memilih a di s, **diukur dari hasil akhir permainan**, bukan dari keadaan saat itu saja. Langkah-langkah sesudahnya bisa berbeda-beda, jadi Q adalah **rata-rata (expected value)** hasil akhir.
+
+| Jenis Q | Merata-rata? | Kenapa |
+|---|---|---|
+| Q di MCTS agen | **Ya** | Rata-rata hasil semua simulasi lewat (s,a). Contoh: +1, +1, 0, −1 → Q = 0,25 |
+| Q dari policy acak π | **Ya** | Langkah sesudahnya acak |
+| Q\* dari database | **Tidak perlu** | Tanpa dadu dan dengan permainan sempurna, masa depannya hanya satu jalur pasti |
+
+Analogi: **Q agen** = survei ke 100 orang; **Q\*** = peta yang sempurna.
+
+## DTW (Distance To Win)
+**DTW = berapa ply sampai permainan selesai jika kedua pihak bermain sempurna.**
+- **1 ply = 1 giliran satu pemain.** Satu langkah Anda + satu langkah lawan = 2 ply.
+- Pihak yang menang memilih jalan **tercepat**. Pihak yang kalah bertahan **selama mungkin**.
+- Di database Anda, DTW termasuk tangkapan terakhir.
+
+Contoh "MENANG dalam 3 ply":
+1. Ply 1: Anda melangkah (memasang ancaman).
+2. Ply 2: lawan melangkah, tapi tidak bisa lolos.
+3. Ply 3: Anda menangkap bidak terakhir lawan.
+
+Untuk pihak yang kalah dibaca "KALAH dalam n ply".
+
+| Kelas | DTW terpanjang |
+|---|---|
+| 1v1 | 3 ply |
+| 2v2 | 13 ply |
+| 4v4 | **35 ply** (sekitar 18 langkah Anda yang semuanya harus tepat) |
+
+Q\* hanya bilang **menang/seri/kalah**. DTW menambah **seberapa sulit**. Pertanyaan riset: **apakah agen makin sering salah ketika DTW makin besar?**
+
+## ✍️ Untuk ditulis di buku (tambahan)
+
+```
+═══════════════════════════════════════════════
+ Q LANJUTAN + DTW
+═══════════════════════════════════════════════
+RENTANG Q
+  Riset (board game): Q ∈ [−1, +1]
+    karena reward hanya di akhir (+1/0/−1), γ = 1
+  Umum (Atari): Q bisa ratusan → perlu normalisasi
+
+Q* vs Q
+  Q*(s,a) = nilai sebenarnya (DB)  → hanya −1/0/+1
+  Q(s,a)  = tebakan agen (MCTS)    → −1 … +1 (kontinu)
+  Q*(s,a) = − V*(s')
+(!) K3: bandingkan Q agen dengan Q*
+    contoh salah: Q* = −1, agen = +0,60
+
+APAKAH Q MERATA-RATA?
+  Q agen  → YA  (rata-rata simulasi)
+  Q*      → tidak perlu (1 jalur pasti)
+
+DTW = Distance To Win
+  = jumlah PLY sampai selesai, permainan sempurna
+  1 ply = 1 giliran satu pemain
+  pemenang: jalan tercepat; yang kalah: bertahan lama
+  1v1: 3 ply | 2v2: 13 ply | 4v4: 35 ply
+(!) Hipotesis: kesalahan agen naik bersama DTW
+───────────────────────────────────────────────
+UJI DIRI
+  4. Kenapa Q agen bisa 0,37 padahal Q* hanya −1/0/+1?
+  5. Simulasi lewat (s,a): +1, 0, +1, +1 → Q = ?
+  6. "KALAH dalam 4 ply": siapa yang menangkap
+     bidak terakhir, dan di ply ke berapa?
+═══════════════════════════════════════════════
+```
+
+**Jawaban uji diri (tambahan):**
+4. Q agen adalah rata-rata simulasi dari permainan agen sendiri yang belum sempurna, sedangkan Q\* dari permainan sempurna.
+5. Q = (1 + 0 + 1 + 1) / 4 = **0,75**.
+6. Lawan, di ply ke-4 (ply 1 dan 3 milik Anda, ply 2 dan 4 milik lawan).

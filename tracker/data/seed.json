@@ -3243,6 +3243,7 @@
             "items": [
               {
                 "id": "rlF1",
+                "note": "rlF1",
                 "text": "AlphaGo Zero / AlphaZero: network dua kepala, PUCT, loss (z − v)² − πᵀ log p",
                 "why": "Inilah agen yang Anda diagnosis.",
                 "read": [
