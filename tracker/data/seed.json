@@ -3016,7 +3016,8 @@
                   ]
                 ],
                 "practice": "Untuk Surakarta: apa state, action, reward, γ? Kenapa posisi saja bukan state Markov di MiniZero?",
-                "must": true
+                "must": true,
+                "note": "rlC3"
               },
               {
                 "id": "rlC4",
