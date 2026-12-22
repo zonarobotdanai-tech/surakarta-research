@@ -495,7 +495,8 @@
         "How do AlphaZero and MuZero differ in the way they plan?",
         "Which games were used, and why these games?",
         "Which result surprised you the most?"
-      ]
+      ],
+      "note": "res-wu-minizero"
     },
     {
       "id": "wu-gsoft",
@@ -1108,7 +1109,8 @@
       "guide": [
         "What are the four steps of MCTS?",
         "What is the rollout policy, and what replaces it in AlphaZero?"
-      ]
+      ],
+      "note": "res-sutton-barto"
     },
     {
       "id": "silver-alphazero",
@@ -2856,7 +2858,8 @@
                   ]
                 ],
                 "practice": "Hitung E[hasil] jika menang 70%, seri 20%, kalah 10% dengan +1/0/−1. (Jawab: 0,6.)",
-                "must": true
+                "must": true,
+                "note": "rlA1"
               },
               {
                 "id": "rlA2",

@@ -35,7 +35,7 @@ const KIND = { paper: 'Paper', book: 'Book', web: 'Web page', code: 'Code', vide
 const TITLES = {
   today: 'Today', plan: 'Plan & To-Do', library: 'Library', reader: 'Reader', log: 'Learning Log',
   check: 'Weekly Check', vocab: 'Vocabulary', title: 'Research Title', research: 'Research',
-  rl: 'RL Roadmap',
+  rl: 'RL Roadmap', note: 'Catatan materi',
 };
 const LOGF = [
   ['learned', 'What did I learn today?', 'Explain it in your own words, as if to a friend.'],
@@ -130,6 +130,7 @@ function route() {
   const parts = location.hash.replace(/^#\/?/, '').split('/');
   S.view = TITLES[parts[0]] ? parts[0] : 'today';
   if (S.view === 'reader' && parts[1]) S.readerId = decodeURIComponent(parts[1]);
+  if (S.view === 'note') S.noteId = decodeURIComponent(parts[1] || '');
   render();
 }
 
@@ -145,6 +146,7 @@ function render() {
     const y = $('#view').scrollTop;
     $('#view').innerHTML = `<div class="wrap">${VIEWS[S.view]()}</div>`;
     $('#view').scrollTop = y;
+    if (S.view === 'note') loadNote();
   }
   hideSelBtn();
 }
@@ -333,8 +335,9 @@ function resCard(r) {
       <button class="btn" data-act="ext" data-url="${esc(r.url)}">Source ↗</button>
       <select data-act="res-status" data-res="${r.id}">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${d.status === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
     </div>
+    ${r.note ? `<div style="margin-top:8px">${noteLink(r.note)}</div>` : ''}
     <details data-open="res-${r.id}" ${S.open.has('res-' + r.id) ? 'open' : ''}>
-      <summary class="small" style="cursor:pointer;color:var(--accent)">My notes${d.notes ? ' ●' : ''}${r.guide && r.guide.length ? ' &amp; reading guide' : ''}</summary>
+      <summary class="small" style="cursor:pointer;color:var(--accent)">✍️ My notes${d.notes ? ' ●' : ''}${r.guide && r.guide.length ? ' &amp; reading guide' : ''}</summary>
       ${r.guide && r.guide.length ? `<ol class="guide small" style="margin-top:8px">${r.guide.map(g => `<li>${esc(g)}</li>`).join('')}</ol>` : ''}
       <textarea data-act="res-notes" data-res="${r.id}" placeholder="Summary in your own words, open questions…" style="margin-top:8px">${esc(d.notes)}</textarea>
     </details>
@@ -373,7 +376,8 @@ function renderReader() {
   $('#readerSide').innerHTML = `
     <div class="small muted" style="margin-bottom:12px">${esc(r.authors)} · ${esc(r.venue)} ${r.year || ''}</div>
     ${r.guide && r.guide.length ? `<h3>Reading guide</h3><ol class="guide small">${r.guide.map(g => `<li>${esc(g)}</li>`).join('')}</ol>` : ''}
-    <h3>My notes</h3>
+    ${r.note ? `<div style="margin-bottom:10px">${noteLink(r.note)}</div>` : ''}
+    <h3>✍️ My notes</h3>
     <textarea data-act="res-notes" data-res="${r.id}" placeholder="Answer the guide questions in your own words…">${esc(d.notes)}</textarea>
     <h3 style="margin-top:16px">Words saved from this paper (${words.length})</h3>
     ${words.length ? words.map(v => `<div class="small" style="margin:4px 0"><b>${esc(trunc(v.term, 60))}</b> — ${esc(trunc(v.translation, 80))}</div>`).join('') : '<div class="small muted">Select a word, press Space, then “Save to vocabulary”.</div>'}`;
@@ -547,6 +551,67 @@ VIEWS.research = () => {
     </details>` : ''}
     ${phases}`;
 };
+/* ---------- catatan materi (ditulis Claude, terpisah dari catatan sendiri) ---------- */
+function noteLink(id) {
+  return id ? `<a class="note-link" href="#/note/${encodeURIComponent(id)}">📘 Catatan materi</a>` : '';
+}
+function mdInline(t) {
+  return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>');
+}
+function mdToHTML(md) {
+  const L = md.replace(/\r/g, '').split('\n'), out = [];
+  let i = 0;
+  while (i < L.length) {
+    const l = L[i];
+    if (l.startsWith('```')) {
+      const buf = []; i++;
+      while (i < L.length && !L[i].startsWith('```')) buf.push(L[i++]);
+      i++; out.push(`<pre class="note-pre">${esc(buf.join('\n'))}</pre>`); continue;
+    }
+    const h = l.match(/^(#{1,3})\s+(.*)$/);
+    if (h) { const n = h[1].length; out.push(`<h${n}>${mdInline(h[2])}</h${n}>`); i++; continue; }
+    if (l.startsWith('|')) {
+      const rows = [];
+      while (i < L.length && L[i].startsWith('|')) rows.push(L[i++]);
+      const cells = r => r.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+      const body = rows.filter(r => !/^\|[\s:|-]+\|$/.test(r));
+      out.push(`<table class="note-table">${body.map((r, k) => `<tr>${cells(r).map(c => k ? `<td>${mdInline(c)}</td>` : `<th>${mdInline(c)}</th>`).join('')}</tr>`).join('')}</table>`);
+      continue;
+    }
+    if (/^\s*(-|\d+\.)\s/.test(l)) {
+      const ordered = /^\s*\d+\.\s/.test(l), items = [];
+      while (i < L.length && /^\s*(-|\d+\.)\s/.test(L[i])) {
+        let t = L[i++].replace(/^\s*(-|\d+\.)\s/, '');
+        while (i < L.length && /^\s{2,}\S/.test(L[i]) && !/^\s*(-|\d+\.)\s/.test(L[i])) t += '\n' + L[i++].trim();
+        items.push(`<li>${mdInline(t).replace(/\n/g, '<br>')}</li>`);
+      }
+      out.push(ordered ? `<ol>${items.join('')}</ol>` : `<ul>${items.join('')}</ul>`);
+      continue;
+    }
+    if (!l.trim()) { i++; continue; }
+    const buf = [];
+    while (i < L.length && L[i].trim() && !/^(#{1,3}\s|```|\||\s*(-|\d+\.)\s)/.test(L[i])) buf.push(L[i++]);
+    out.push(`<p>${buf.map(mdInline).join('<br>')}</p>`);
+  }
+  return out.join('\n');
+}
+VIEWS.note = () => `<div class="row" style="display:flex;gap:8px;margin-bottom:14px">
+    <button class="btn" onclick="history.back()">← Kembali</button>
+    <span class="small muted" style="align-self:center">Catatan materi (penjelasan dari Claude) · tulis ringkasan versi Anda sendiri di <b>✍️ Catatan saya</b></span>
+  </div><article class="card note-body" id="noteBody"><div class="empty">Memuat…</div></article>`;
+async function loadNote() {
+  const id = S.noteId, box = $('#noteBody');
+  if (!box) return;
+  let md;
+  try {
+    const r = await fetch(`/web/notes/${encodeURIComponent(id)}.md`, { cache: 'no-store' });
+    md = r.ok ? await r.text() : null;
+  } catch (e) { md = null; }
+  if (S.view !== 'note' || S.noteId !== id) return;
+  box.innerHTML = md ? mdToHTML(md) : `<div class="empty">Catatan “${esc(id)}” belum ada.</div>`;
+}
+
 /* ---------- RL roadmap ---------- */
 function rlItems(ph) { return ph.groups.flatMap(g => g.items); }
 function rlItemHTML(it) {
@@ -561,8 +626,9 @@ function rlItemHTML(it) {
       ${(it.videos || []).map(([t, u]) => `<div class="small" style="margin-top:3px">▶️ <a href="#" data-act="ext" data-url="${esc(u)}">${esc(t)}</a></div>`).join('')}
       ${it.practice ? `<div class="small" style="margin-top:3px">✍️ <span class="muted">Latihan:</span> ${esc(it.practice)}</div>` : ''}
       ${res.length ? `<div style="margin-top:6px">${res.map(resChip).join('')}</div>` : ''}
+      ${it.note ? `<div style="margin-top:6px">${noteLink(it.note)}</div>` : ''}
       <details data-open="rl-${esc(it.id)}" ${S.open.has('rl-' + it.id) ? 'open' : ''}>
-        <summary>Notes${note ? ' ●' : ''}</summary>
+        <summary>✍️ Catatan saya${note ? ' ●' : ''}</summary>
         <textarea data-act="rl-notes" placeholder="Rumus dengan kata-kata sendiri, jawaban latihan, pertanyaan…">${esc(note)}</textarea>
       </details>
     </div>

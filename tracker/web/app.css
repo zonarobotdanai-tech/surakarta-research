@@ -318,3 +318,20 @@ table.vt { width: 100%; border-collapse: collapse; background: var(--panel); bor
 
   #tPop { left: 12px !important; right: 12px; width: auto; max-height: 60vh; }
 }
+
+/* catatan materi */
+.note-link { display: inline-block; font-size: 12.5px; padding: 4px 10px; border-radius: 999px;
+  background: #eef4ff; color: var(--accent); text-decoration: none; border: 1px solid #d6e3ff; }
+.note-link:hover { background: #e0ebff; }
+.note-body { line-height: 1.6; max-width: 900px; }
+.note-body h1 { font-size: 1.5em; margin: 0 0 10px; }
+.note-body h2 { font-size: 1.15em; margin: 22px 0 8px; padding-top: 10px; border-top: 1px solid #eee; }
+.note-body h3 { font-size: 1em; margin: 16px 0 6px; }
+.note-body ul, .note-body ol { padding-left: 22px; margin: 6px 0; }
+.note-body li { margin: 3px 0; }
+.note-body code { background: #f3f4f7; padding: 1px 5px; border-radius: 4px; font-size: .92em; }
+.note-pre { background: #fbfaf5; border: 1px solid #e6e1cc; border-radius: 8px; padding: 14px 16px;
+  font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-x: auto; white-space: pre; }
+.note-table { border-collapse: collapse; margin: 8px 0; font-size: .95em; }
+.note-table th, .note-table td { border: 1px solid #e3e5ea; padding: 6px 10px; text-align: left; vertical-align: top; }
+.note-table th { background: #f6f7f9; }
