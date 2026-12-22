@@ -2863,6 +2863,7 @@
               },
               {
                 "id": "rlA2",
+                "note": "rlA2",
                 "text": "Turunan dan gradien",
                 "why": "Training network = menuruni gradien loss.",
                 "read": [],
@@ -3103,6 +3104,7 @@
             "items": [
               {
                 "id": "rlD1",
+                "note": "rlD1",
                 "text": "Neural network, gradient descent, backpropagation",
                 "why": "Policy head dan value head adalah neural network.",
                 "read": [],
