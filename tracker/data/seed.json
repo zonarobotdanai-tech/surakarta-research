@@ -2827,5 +2827,574 @@
         ]
       ]
     }
+  },
+  "rl": {
+    "title": "Roadmap Belajar Reinforcement Learning",
+    "intro": "Dari dasar sampai akhir proyek: setiap fase mengarah ke riset (database = nilai optimal V*, MiniZero = AlphaZero, K3 = diagnosis). Cara belajar tiap item: baca → tulis rumusnya dengan kata sendiri → kerjakan contoh kecil di kertas → jelaskan lisan tanpa catatan. Centang hanya jika sudah bisa menjelaskan. ⭐ = wajib sebelum email ke Prof. Ti-Rong Wu (7 Jan 2027).",
+    "phases": [
+      {
+        "id": "rlA",
+        "name": "Fase A — Matematika dasar",
+        "when": "22 Des → 28 Des 2026",
+        "goal": "Bahasa matematika yang dipakai semua rumus RL: peluang, nilai harapan, turunan, gradien, vektor.",
+        "groups": [
+          {
+            "name": "",
+            "items": [
+              {
+                "id": "rlA1",
+                "text": "Peluang dan nilai harapan E[X]",
+                "why": "V(s) adalah nilai harapan hasil permainan; π(a|s) adalah peluang memilih langkah.",
+                "read": [
+                  "Khan Academy: probability & expected value (bagian dasar)"
+                ],
+                "res": [],
+                "videos": [
+                  [
+                    "Expected Value: E(X) — Khan Academy",
+                    "https://www.youtube.com/watch?v=j__Kredt7vY"
+                  ]
+                ],
+                "practice": "Hitung E[hasil] jika menang 70%, seri 20%, kalah 10% dengan +1/0/−1. (Jawab: 0,6.)",
+                "must": true
+              },
+              {
+                "id": "rlA2",
+                "text": "Turunan dan gradien",
+                "why": "Training network = menuruni gradien loss.",
+                "read": [],
+                "res": [],
+                "videos": [
+                  [
+                    "The essence of calculus — 3Blue1Brown",
+                    "https://www.youtube.com/watch?v=WUvTyaaNkzM"
+                  ],
+                  [
+                    "The paradox of the derivative — 3Blue1Brown",
+                    "https://www.youtube.com/watch?v=9vKqVkMQHKk"
+                  ]
+                ],
+                "practice": "Turunkan f(v) = (z − v)² terhadap v. Apa artinya jika v > z?",
+                "must": false
+              },
+              {
+                "id": "rlA3",
+                "text": "Vektor dan notasi πᵀ log p",
+                "why": "Loss policy AlphaZero memakai perkalian vektor.",
+                "read": [],
+                "res": [],
+                "videos": [
+                  [
+                    "Vectors — Essence of linear algebra ch. 1 — 3Blue1Brown",
+                    "https://www.youtube.com/watch?v=fNk_zzaMoSs"
+                  ]
+                ],
+                "practice": "Hitung −πᵀ log p untuk π = (1, 0), p = (0,8; 0,2), lalu untuk p = (0,2; 0,8). Mana yang lebih kecil?",
+                "must": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rlB",
+        "name": "Fase B — Pencarian permainan (jembatan ke database Anda)",
+        "when": "26 Des → 30 Des 2026",
+        "goal": "Minimax, negamax, alpha-beta, dan kenapa retrograde analysis = persamaan Bellman untuk permainan.",
+        "groups": [
+          {
+            "name": "",
+            "items": [
+              {
+                "id": "rlB1",
+                "text": "Minimax, negamax, alpha-beta",
+                "why": "Dasar semua program permainan (SIA, Athénan); nilai zero-sum V(s) = max −V(s′).",
+                "read": [
+                  "AIMA bab Adversarial Search and Games"
+                ],
+                "res": [
+                  "aima"
+                ],
+                "videos": [
+                  [
+                    "Algorithms Explained – minimax and alpha-beta pruning — Sebastian Lague",
+                    "https://www.youtube.com/watch?v=l-hh51ncgDI"
+                  ]
+                ],
+                "practice": "Kerjakan minimax + alpha-beta pada pohon 3 lapis di kertas.",
+                "must": true
+              },
+              {
+                "id": "rlB2",
+                "text": "Retrograde analysis = Bellman/value iteration mundur",
+                "why": "Database Anda = V* yang dihitung lapis demi lapis (WIN-n / LOSS-n).",
+                "read": [
+                  "Sutton & Barto (S&B) 4.4 (value iteration)",
+                  "Proposal Section 4: Retrograde Analysis"
+                ],
+                "res": [
+                  "sutton-barto",
+                  "wu-beal-retro"
+                ],
+                "videos": [
+                  [
+                    "RL Course by David Silver – Lecture 10: Classic Games",
+                    "https://www.youtube.com/watch?v=kZ_AUmFcZtk"
+                  ]
+                ],
+                "practice": "Tulis aturan WIN-n/LOSS-n dalam bentuk V*(s) = max_a −V*(s′) dan jelaskan DTW.",
+                "must": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rlC",
+        "name": "Fase C — Inti RL (Sutton & Barto bab 2–6)",
+        "when": "29 Des 2026 → 31 Jan 2027",
+        "goal": "Bandit, MDP, Bellman, dynamic programming, Monte Carlo, TD.",
+        "groups": [
+          {
+            "name": "",
+            "items": [
+              {
+                "id": "rlC1",
+                "text": "Gambaran RL: agen, lingkungan, reward, policy, value",
+                "why": "Kosakata dasar untuk semua paper.",
+                "read": [
+                  "Sutton & Barto (S&B) bab 1"
+                ],
+                "res": [
+                  "sutton-barto",
+                  "silver-course"
+                ],
+                "videos": [
+                  [
+                    "RL Course by David Silver – Lecture 1: Introduction",
+                    "https://www.youtube.com/watch?v=2pWv7GOvuf0"
+                  ],
+                  [
+                    "Reinforcement Learning, by the Book — Mutual Information",
+                    "https://www.youtube.com/watch?v=NFo9v_yKQXA"
+                  ]
+                ],
+                "practice": "",
+                "must": true
+              },
+              {
+                "id": "rlC2",
+                "text": "Multi-armed bandit dan UCB",
+                "why": "UCB adalah dasar PUCT di MCTS AlphaZero.",
+                "read": [
+                  "Sutton & Barto (S&B) 2.1–2.7"
+                ],
+                "res": [
+                  "sutton-barto"
+                ],
+                "videos": [],
+                "practice": "Hitung skor UCB untuk 3 aksi dengan Q dan N berbeda; aksi mana yang dipilih?",
+                "must": true
+              },
+              {
+                "id": "rlC3",
+                "text": "MDP, return, V^π, Q^π, persamaan Bellman",
+                "why": "Bahasa formal untuk nilai posisi dan langkah.",
+                "read": [
+                  "Sutton & Barto (S&B) bab 3"
+                ],
+                "res": [
+                  "sutton-barto"
+                ],
+                "videos": [
+                  [
+                    "RL Course by David Silver – Lecture 2: Markov Decision Process",
+                    "https://www.youtube.com/watch?v=lfHX2hHRMVQ"
+                  ]
+                ],
+                "practice": "Untuk Surakarta: apa state, action, reward, γ? Kenapa posisi saja bukan state Markov di MiniZero?",
+                "must": true
+              },
+              {
+                "id": "rlC4",
+                "text": "Dynamic programming: policy evaluation, policy iteration, value iteration",
+                "why": "AlphaZero = policy iteration dengan network + MCTS.",
+                "read": [
+                  "Sutton & Barto (S&B) bab 4"
+                ],
+                "res": [
+                  "sutton-barto"
+                ],
+                "videos": [
+                  [
+                    "RL Course by David Silver – Lecture 3: Planning by Dynamic Programming",
+                    "https://www.youtube.com/watch?v=Nd1-UUMVfz4"
+                  ],
+                  [
+                    "Bellman Equations, Dynamic Programming, GPI — Mutual Information",
+                    "https://www.youtube.com/watch?v=_j6pvGEchWU"
+                  ]
+                ],
+                "practice": "Value iteration manual pada graf permainan 5–6 node.",
+                "must": false
+              },
+              {
+                "id": "rlC5",
+                "text": "Monte Carlo: nilai = rata-rata return",
+                "why": "Target value AlphaZero z adalah return Monte Carlo.",
+                "read": [
+                  "Sutton & Barto (S&B) 5.1–5.4"
+                ],
+                "res": [
+                  "sutton-barto"
+                ],
+                "videos": [
+                  [
+                    "RL Course by David Silver – Lecture 4: Model-Free Prediction",
+                    "https://www.youtube.com/watch?v=PnHCvfgC_ZA"
+                  ],
+                  [
+                    "Monte Carlo And Off-Policy Methods — Mutual Information",
+                    "https://www.youtube.com/watch?v=bpUszPiWM7o"
+                  ]
+                ],
+                "practice": "",
+                "must": false
+              },
+              {
+                "id": "rlC6",
+                "text": "Temporal Difference dan Q-learning (konsep)",
+                "why": "Untuk membaca literatur; AlphaZero tidak memakai TD.",
+                "read": [
+                  "Sutton & Barto (S&B) 6.1–6.5"
+                ],
+                "res": [
+                  "sutton-barto"
+                ],
+                "videos": [
+                  [
+                    "RL Course by David Silver – Lecture 5: Model Free Control",
+                    "https://www.youtube.com/watch?v=0g4j2k_Ggc4"
+                  ],
+                  [
+                    "Temporal Difference Learning (incl. Q-Learning) — Mutual Information",
+                    "https://www.youtube.com/watch?v=AJiG3ykOxmY"
+                  ]
+                ],
+                "practice": "",
+                "must": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rlD",
+        "name": "Fase D — Deep learning dan aproksimasi fungsi",
+        "when": "Februari 2027",
+        "goal": "Neural network, gradient descent, backprop, softmax/cross-entropy, CNN/ResNet; network sebagai v̂(s, θ).",
+        "groups": [
+          {
+            "name": "",
+            "items": [
+              {
+                "id": "rlD1",
+                "text": "Neural network, gradient descent, backpropagation",
+                "why": "Policy head dan value head adalah neural network.",
+                "read": [],
+                "res": [],
+                "videos": [
+                  [
+                    "But what is a neural network? — 3Blue1Brown",
+                    "https://www.youtube.com/watch?v=aircAruvnKk"
+                  ],
+                  [
+                    "Gradient descent, how neural networks learn — 3Blue1Brown",
+                    "https://www.youtube.com/watch?v=IHZwWFHWa-w"
+                  ],
+                  [
+                    "Backpropagation, intuitively — 3Blue1Brown",
+                    "https://www.youtube.com/watch?v=Ilg3gGewQ5U"
+                  ],
+                  [
+                    "Backpropagation calculus — 3Blue1Brown",
+                    "https://www.youtube.com/watch?v=tIeHLnjs5U8"
+                  ],
+                  [
+                    "Gradient Descent, Step-by-Step — StatQuest",
+                    "https://www.youtube.com/watch?v=sDv4f4s2SB8"
+                  ]
+                ],
+                "practice": "",
+                "must": false
+              },
+              {
+                "id": "rlD2",
+                "text": "Softmax dan cross-entropy",
+                "why": "Policy head = softmax; loss −πᵀ log p = cross-entropy.",
+                "read": [],
+                "res": [],
+                "videos": [
+                  [
+                    "ArgMax and SoftMax — StatQuest",
+                    "https://www.youtube.com/watch?v=KpKog-L9veg"
+                  ],
+                  [
+                    "Cross Entropy — StatQuest",
+                    "https://www.youtube.com/watch?v=6ArSys5qHAU"
+                  ]
+                ],
+                "practice": "",
+                "must": false
+              },
+              {
+                "id": "rlD3",
+                "text": "Aproksimasi fungsi nilai",
+                "why": "Value network = v̂(s, θ) yang dilatih dengan loss kuadrat.",
+                "read": [
+                  "Sutton & Barto (S&B) 9.1–9.3, 9.7"
+                ],
+                "res": [
+                  "sutton-barto"
+                ],
+                "videos": [
+                  [
+                    "RL Course by David Silver – Lecture 6: Value Function Approximation",
+                    "https://www.youtube.com/watch?v=UoPei5o4fps"
+                  ],
+                  [
+                    "Function Approximation — Mutual Information",
+                    "https://www.youtube.com/watch?v=Vky0WVh_FSk"
+                  ]
+                ],
+                "practice": "",
+                "must": false
+              },
+              {
+                "id": "rlD4",
+                "text": "Praktik: bangun network dari nol (micrograd), lalu PyTorch",
+                "why": "Supaya kode training MiniZero tidak terasa asing.",
+                "read": [],
+                "res": [],
+                "videos": [
+                  [
+                    "Building micrograd — Andrej Karpathy",
+                    "https://www.youtube.com/watch?v=VMj-3S1tku0"
+                  ]
+                ],
+                "practice": "Latih network kecil PyTorch untuk memprediksi WIN/DRAW/LOSS posisi 3v3 dari database Anda; ukur akurasi. (Eksperimen awal K3.)",
+                "must": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rlE",
+        "name": "Fase E — Planning dan MCTS",
+        "when": "Februari → awal Maret 2027",
+        "goal": "Rollout, MCTS 4 langkah, UCT; MCTS sebagai policy improvement.",
+        "groups": [
+          {
+            "name": "",
+            "items": [
+              {
+                "id": "rlE1",
+                "text": "Rollout dan MCTS (selection, expansion, simulation, backup)",
+                "why": "Self-play AlphaZero memakai MCTS di setiap langkah.",
+                "read": [
+                  "Sutton & Barto (S&B) 8.8–8.11",
+                  "Catatan Sutton & Barto di tracker"
+                ],
+                "res": [
+                  "sutton-barto",
+                  "browne-mcts",
+                  "kocsis-uct"
+                ],
+                "videos": [
+                  [
+                    "Monte Carlo Tree Search — John Levine",
+                    "https://www.youtube.com/watch?v=UXW2yZndl7U"
+                  ],
+                  [
+                    "RL Course by David Silver – Lecture 8: Integrating Learning and Planning",
+                    "https://www.youtube.com/watch?v=ItMutbeOHtc"
+                  ]
+                ],
+                "practice": "Simulasikan 2–3 iterasi MCTS di kertas pada posisi 2v1 dari database (Q awal 0, c = 1,4), lalu cocokkan dengan langkah optimal.",
+                "must": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rlF",
+        "name": "Fase F — AlphaZero dan MiniZero",
+        "when": "Maret 2027 (bersamaan dengan E8)",
+        "goal": "PUCT, loss AlphaZero, self-play sebagai policy iteration, Gumbel, estimated Q, progressive simulation.",
+        "groups": [
+          {
+            "name": "",
+            "items": [
+              {
+                "id": "rlF1",
+                "text": "AlphaGo Zero / AlphaZero: network dua kepala, PUCT, loss (z − v)² − πᵀ log p",
+                "why": "Inilah agen yang Anda diagnosis.",
+                "read": [
+                  "Sutton & Barto (S&B) 16.6",
+                  "Silver dkk. 2017 (AlphaGo Zero), 2018 (AlphaZero)"
+                ],
+                "res": [
+                  "silver-agz",
+                  "silver-alphazero",
+                  "sutton-barto"
+                ],
+                "videos": [
+                  [
+                    "Alpha Zero and Monte Carlo Tree Search — Josh Varty",
+                    "https://www.youtube.com/watch?v=62nq4Zsn8vc"
+                  ],
+                  [
+                    "AlphaGo – The Movie (opsional, motivasi)",
+                    "https://www.youtube.com/watch?v=WXuK6gekU1Y"
+                  ]
+                ],
+                "practice": "Jelaskan setiap suku loss dan rumus PUCT tanpa catatan.",
+                "must": true
+              },
+              {
+                "id": "rlF2",
+                "text": "Paper MiniZero: framework, estimated Q pesimis, progressive simulation",
+                "why": "Framework lab Prof. Ti-Rong Wu; estimated Q = hipotesis mekanisme kesalahan non-lokal.",
+                "read": [
+                  "Catatan MiniZero di tracker"
+                ],
+                "res": [
+                  "wu-minizero",
+                  "minizero-github"
+                ],
+                "videos": [],
+                "practice": "",
+                "must": true
+              },
+              {
+                "id": "rlF3",
+                "text": "Implementasi AlphaZero dari nol (opsional, sangat membantu)",
+                "why": "Memahami setiap bagian dengan menulis kodenya.",
+                "read": [],
+                "res": [],
+                "videos": [
+                  [
+                    "AlphaZero from Scratch – Machine Learning Tutorial — freeCodeCamp",
+                    "https://www.youtube.com/watch?v=wuSQpLinRB4"
+                  ]
+                ],
+                "practice": "Ikuti tutorial sampai agen tic-tac-toe/connect-four belajar.",
+                "must": false
+              },
+              {
+                "id": "rlF4",
+                "text": "Gumbel AlphaZero",
+                "why": "Sangat mungkin dipakai MiniZero di Olympiad; varian kedua riset.",
+                "read": [
+                  "Danihelka dkk. 2022, Policy improvement by planning with Gumbel"
+                ],
+                "res": [
+                  "gumbel"
+                ],
+                "videos": [],
+                "practice": "",
+                "must": false
+              },
+              {
+                "id": "rlF5",
+                "text": "Praktik: training MiniZero Surakarta (E6/E8) dan membaca log",
+                "why": "Menghubungkan teori dengan Training.log dan kurva loss.",
+                "read": [],
+                "res": [],
+                "videos": [],
+                "practice": "Catat loss policy/value per iterasi; jelaskan kenapa turun atau naik.",
+                "must": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rlG",
+        "name": "Fase G — Menuju akhir proyek (K3)",
+        "when": "April 2027 → seterusnya",
+        "goal": "Topik khusus diagnosis: policy gradient sekilas, kelemahan agen AlphaZero, search control, statistik eksperimen.",
+        "groups": [
+          {
+            "name": "",
+            "items": [
+              {
+                "id": "rlG1",
+                "text": "Policy gradient dan actor-critic (sekilas)",
+                "why": "Untuk membaca literatur; tidak dipakai langsung.",
+                "read": [
+                  "Sutton & Barto (S&B) 13.1–13.5"
+                ],
+                "res": [
+                  "sutton-barto"
+                ],
+                "videos": [
+                  [
+                    "RL Course by David Silver – Lecture 7: Policy Gradient Methods",
+                    "https://www.youtube.com/watch?v=KHZVXao4qXs"
+                  ],
+                  [
+                    "Policy Gradient Methods — Mutual Information",
+                    "https://www.youtube.com/watch?v=e20EY4tFC_Q"
+                  ]
+                ],
+                "practice": "",
+                "must": false
+              },
+              {
+                "id": "rlG2",
+                "text": "Kelemahan agen AlphaZero: ladder, ResTNet, adversarial",
+                "why": "Dasar H1 (non-lokal) dan H2 (ResTNet).",
+                "read": [],
+                "res": [
+                  "wu-restnet",
+                  "wang-adversarial",
+                  "haque-lc0"
+                ],
+                "videos": [],
+                "practice": "",
+                "must": false
+              },
+              {
+                "id": "rlG3",
+                "text": "Search control: Go-Exploit, RGSC (regret)",
+                "why": "Metode lab Prof. Ti-Rong Wu; pembanding untuk RQ4.",
+                "read": [
+                  "Catatan RGSC (lihat percakapan 22 Des)"
+                ],
+                "res": [
+                  "wu-regret"
+                ],
+                "videos": [],
+                "practice": "",
+                "must": false
+              },
+              {
+                "id": "rlG4",
+                "text": "Statistik untuk K3: interval kepercayaan, regresi logistik, kontrol variabel",
+                "why": "Menguji H1 dengan kontrol DTW dan jumlah bidak.",
+                "read": [],
+                "res": [],
+                "videos": [],
+                "practice": "Rancang tabel hasil K3: tingkat blunder per kategori (lokal/non-lokal) × DTW × anggaran simulasi.",
+                "must": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 }
