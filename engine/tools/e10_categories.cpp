@@ -9,7 +9,8 @@
 //   steps : panjang lintasan dalam petak lintasan (minimum di antara jalur yang mungkin)
 //   k     : ply ke berapa tangkapan itu terjadi di jalur optimal (0 = langsung)
 // Ditambah: jumlah langkah legal, langkah menang, langkah optimal, dan apakah
-// langkah optimal pertama berupa tangkapan atau langkah biasa.
+// langkah optimal pertama berupa tangkapan atau langkah biasa, jumlah tangkapan legal, dan
+// berapa langkah menang yang berupa tangkapan (untuk kelompok "ladder" dan "ladder dengan godaan").
 //
 // Keluaran: CSV satu baris per sampel. Ringkasan dibuat oleh engine/scripts/e10_run.py.
 //
@@ -74,6 +75,8 @@ struct Row {
     int all_opt_capture = -1;                // semua langkah optimal tangkapan?
     int k = -1, cheb = -1, loops = -1, steps = -1;
     int mover_capture = -1;                  // KALAH: ada tangkapan untuk pihak yang jalan?
+    int n_capture = 0;                       // jumlah tangkapan legal untuk pihak yang jalan
+    int n_win_capture = 0;                   // MENANG: berapa langkah menang yang berupa tangkapan
 };
 
 bool is_capture(const Board& b, Move m) { return b[m.to] != EMPTY; }
@@ -85,6 +88,7 @@ Row analyse(const Tablebase& tb, Board b, Piece player, Value v, int d) {
     const Piece winner = v == WIN ? player : opponent(player);
     std::vector<Move> moves = legal_moves(b, player);
     r.n_legal = static_cast<int>(moves.size());
+    for (const Move& m : moves) r.n_capture += is_capture(b, m);
 
     if (v == WIN) {
         bool first = true;
@@ -93,6 +97,7 @@ Row analyse(const Tablebase& tb, Board b, Piece player, Value v, int d) {
             auto [cv, cd] = tb.lookup(apply_move(b, m), opponent(player));
             if (cv != LOSS) continue;
             ++r.n_win;
+            r.n_win_capture += is_capture(b, m);
             if (cd == d - 1) {
                 ++r.n_opt;
                 if (first) { r.opt_capture = is_capture(b, m); first = false; }
@@ -196,13 +201,13 @@ int main(int argc, char** argv) {
 
     std::FILE* f = std::fopen(out.c_str(), "w");
     std::fprintf(f, "class,board,side,value,dtw,n_legal,n_win,n_opt,opt_capture,all_opt_capture,"
-                    "k,cheb,loops,steps,mover_capture\n");
+                    "k,cheb,loops,steps,mover_capture,n_capture,n_win_capture\n");
     for (long i = 0; i < samples; ++i) {
         const Row& r = rows[i];
-        std::fprintf(f, "%s,%s,%c,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d\n", cls.c_str(),
+        std::fprintf(f, "%s,%s,%c,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d\n", cls.c_str(),
                      boards[i].c_str(), sides[i] == BLACK ? 'B' : 'W', r.value, r.dtw, r.n_legal,
                      r.n_win, r.n_opt, r.opt_capture, r.all_opt_capture, r.k, r.cheb, r.loops,
-                     r.steps, r.mover_capture);
+                     r.steps, r.mover_capture, r.n_capture, r.n_win_capture);
     }
     std::fclose(f);
     std::printf("%s: %ld sampel selesai dalam %.1f s -> %s\n", cls.c_str(), samples, since(t0),

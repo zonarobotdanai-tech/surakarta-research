@@ -66,6 +66,21 @@ def categories(r):
     }
 
 
+def ladder_groups(r):
+    """Kelompok "ladder" untuk posisi MENANG.
+
+    ladder        : SEMUA langkah menang adalah langkah biasa, dan tangkapan penentu non-lokal.
+    ladder_godaan : ladder, dan ada tangkapan legal (semuanya bukan langkah menang).
+    ladder_lama   : definisi E10-run01 (langkah optimal pertama biasa, tangkapan penentu non-lokal).
+    """
+    nonlocal_ = categories(r)["D1orD2"]
+    all_quiet = int(r["n_win_capture"]) == 0
+    ladder = all_quiet and nonlocal_
+    return {"ladder": ladder,
+            "ladder_godaan": ladder and int(r["n_capture"]) > 0,
+            "ladder_lama": r["opt_capture"] == "0" and nonlocal_}
+
+
 def summarise(rows):
     """Ringkasan untuk satu kelas: distribusi dan ukuran kandidat kategori."""
     s = {"n": len(rows)}
@@ -105,6 +120,17 @@ def summarise(rows):
                 nl = "nonlokal" if categories(r)["D1orD2"] else "lokal"
                 d3[f"{first}|{nl}"] += 1
             d["first_move_x_D1orD2_pct"] = {x: round(pct(d3[x], n), 2) for x in sorted(d3)}
+            lg = collections.Counter()
+            lcells = collections.Counter()
+            for r in sub:
+                g = ladder_groups(r)
+                for x, ok in g.items():
+                    lg[x] += ok
+                if g["ladder"]:
+                    lcells[(dtw_bin(int(r["dtw"])), "godaan" if g["ladder_godaan"] else "tanpa_godaan")] += 1
+            d["ladder_count"] = dict(lg)
+            d["ladder_pct"] = {x: round(pct(lg[x], n), 3) for x in lg}
+            d["ladder_cells"] = {f"{a}|{b}": v for (a, b), v in sorted(lcells.items())}
         s[name] = d
     return s
 
@@ -123,6 +149,18 @@ def md_report(summary, args):
         L.append(f"| {cls} | {w['n']:,} | {c['D1_cheb>=3']:.1f}% | {c['D1_cheb>=4']:.1f}% | "
                  f"{c['D2_loops>=2']:.1f}% | {c['D1orD2']:.1f}% | {w['k']['0']:.1f}% | "
                  f"{w['opt_move_quiet_pct']:.1f}% | {w['unique_win_move_pct']:.1f}% |")
+    L += ["", "## Kelompok ladder (MENANG)", "",
+          "Ladder: semua langkah menang adalah langkah biasa dan tangkapan penentu non-lokal. "
+          "Dengan godaan: ladder dan ada tangkapan legal (tidak ada yang menang). "
+          "Definisi lama (E10-run01): langkah optimal pertama biasa dan tangkapan penentu non-lokal.", "",
+          "| Kelas | ladder (lama) | ladder | dengan godaan | tanpa godaan |", "|---|---|---|---|---|"]
+    for cls, s in summary.items():
+        c, p = s["win"]["ladder_count"], s["win"]["ladder_pct"]
+        L.append(f"| {cls} | {c['ladder_lama']:,} ({p['ladder_lama']:.2f}%) | {c['ladder']:,} "
+                 f"({p['ladder']:.2f}%) | {c['ladder_godaan']:,} ({p['ladder_godaan']:.2f}%) | "
+                 f"{c['ladder'] - c['ladder_godaan']:,} |")
+    L += ["", "Per DTW (ladder): " + "; ".join(f"**{cls}** {s['win']['ladder_cells']}"
+                                                for cls, s in summary.items())]
     L += ["", "## Posisi KALAH (lawan punya kemenangan paksa)", "",
           "| Kelas | n | jarak ≥3 | loop ≥2 | jarak ≥3 atau loop ≥2 |", "|---|---|---|---|---|"]
     for cls, s in summary.items():
@@ -142,7 +180,7 @@ def md_report(summary, args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--run-id", default="E10-run01")
+    ap.add_argument("--run-id", default="E10-run02")
     ap.add_argument("--samples", type=int, default=500000)
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--classes", default="3v3,4v3,4v4,5v3,6v2")
