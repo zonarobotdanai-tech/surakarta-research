@@ -1,0 +1,22 @@
+[14:52:45] E10 mulai: kelas 3v3,4v3,4v4,5v3,6v2, 500,000 sampel per kelas
+[14:52:45] [1/5] 3v3: muat DB dan analisis ...
+[14:52:46]     3v3: kelas <= 3v3 dimuat (0.0 s)
+[14:52:46]     3v3: 500000 sampel selesai dalam 1.0 s -> /home/pclab212/project/MIni-Research/Rise_Project/surakarta-research/research/results/E10-run01/samples/3v3.csv
+[14:52:58]     3v3: menang 348,824, non-lokal (jarak≥3 atau loop≥2) 50.4%, langkah menang unik 20.4%
+[14:52:58] [2/5] 4v3: muat DB dan analisis ...
+[14:53:00]     4v3: kelas <= 4v3 dimuat (0.3 s)
+[14:53:00]     4v3: 500000 sampel selesai dalam 1.8 s -> /home/pclab212/project/MIni-Research/Rise_Project/surakarta-research/research/results/E10-run01/samples/4v3.csv
+[14:53:14]     4v3: menang 288,748, non-lokal (jarak≥3 atau loop≥2) 50.0%, langkah menang unik 8.3%
+[14:53:14] [3/5] 4v4: muat DB dan analisis ...
+[14:53:18]     4v4: kelas <= 4v4 dimuat (2.3 s)
+[14:53:18]     4v4: 500000 sampel selesai dalam 3.8 s -> /home/pclab212/project/MIni-Research/Rise_Project/surakarta-research/research/results/E10-run01/samples/4v4.csv
+[14:53:32]     4v4: menang 349,257, non-lokal (jarak≥3 atau loop≥2) 41.9%, langkah menang unik 14.5%
+[14:53:32] [4/5] 5v3: muat DB dan analisis ...
+[14:53:36]     5v3: kelas <= 5v3 dimuat (1.8 s)
+[14:53:36]     5v3: 500000 sampel selesai dalam 4.0 s -> /home/pclab212/project/MIni-Research/Rise_Project/surakarta-research/research/results/E10-run01/samples/5v3.csv
+[14:53:50]     5v3: menang 256,960, non-lokal (jarak≥3 atau loop≥2) 46.5%, langkah menang unik 1.5%
+[14:53:50] [5/5] 6v2: muat DB dan analisis ...
+[14:53:53]     6v2: kelas <= 6v2 dimuat (0.8 s)
+[14:53:53]     6v2: 500000 sampel selesai dalam 3.1 s -> /home/pclab212/project/MIni-Research/Rise_Project/surakarta-research/research/results/E10-run01/samples/6v2.csv
+[14:54:07]     6v2: menang 250,220, non-lokal (jarak≥3 atau loop≥2) 46.1%, langkah menang unik 0.0%
+[14:54:07] E10 SELESAI dalam 83 s -> /home/pclab212/project/MIni-Research/Rise_Project/surakarta-research/research/results/E10-run01/summary.md

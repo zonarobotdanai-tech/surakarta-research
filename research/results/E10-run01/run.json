@@ -1,0 +1,17 @@
+{
+  "run_id": "E10-run01",
+  "date": "2026-12-23T14:52:45",
+  "git_commit": "f35770f48e82b0d2af4b3e6246cf7755645b9754",
+  "git_dirty": true,
+  "python": "3.12.3",
+  "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor",
+  "threads_used": 1,
+  "logical_cpus": 16,
+  "config": {
+    "run_id": "E10-run01",
+    "samples": 500000,
+    "seed": 2026,
+    "classes": "3v3,4v3,4v4,5v3,6v2"
+  },
+  "seconds": 82.7
+}
