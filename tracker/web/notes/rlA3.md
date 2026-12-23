@@ -412,3 +412,43 @@ ENTROPI
 3. Kenapa p untuk langkah ilegal tidak pernah tepat 0?
 
 **Jawaban:** 1. 0,5·1 + 0,5·1 = **1 bit**. 2. log₂8 = **3 bit**. 3. Softmax memakai e^z, yang selalu positif.
+
+## L. Entropi dan cross-entropy: definisi (24 Des)
+
+**Gambaran 4 kotak** (cerah 75%, hujan 25%): `[cerah] [cerah] [cerah] [hujan]`
+- Pesan "hujan": 4 kemungkinan menjadi 1, ketidakpastian **dibagi 4** → log₂4 = **2 bit** (2 pertanyaan ya/tidak).
+- Pesan "cerah": 4 kemungkinan menjadi 3, **dibagi 4/3** → log₂(4/3) ≈ **0,415 bit**.
+- **Kebalikan peluang** 1/p = "kejadian ini setara 1 dari berapa kotak yang sama besar?"
+- **0,75 dipakai dua kali, tapi untuk dua tugas:** di dalam log (isi pesan) dan sebagai pengali (seberapa sering pesan datang). Cek 4 hari: 3 × 0,415 + 1 × 2 = 3,245 bit, dibagi 4 hari ≈ **0,81 bit per hari**.
+
+**Entropi** = rata-rata rasa terkejut kalau peluangnya diketahui dengan benar = **seberapa tidak pasti kenyataan itu**.
+
+```
+H(π) = −Σ πᵢ log πᵢ
+cerah 100%      → 0      (pasti)
+cerah 75/25     → 0,81 bit
+cerah 50/50     → 1 bit  (paling tidak pasti)
+```
+
+**Cross-entropy** = rata-rata rasa terkejut kalau kenyataan mengikuti π tapi Anda menebak dengan p = **seberapa buruk tebakan p untuk kenyataan π**.
+
+```
+H(π, p) = −Σ πᵢ log pᵢ        (kenyataan: cerah 75%, hujan 25%)
+p = 75/25  → 0,81 bit   (= entropi, tebakan sempurna, nilai terkecil)
+p = 50/50  → 1,00 bit
+p = 99/1   → 1,67 bit   (hujan jadi sangat mengejutkan)
+```
+
+- **KL-divergence** = cross-entropy − entropi = "harga tambahan" karena tebakan salah.
+- **Di AlphaZero:** π (MCTS) = kenyataan, p (network) = tebakan. Loss policy = H(π, p) = −πᵀ log p. Entropi π juga menunjukkan seberapa yakin search (≈ 0 = semua kunjungan di satu langkah).
+
+**Yang cukup dikuasai untuk riset ini:** cross-entropy mengecil kalau p mirip π, paling kecil saat p = π, dan itulah loss policy. Penurunan rumus lebih dalam tidak wajib.
+
+### ✍️ Untuk ditulis di buku
+```
+ENTROPI        H(π)   = −Σ πᵢ log πᵢ   → ketidakpastian KENYATAAN
+CROSS-ENTROPY  H(π,p) = −Σ πᵢ log pᵢ   → buruknya TEBAKAN p
+  H(π,p) ≥ H(π), sama jika p = π
+  KL = H(π,p) − H(π)
+AlphaZero: loss policy = H(π,p), π = MCTS, p = network
+```
