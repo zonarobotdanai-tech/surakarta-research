@@ -510,8 +510,10 @@ it occurs on the optimal line.
 A position is \emph{non-local} if the decisive capture spans a board
 distance of at least 3 or passes at least two loops, and \emph{local}
 otherwise. A third group, closest to the ladder in Go, contains
-positions whose optimal move is a quiet move and whose decisive capture
-is non-local. On a $6\times6$ board a few residual blocks already see
+\emph{ladder} positions: every winning move is a quiet move, and the
+decisive capture that follows is non-local. In a subset of these, the
+\emph{tempted} ladder positions, captures are also available but none of
+them wins, so an agent that grabs material loses the win. On a $6\times6$ board a few residual blocks already see
 the whole board, so ``non-local'' here does not mean outside the
 network's receptive field; it means that the network must combine many
 distant squares along a circuit, and know that all of them are empty,
@@ -526,7 +528,7 @@ regression with the same controls; a steady rise would be stronger
 evidence for H1 than a difference between two groups. Uniformly sampled
 positions are dominated by immediate captures
 (Section~\ref{sec:prelim}), so the test set over-samples hard positions
-(a single winning move, long DTW, quiet first move) and also includes
+(a single winning move, long DTW, ladder positions) and also includes
 positions that occur in the agent's own games.
 
 % =====================================================================
@@ -689,7 +691,10 @@ is the optimal move a quiet move, so uniform sampling mostly yields easy
 positions; this is why the test set of K3 over-samples hard ones. Even
 so, the rare groups are large enough: in 4v4, the positions with a
 single winning move, a DTW of 12--19 plies and a non-local decisive
-capture alone number 11\,795 in the sample.
+capture alone number 11\,795 in the sample. Ladder positions are rarer:
+in a second run with one million states per class (E10-run02) they make
+up 0.6--1.4\% of the won positions, and the tempted ones number
+4\,528 in 3v3 and 2\,522 in 4v4, enough for a test set.
 
 \begin{table}[t]
   \centering
