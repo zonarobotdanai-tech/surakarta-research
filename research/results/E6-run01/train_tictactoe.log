@@ -1,0 +1,257 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+MiniZero quick-run session: minizero_tictactoe.06bcbe.train.20261222203638
+Already running inside the container, will launch the program directly
+Building the executable for tictactoe ...
+game type: tictactoe
+build type: Release
+[  8%] Built target utils
+[ 10%] Built target config
+[ 14%] Built target zero
+[ 17%] Built target network
+[ 71%] Built target environment
+[ 75%] Built target learner
+[ 80%] Built target minizero_py
+[ 91%] Built target actor
+[ 96%] Built target console
+[100%] Built target minizero
+Executable: build/tictactoe/minizero_tictactoe
+Config file unspecified, generating default config file ...
+Default config file: tictactoe-06bcbe.cfg
+Use training algorithm az, set additional config: nn_type_name=alphazero
+Training folder: e6_ttt
+create e6_ttt ...
+# Program
+program_seed=0 # assign a program seed
+program_auto_seed=false # true for assigning a random seed automatically
+program_quiet=false # true for silencing the error message
+program_use_color_message=true # true for enabling color message output
+
+# Actor
+actor_num_simulation=50 # simulation number of MCTS
+actor_mcts_puct_base=19652 # hyperparameter for puct_bias in the PUCT formula of MCTS, determining the level of exploration
+actor_mcts_puct_init=1.25 # hyperparameter for puct_bias in the PUCT formula of MCTS
+actor_mcts_reward_discount=1 # discount factor for calculating Q values
+actor_mcts_value_rescale=false # true for games whose rewards are not bounded in [-1, 1], e.g., Atari games
+actor_mcts_think_batch_size=1 # the MCTS selection batch size; only works when running console
+actor_mcts_think_time_limit=0 # the MCTS time limit in seconds, 0 represents disabling time limit (only uses actor_num_simulation); only works when running console
+actor_select_action_by_count=false # true for selecting the action by the maximum MCTS count; should not be true together with actor_select_action_by_softmax_count
+actor_select_action_by_softmax_count=true # true for selecting the action by the propotion of MCTS count; should not be true together with actor_select_action_by_count
+actor_select_action_softmax_temperature=1 # the softmax temperature when using actor_select_action_by_softmax_count
+# true for decaying the temperature based on training iteration; set 1, 0.5, and 0.25 for 0%-50%, 50%-75%, and 75%-100% of total iterations, respectively
+actor_select_action_softmax_temperature_decay=false
+actor_use_random_rotation_features=true # true for randomly rotating input features; only supports in alphazero
+actor_use_dirichlet_noise=true # true for adding dirchlet noise to the policy
+actor_dirichlet_noise_alpha=0.03 # hyperparameter for dirchlet noise, usually (1 / sqrt(number of actions))
+actor_dirichlet_noise_epsilon=0.25 # hyperparameter for dirchlet noise
+actor_use_gumbel=false # true for enabling Gumbel Zero
+actor_use_gumbel_noise=false # true for adding Gumbel noise to the policy
+actor_gumbel_sample_size=16 # hyperparameter for Gumbel Zero; the number of sampled actions
+actor_gumbel_sigma_visit_c=50 # hyperparameter for the monotonically increasing transformation sigma in Gumbel Zero
+actor_gumbel_sigma_scale_c=1 # hyperparameter for the monotonically increasing transformation sigma in Gumbel Zero
+actor_resign_threshold=-0.9 # the threshold determining when to resign in the actor
+
+# Zero
+zero_num_threads=4 # the number of threads that the zero server uses for zero training
+zero_num_parallel_games=32 # the number of games to be run in parallel for zero training
+zero_server_port=9999 # the port number to host the server; workers should connect to this port number
+zero_training_directory=e6_ttt # the output directory name for storing training results
+zero_num_games_per_iteration=200 # the nunmber of games to play in each iteration
+zero_start_iteration=1 # the first iteration of training; usually 1 unless continuing with previous training
+zero_end_iteration=5 # the last iteration of training
+zero_current_iteration=0 # the current iteration of training; set by the zero server, not intended to be edited manually
+zero_replay_buffer=20 # hyperparameter for replay buffer; replay buffer stores (zero_replay_buffer x zero_num_games_per_iteration) games/sequences
+zero_disable_resign_ratio=0.1 # the probability to keep playing when the winrate is below actor_resign_threshold
+zero_actor_intermediate_sequence_length=0 # the max sequence length when running self-play; usually 0 (unlimited) for board games, 200 for atari games
+zero_actor_ignored_command=reset_actors # the commands to ignore by the actor; format: command1 command2 ...
+zero_server_accept_different_model_games=true # true for accepting self-play games generated by out-of-date model
+zero_display_latest_games=0 # the number of latest games to display statistics in log; 0 to disable
+
+# Learner
+learner_use_per=false # true for enabling Prioritized Experience Replay
+learner_per_alpha=1 # hyperparameter for PER that controlls the probability of sampling transition
+learner_per_init_beta=1 # hyperparameter for PER that sets the initial beta value of linearly annealing
+learner_per_beta_anneal=true # hyperparameter for PER that enables linearly anneal beta based on current training iteration
+learner_training_step=100 # the number of training steps for updating the model in each iteration
+learner_training_display_step=100 # the training step interval to display training information
+learner_batch_size=1024 # the batch size for training
+learner_muzero_unrolling_step=5 # the number of steps to unroll for muzero training
+learner_n_step_return=0 # the number of steps to calculate the n-step value; usually 0 for board games, 10 for atari games
+learner_optimizer=SGD # the type of optimizer, support SGD, Adam, AdamW
+learner_learning_rate=0.02 # hyperparameter for learning rate; usually 0.02 for sgd, 0.001 for adam and adamw
+learner_momentum=0.9 # hyperparameter for momentum; only for sgd
+learner_weight_decay=0.0001 # hyperparameter for weight decay; usually 0.0001 for sgd, 0 for adam, 0.01 for adamw
+learner_value_loss_scale=1 # hyperparameter for scaling of the value loss
+learner_num_thread=8 # the number of threads for training
+
+# Network
+nn_file_name=weight_iter_0.pt # the file name of model weights
+nn_num_blocks=1 # hyperparameter for the model; the number of the residual blocks
+nn_num_hidden_channels=256 # hyperparameter for the model; the size of the hidden channels in residual blocks
+nn_num_value_hidden_channels=256 # hyperparameter for the model; the size of the hidden channels in the value network
+nn_type_name=alphazero # the type of training algorithm and network: alphazero/muzero
+
+# Environment
+env_board_size=3 # the size of board
+
+(Version: 06bcbe)
+[2026/12/22_20:36:42.890] [Version] 06bcbe
+[2026/12/22_20:36:42.890] Server initialize over.
+[2026/12/22_20:36:42.890] [Iteration] =====1=====
+[2026/12/22_20:36:42.890] [SelfPlay] Start 0
+connect success
+Info 4778a353ba0e_0 sp
+[2026/12/22_20:36:43.044] [Worker Connection] 4778a353ba0e_0 sp
+CUDA_VISIBLE_DEVICES=0 build/tictactoe/minizero_tictactoe -mode sp -conf_file e6_ttt/e6_ttt.cfg -conf_str "nn_file_name=e6_ttt/model/weight_iter_0.pt:program_auto_seed=false:program_seed=1749605806:zero_training_directory=e6_ttt:zero_num_threads=4:zero_num_parallel_games=64:program_quiet=true"
+[2026/12/22_20:36:43.044] [Log] 4778a353ba0e_0 sp: CUDA_VISIBLE_DEVICES=0 build/tictactoe/minizero_tictactoe -mode sp -conf_file e6_ttt/e6_ttt.cfg -conf_str "nn_file_name=e6_ttt/model/weight_iter_0.pt:program_auto_seed=false:program_seed=1749605806:zero_training_directory=e6_ttt:zero_num_threads=4:zero_num_parallel_games=64:program_quiet=true"
+[2026/12/22_20:36:43.791] [SelfPlay Progress] 50 / 200
+[2026/12/22_20:36:43.891] [SelfPlay Progress] 100 / 200
+[2026/12/22_20:36:43.991] [SelfPlay Progress] 150 / 200
+connect success
+Info 4778a353ba0e_0 op
+[2026/12/22_20:36:44.042] [Worker Connection] 4778a353ba0e_0 op
+CUDA_VISIBLE_DEVICES=0 PYTHONPATH=. python minizero/learner/train.py tictactoe e6_ttt e6_ttt/e6_ttt.cfg
+[2026/12/22_20:36:44.043] [Log] 4778a353ba0e_0 op: CUDA_VISIBLE_DEVICES=0 PYTHONPATH=. python minizero/learner/train.py tictactoe e6_ttt e6_ttt/e6_ttt.cfg
+[2026/12/22_20:36:44.091] [SelfPlay Progress] 200 / 200
+[2026/12/22_20:36:44.091] [SelfPlay] Finished.
+[2026/12/22_20:36:44.091] [SelfPlay # Finished Games] 200
+[2026/12/22_20:36:44.091] [SelfPlay Min. Game Lengths] 5
+[2026/12/22_20:36:44.091] [SelfPlay Max. Game Lengths] 9
+[2026/12/22_20:36:44.091] [SelfPlay Avg. Game Lengths] 6.760000
+[2026/12/22_20:36:44.091] [SelfPlay Std. Game Lengths] 1.425680
+[2026/12/22_20:36:44.091] [SelfPlay Min. Game Returns] -1.000000
+[2026/12/22_20:36:44.091] [SelfPlay Max. Game Returns] 1.000000
+[2026/12/22_20:36:44.091] [SelfPlay Avg. Game Returns] 0.380000
+[2026/12/22_20:36:44.091] [SelfPlay Std. Game Returns] 0.824012
+[2026/12/22_20:36:44.091] [Optimization] Start.
+[2026-12-22 20:36:44] [command] update_config zero_current_iteration=1
+[2026-12-22 20:36:44] [command] train weight_iter_0.pkl 1 1
+[2026-12-22 20:36:45] [Iteration] =====1=====
+[2026-12-22 20:36:45] nn step 100, lr: 0.02.
+	loss_policy: 1.91771
+	accuracy_policy: 0.2648
+	loss_value: 0.58525
+Optimization_Done 100
+[2026/12/22_20:36:45.865] [Optimization] Finished.
+[2026/12/22_20:36:45.865] [Iteration] =====2=====
+[2026/12/22_20:36:45.865] [SelfPlay] Start 100
+[2026/12/22_20:36:45.965] [SelfPlay Progress] 50 / 200
+[2026/12/22_20:36:46.162] [SelfPlay Game Buffer] 50 games
+[2026/12/22_20:36:46.165] [SelfPlay Progress] 100 / 200
+[2026/12/22_20:36:46.265] [SelfPlay Progress] 150 / 200
+[2026/12/22_20:36:46.365] [SelfPlay Progress] 200 / 200
+[2026/12/22_20:36:46.365] [SelfPlay] Finished.
+[2026/12/22_20:36:46.365] [SelfPlay # Finished Games] 200
+[2026/12/22_20:36:46.365] [SelfPlay Min. Game Lengths] 3
+[2026/12/22_20:36:46.365] [SelfPlay Max. Game Lengths] 9
+[2026/12/22_20:36:46.365] [SelfPlay Avg. Game Lengths] 6.700000
+[2026/12/22_20:36:46.365] [SelfPlay Std. Game Lengths] 1.923146
+[2026/12/22_20:36:46.365] [SelfPlay Min. Game Returns] -1.000000
+[2026/12/22_20:36:46.365] [SelfPlay Max. Game Returns] 1.000000
+[2026/12/22_20:36:46.365] [SelfPlay Avg. Game Returns] 0.465000
+[2026/12/22_20:36:46.365] [SelfPlay Std. Game Returns] 0.656452
+[2026/12/22_20:36:46.365] [Optimization] Start.
+[2026-12-22 20:36:46] [command] update_config zero_current_iteration=2
+[2026-12-22 20:36:46] [command] train weight_iter_100.pkl 1 2
+[2026-12-22 20:36:46] [Iteration] =====2=====
+[2026-12-22 20:36:47] nn step 200, lr: 0.02.
+	loss_policy: 1.6073
+	accuracy_policy: 0.42507
+	loss_value: 0.39366
+Optimization_Done 200
+[2026/12/22_20:36:47.245] [Optimization] Finished.
+[2026/12/22_20:36:47.245] [Iteration] =====3=====
+[2026/12/22_20:36:47.245] [SelfPlay] Start 200
+[2026/12/22_20:36:47.345] [SelfPlay Progress] 50 / 200
+[2026/12/22_20:36:47.535] [SelfPlay Game Buffer] 50 games
+[2026/12/22_20:36:47.546] [SelfPlay Progress] 100 / 200
+[2026/12/22_20:36:47.646] [SelfPlay Progress] 150 / 200
+[2026/12/22_20:36:47.746] [SelfPlay Progress] 200 / 200
+[2026/12/22_20:36:47.746] [SelfPlay] Finished.
+[2026/12/22_20:36:47.746] [SelfPlay # Finished Games] 200
+[2026/12/22_20:36:47.746] [SelfPlay Min. Game Lengths] 3
+[2026/12/22_20:36:47.746] [SelfPlay Max. Game Lengths] 9
+[2026/12/22_20:36:47.746] [SelfPlay Avg. Game Lengths] 8.140000
+[2026/12/22_20:36:47.746] [SelfPlay Std. Game Lengths] 1.765214
+[2026/12/22_20:36:47.746] [SelfPlay Min. Game Returns] 0.000000
+[2026/12/22_20:36:47.746] [SelfPlay Max. Game Returns] 1.000000
+[2026/12/22_20:36:47.746] [SelfPlay Avg. Game Returns] 0.210000
+[2026/12/22_20:36:47.746] [SelfPlay Std. Game Returns] 0.408330
+[2026/12/22_20:36:47.746] [Optimization] Start.
+[2026-12-22 20:36:48] [command] update_config zero_current_iteration=3
+[2026-12-22 20:36:48] [command] train weight_iter_200.pkl 1 3
+[2026-12-22 20:36:48] [Iteration] =====3=====
+[2026-12-22 20:36:48] nn step 300, lr: 0.02.
+	loss_policy: 1.40448
+	accuracy_policy: 0.5306
+	loss_value: 0.25965
+Optimization_Done 300
+[2026/12/22_20:36:48.638] [Optimization] Finished.
+[2026/12/22_20:36:48.638] [Iteration] =====4=====
+[2026/12/22_20:36:48.638] [SelfPlay] Start 300
+[2026/12/22_20:36:48.824] [SelfPlay Game Buffer] 50 games
+[2026/12/22_20:36:48.838] [SelfPlay Progress] 50 / 200
+[2026/12/22_20:36:49.038] [SelfPlay Progress] 100 / 200
+[2026/12/22_20:36:49.138] [SelfPlay Progress] 150 / 200
+[2026/12/22_20:36:49.238] [SelfPlay Progress] 200 / 200
+[2026/12/22_20:36:49.238] [SelfPlay] Finished.
+[2026/12/22_20:36:49.238] [SelfPlay # Finished Games] 200
+[2026/12/22_20:36:49.238] [SelfPlay Min. Game Lengths] 5
+[2026/12/22_20:36:49.238] [SelfPlay Max. Game Lengths] 9
+[2026/12/22_20:36:49.238] [SelfPlay Avg. Game Lengths] 8.795000
+[2026/12/22_20:36:49.238] [SelfPlay Std. Game Lengths] 0.703884
+[2026/12/22_20:36:49.238] [SelfPlay Min. Game Returns] -1.000000
+[2026/12/22_20:36:49.238] [SelfPlay Max. Game Returns] 1.000000
+[2026/12/22_20:36:49.238] [SelfPlay Avg. Game Returns] 0.015000
+[2026/12/22_20:36:49.238] [SelfPlay Std. Game Returns] 0.291892
+[2026/12/22_20:36:49.238] [Optimization] Start.
+[2026-12-22 20:36:49] [command] update_config zero_current_iteration=4
+[2026-12-22 20:36:49] [command] train weight_iter_300.pkl 1 4
+[2026-12-22 20:36:49] [Iteration] =====4=====
+[2026-12-22 20:36:50] nn step 400, lr: 0.02.
+	loss_policy: 1.27312
+	accuracy_policy: 0.58756
+	loss_value: 0.20122
+Optimization_Done 400
+[2026/12/22_20:36:50.169] [Optimization] Finished.
+[2026/12/22_20:36:50.169] [Iteration] =====5=====
+[2026/12/22_20:36:50.169] [SelfPlay] Start 400
+[2026/12/22_20:36:50.369] [SelfPlay Progress] 50 / 200
+[2026/12/22_20:36:50.469] [SelfPlay Progress] 100 / 200
+[2026/12/22_20:36:50.670] [SelfPlay Progress] 150 / 200
+[2026/12/22_20:36:50.770] [SelfPlay Progress] 200 / 200
+[2026/12/22_20:36:50.770] [SelfPlay] Finished.
+[2026/12/22_20:36:50.770] [SelfPlay # Finished Games] 200
+[2026/12/22_20:36:50.770] [SelfPlay Min. Game Lengths] 5
+[2026/12/22_20:36:50.770] [SelfPlay Max. Game Lengths] 9
+[2026/12/22_20:36:50.770] [SelfPlay Avg. Game Lengths] 8.890000
+[2026/12/22_20:36:50.770] [SelfPlay Std. Game Lengths] 0.537910
+[2026/12/22_20:36:50.770] [SelfPlay Min. Game Returns] -1.000000
+[2026/12/22_20:36:50.770] [SelfPlay Max. Game Returns] 1.000000
+[2026/12/22_20:36:50.770] [SelfPlay Avg. Game Returns] 0.005000
+[2026/12/22_20:36:50.770] [SelfPlay Std. Game Returns] 0.212605
+[2026/12/22_20:36:50.770] [Optimization] Start.
+[2026-12-22 20:36:51] [command] update_config zero_current_iteration=5
+[2026-12-22 20:36:51] [command] train weight_iter_400.pkl 1 5
+[2026-12-22 20:36:51] [Iteration] =====5=====
+[2026-12-22 20:36:51] nn step 500, lr: 0.02.
+	loss_policy: 1.19632
+	accuracy_policy: 0.61077
+	loss_value: 0.1633
+Optimization_Done 500
+[2026/12/22_20:36:51.643] [Optimization] Finished.
+Training successfully completed!
+Latest model: e6_ttt/model/weight_iter_500.pt

@@ -1,0 +1,80 @@
+{
+  "run_id": "E6-run01",
+  "date": "2026-12-23T15:55:21",
+  "git_commit": "50dd862d76bfcec2c03ad494289145c3c35a4439",
+  "git_dirty": true,
+  "python": "3.12.3",
+  "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor",
+  "threads_used": 1,
+  "logical_cpus": 16,
+  "config": {
+    "minizero_commit": "06bcbef",
+    "image": "rlglab/minizero:latest (CUDA 12.9.1, torch 2.9)",
+    "algorithm": "az",
+    "actor_num_simulation": 50,
+    "nn_num_blocks": 1,
+    "nn_num_hidden_channels": 256,
+    "zero_num_games_per_iteration": 2000,
+    "learner_training_step": 500,
+    "learner_batch_size": 1024,
+    "iterations": 3
+  },
+  "results": {
+    "tictactoe_sanity": {
+      "iterations": 5,
+      "games_per_iter": 200,
+      "seconds": 9,
+      "loss_value": [
+        0.585,
+        0.394,
+        0.26,
+        0.201,
+        0.163
+      ],
+      "avg_game_length_last": 8.89,
+      "avg_return_last": 0.005
+    },
+    "surakarta": {
+      "selfplay_seconds_per_iter": [
+        368,
+        374,
+        367
+      ],
+      "optimization_seconds_per_iter": [
+        6.6,
+        6.0,
+        6.0
+      ],
+      "avg_game_length": [
+        174.5,
+        177.7,
+        172.9
+      ],
+      "min_game_length": 50,
+      "max_game_length": [
+        359,
+        386,
+        420
+      ],
+      "games_per_hour": 19600,
+      "positions_per_hour_approx": 3400000.0,
+      "training_steps_per_hour_approx": 300000.0,
+      "loss_value_end_iter": [
+        0.807,
+        0.826,
+        0.833
+      ],
+      "loss_policy_end_iter": [
+        3.601,
+        3.462,
+        3.391
+      ],
+      "accuracy_policy_end_iter": [
+        0.06,
+        0.065,
+        0.068
+      ]
+    }
+  },
+  "gpu": "RTX 5080 (driver 595.99.02)"
+}

@@ -1,0 +1,289 @@
+== E6-run01 mulai 2026-12-22 14:22:38 ==
+[14:22:38] Langkah 1/4: unduh image rlglab/minizero:latest
+latest: Pulling from rlglab/minizero
+6549a83be1e0: Pulling fs layer
+69ed889ca584: Pulling fs layer
+f4efab12f4e8: Pulling fs layer
+7eb010f4bfa0: Pulling fs layer
+e39223edb6d4: Pulling fs layer
+fe0519e81d20: Pulling fs layer
+528be669b3e6: Pulling fs layer
+cf7979b2359a: Pulling fs layer
+8ea5fd421fac: Pulling fs layer
+4a20f2253cd0: Pulling fs layer
+c44cd8abfcd6: Pulling fs layer
+5de956dea272: Pulling fs layer
+11b5596a2004: Pulling fs layer
+2483f68b03fd: Pulling fs layer
+6549a83be1e0: Download complete
+fe0519e81d20: Download complete
+4a20f2253cd0: Download complete
+7eb010f4bfa0: Download complete
+5de956dea272: Download complete
+69ed889ca584: Download complete
+c44cd8abfcd6: Download complete
+2483f68b03fd: Download complete
+e39223edb6d4: Download complete
+528be669b3e6: Download complete
+8ea5fd421fac: Download complete
+fe0519e81d20: Pull complete
+4a20f2253cd0: Pull complete
+5de956dea272: Pull complete
+8ea5fd421fac: Pull complete
+f4efab12f4e8: Download complete
+cf7979b2359a: Download complete
+7eb010f4bfa0: Pull complete
+cf7979b2359a: Pull complete
+528be669b3e6: Pull complete
+f4efab12f4e8: Pull complete
+11b5596a2004: Download complete
+69ed889ca584: Pull complete
+c44cd8abfcd6: Pull complete
+11b5596a2004: Pull complete
+2483f68b03fd: Pull complete
+6549a83be1e0: Pull complete
+e39223edb6d4: Pull complete
+Digest: sha256:23b6b952e4b25e922361ecaf444a6234ca31fd952a4c019899bfa2f358a227f1
+Status: Downloaded newer image for rlglab/minizero:latest
+docker.io/rlglab/minizero:latest
+[19:57:19] unduh selesai (exit 0)
+== E6 tahap build 2026-12-22 20:35:03 ==
+[20:35:03] build mulai (MiniZero 06bcbef 2026-11-27)
+[20:35:03] build tictactoe ...
+game type: tictactoe
+[  3%] Building CXX object minizero/utils/CMakeFiles/utils.dir/sgf_loader.cpp.o
+[  5%] Building CXX object minizero/utils/CMakeFiles/utils.dir/random.cpp.o
+[  5%] Building CXX object minizero/config/CMakeFiles/config.dir/configuration.cpp.o
+[  7%] Building CXX object minizero/config/CMakeFiles/config.dir/configure_loader.cpp.o
+[  8%] Linking CXX static library ../../libutils.a
+[ 10%] Linking CXX static library ../../libconfig.a
+[ 10%] Built target utils
+[ 10%] Built target config
+[ 12%] Building CXX object minizero/network/CMakeFiles/network.dir/network.cpp.o
+[ 14%] Building CXX object minizero/zero/CMakeFiles/zero.dir/zero_server.cpp.o
+[ 16%] Building CXX object minizero/environment/CMakeFiles/environment.dir/amazons/amazons.cpp.o
+[ 17%] Building CXX object minizero/environment/CMakeFiles/environment.dir/atari/atari.cpp.o
+[ 19%] Building CXX object minizero/environment/CMakeFiles/environment.dir/atari/obs_recover.cpp.o
+[ 21%] Building CXX object minizero/environment/CMakeFiles/environment.dir/base/base_env.cpp.o
+[ 23%] Building CXX object minizero/environment/CMakeFiles/environment.dir/atari/obs_remover.cpp.o
+[ 26%] Building CXX object minizero/environment/CMakeFiles/environment.dir/breakthrough/breakthrough.cpp.o
+[ 26%] Building CXX object minizero/environment/CMakeFiles/environment.dir/clobber/clobber.cpp.o
+[ 28%] Building CXX object minizero/environment/CMakeFiles/environment.dir/conhex/conhex.cpp.o
+[ 30%] Building CXX object minizero/environment/CMakeFiles/environment.dir/conhex/conhex_graph.cpp.o
+[ 32%] Building CXX object minizero/environment/CMakeFiles/environment.dir/conhex/conhex_graph_cell.cpp.o
+[ 35%] Building CXX object minizero/environment/CMakeFiles/environment.dir/connect6/connect6.cpp.o
+[ 35%] Building CXX object minizero/environment/CMakeFiles/environment.dir/conhex/disjoint_set_union.cpp.o
+[ 37%] Building CXX object minizero/environment/CMakeFiles/environment.dir/dotsandboxes/dotsandboxes.cpp.o
+[ 39%] Building CXX object minizero/environment/CMakeFiles/environment.dir/go/go.cpp.o
+[ 41%] Building CXX object minizero/environment/CMakeFiles/environment.dir/gomoku/gomoku.cpp.o
+[ 42%] Building CXX object minizero/environment/CMakeFiles/environment.dir/go/go_data_structure_check.cpp.o
+[ 44%] Building CXX object minizero/environment/CMakeFiles/environment.dir/havannah/havannah.cpp.o
+[ 46%] Building CXX object minizero/environment/CMakeFiles/environment.dir/hex/hex.cpp.o
+[ 48%] Building CXX object minizero/environment/CMakeFiles/environment.dir/killallgo/killallgo.cpp.o
+[ 50%] Building CXX object minizero/environment/CMakeFiles/environment.dir/killallgo/killallgo_seki_7x7.cpp.o
+[ 51%] Building CXX object minizero/environment/CMakeFiles/environment.dir/linesofaction/linesofaction.cpp.o
+[ 53%] Building CXX object minizero/environment/CMakeFiles/environment.dir/othello/othello.cpp.o
+[ 55%] Building CXX object minizero/environment/CMakeFiles/environment.dir/rubiks/rubiks.cpp.o
+[ 57%] Building CXX object minizero/environment/CMakeFiles/environment.dir/santorini/board.cpp.o
+[ 58%] Building CXX object minizero/environment/CMakeFiles/environment.dir/santorini/santorini.cpp.o
+[ 60%] Building CXX object minizero/environment/CMakeFiles/environment.dir/stochastic/puzzle2048/puzzle2048.cpp.o
+[ 62%] Building CXX object minizero/environment/CMakeFiles/environment.dir/stochastic/tetrisblockpuzzle/tetrisblockpuzzle.cpp.o
+[ 64%] Building CXX object minizero/environment/CMakeFiles/environment.dir/surakarta/surakarta.cpp.o
+[ 66%] Building CXX object minizero/environment/CMakeFiles/environment.dir/tictactoe/tictactoe.cpp.o
+[ 67%] Linking CXX static library ../../libenvironment.a
+[ 67%] Built target environment
+[ 71%] Building CXX object minizero/learner/CMakeFiles/minizero_py.dir/pybind.cpp.o
+[ 71%] Building CXX object minizero/learner/CMakeFiles/minizero_py.dir/data_loader.cpp.o
+[ 73%] Building CXX object minizero/learner/CMakeFiles/learner.dir/data_loader.cpp.o
+[ 75%] Linking CXX static library ../../libzero.a
+[ 75%] Built target zero
+[ 76%] Linking CXX static library ../../liblearner.a
+[ 76%] Built target learner
+[ 78%] Linking CXX static library ../../libnetwork.a
+[ 78%] Built target network
+[ 80%] Building CXX object minizero/actor/CMakeFiles/actor.dir/actor_group.cpp.o
+[ 82%] Building CXX object minizero/actor/CMakeFiles/actor.dir/base_actor.cpp.o
+[ 83%] Building CXX object minizero/actor/CMakeFiles/actor.dir/gumbel_zero.cpp.o
+[ 85%] Building CXX object minizero/actor/CMakeFiles/actor.dir/mcts.cpp.o
+[ 87%] Building CXX object minizero/actor/CMakeFiles/actor.dir/zero_actor.cpp.o
+[ 89%] Linking CXX shared module ../../minizero_py.cpython-310-x86_64-linux-gnu.so
+[ 89%] Built target minizero_py
+[ 91%] Linking CXX static library ../../libactor.a
+[ 91%] Built target actor
+[ 92%] Building CXX object minizero/console/CMakeFiles/console.dir/console.cpp.o
+[ 94%] Building CXX object minizero/console/CMakeFiles/console.dir/mode_handler.cpp.o
+[ 96%] Linking CXX static library ../../libconsole.a
+[ 96%] Built target console
+[ 98%] Building CXX object minizero/CMakeFiles/minizero.dir/minizero.cpp.o
+[100%] Linking CXX executable ../minizero_tictactoe
+[100%] Built target minizero
+[20:35:38] build tictactoe selesai (exit 0)
+[20:35:38] build surakarta ...
+game type: surakarta
+[  5%] Building CXX object minizero/config/CMakeFiles/config.dir/configure_loader.cpp.o
+[  5%] Building CXX object minizero/config/CMakeFiles/config.dir/configuration.cpp.o
+[  5%] Building CXX object minizero/utils/CMakeFiles/utils.dir/sgf_loader.cpp.o
+[  7%] Building CXX object minizero/utils/CMakeFiles/utils.dir/random.cpp.o
+[  8%] Linking CXX static library ../../libutils.a
+[ 10%] Linking CXX static library ../../libconfig.a
+[ 10%] Built target utils
+[ 12%] Building CXX object minizero/network/CMakeFiles/network.dir/network.cpp.o
+[ 12%] Built target config
+[ 14%] Building CXX object minizero/zero/CMakeFiles/zero.dir/zero_server.cpp.o
+[ 16%] Building CXX object minizero/environment/CMakeFiles/environment.dir/amazons/amazons.cpp.o
+[ 17%] Building CXX object minizero/environment/CMakeFiles/environment.dir/atari/atari.cpp.o
+[ 19%] Building CXX object minizero/environment/CMakeFiles/environment.dir/atari/obs_recover.cpp.o
+[ 21%] Building CXX object minizero/environment/CMakeFiles/environment.dir/base/base_env.cpp.o
+[ 23%] Building CXX object minizero/environment/CMakeFiles/environment.dir/atari/obs_remover.cpp.o
+[ 25%] Building CXX object minizero/environment/CMakeFiles/environment.dir/breakthrough/breakthrough.cpp.o
+[ 26%] Building CXX object minizero/environment/CMakeFiles/environment.dir/clobber/clobber.cpp.o
+[ 28%] Building CXX object minizero/environment/CMakeFiles/environment.dir/conhex/conhex.cpp.o
+[ 30%] Building CXX object minizero/environment/CMakeFiles/environment.dir/conhex/conhex_graph.cpp.o
+[ 32%] Building CXX object minizero/environment/CMakeFiles/environment.dir/conhex/conhex_graph_cell.cpp.o
+[ 33%] Building CXX object minizero/environment/CMakeFiles/environment.dir/conhex/disjoint_set_union.cpp.o
+[ 35%] Building CXX object minizero/environment/CMakeFiles/environment.dir/connect6/connect6.cpp.o
+[ 37%] Building CXX object minizero/environment/CMakeFiles/environment.dir/dotsandboxes/dotsandboxes.cpp.o
+[ 39%] Building CXX object minizero/environment/CMakeFiles/environment.dir/go/go.cpp.o
+[ 41%] Building CXX object minizero/environment/CMakeFiles/environment.dir/go/go_data_structure_check.cpp.o
+[ 42%] Building CXX object minizero/environment/CMakeFiles/environment.dir/gomoku/gomoku.cpp.o
+[ 44%] Building CXX object minizero/environment/CMakeFiles/environment.dir/havannah/havannah.cpp.o
+[ 46%] Building CXX object minizero/environment/CMakeFiles/environment.dir/hex/hex.cpp.o
+[ 48%] Building CXX object minizero/environment/CMakeFiles/environment.dir/killallgo/killallgo.cpp.o
+[ 50%] Building CXX object minizero/environment/CMakeFiles/environment.dir/killallgo/killallgo_seki_7x7.cpp.o
+[ 51%] Building CXX object minizero/environment/CMakeFiles/environment.dir/linesofaction/linesofaction.cpp.o
+[ 53%] Building CXX object minizero/environment/CMakeFiles/environment.dir/othello/othello.cpp.o
+[ 55%] Building CXX object minizero/environment/CMakeFiles/environment.dir/rubiks/rubiks.cpp.o
+[ 57%] Building CXX object minizero/environment/CMakeFiles/environment.dir/santorini/board.cpp.o
+[ 58%] Building CXX object minizero/environment/CMakeFiles/environment.dir/santorini/santorini.cpp.o
+[ 60%] Building CXX object minizero/environment/CMakeFiles/environment.dir/stochastic/puzzle2048/puzzle2048.cpp.o
+[ 62%] Building CXX object minizero/environment/CMakeFiles/environment.dir/stochastic/tetrisblockpuzzle/tetrisblockpuzzle.cpp.o
+[ 64%] Building CXX object minizero/environment/CMakeFiles/environment.dir/surakarta/surakarta.cpp.o
+[ 66%] Building CXX object minizero/environment/CMakeFiles/environment.dir/tictactoe/tictactoe.cpp.o
+[ 67%] Linking CXX static library ../../libenvironment.a
+[ 69%] Linking CXX static library ../../libzero.a
+[ 69%] Built target zero
+[ 69%] Built target environment
+[ 71%] Building CXX object minizero/learner/CMakeFiles/learner.dir/data_loader.cpp.o
+[ 75%] Building CXX object minizero/learner/CMakeFiles/minizero_py.dir/data_loader.cpp.o
+[ 75%] Building CXX object minizero/learner/CMakeFiles/minizero_py.dir/pybind.cpp.o
+[ 76%] Linking CXX static library ../../liblearner.a
+[ 76%] Built target learner
+[ 78%] Linking CXX static library ../../libnetwork.a
+[ 78%] Built target network
+[ 82%] Building CXX object minizero/actor/CMakeFiles/actor.dir/base_actor.cpp.o
+[ 82%] Building CXX object minizero/actor/CMakeFiles/actor.dir/actor_group.cpp.o
+[ 83%] Building CXX object minizero/actor/CMakeFiles/actor.dir/gumbel_zero.cpp.o
+[ 85%] Building CXX object minizero/actor/CMakeFiles/actor.dir/zero_actor.cpp.o
+[ 87%] Building CXX object minizero/actor/CMakeFiles/actor.dir/mcts.cpp.o
+[ 89%] Linking CXX shared module ../../minizero_py.cpython-310-x86_64-linux-gnu.so
+[ 89%] Built target minizero_py
+[ 91%] Linking CXX static library ../../libactor.a
+[ 91%] Built target actor
+[ 92%] Building CXX object minizero/console/CMakeFiles/console.dir/mode_handler.cpp.o
+[ 94%] Building CXX object minizero/console/CMakeFiles/console.dir/console.cpp.o
+[ 96%] Linking CXX static library ../../libconsole.a
+[ 96%] Built target console
+[ 98%] Building CXX object minizero/CMakeFiles/minizero.dir/minizero.cpp.o
+[100%] Linking CXX executable ../minizero_surakarta
+[100%] Built target minizero
+[20:36:12] build surakarta selesai (exit 0)
+-rwxr-xr-x 1 pclab212 pclab212   541624 Dec 22 20:35 /home/pclab212/project/MIni-Research/Rise_Project/minizero/build/surakarta/minizero_py.cpython-310-x86_64-linux-gnu.so
+-rwxr-xr-x 1 pclab212 pclab212 37299768 Dec 22 20:36 /home/pclab212/project/MIni-Research/Rise_Project/minizero/build/surakarta/minizero_surakarta
+-rwxr-xr-x 1 pclab212 pclab212   521016 Dec 22 20:35 /home/pclab212/project/MIni-Research/Rise_Project/minizero/build/tictactoe/minizero_py.cpython-310-x86_64-linux-gnu.so
+-rwxr-xr-x 1 pclab212 pclab212 36884984 Dec 22 20:35 /home/pclab212/project/MIni-Research/Rise_Project/minizero/build/tictactoe/minizero_tictactoe
+[20:36:12] TAHAP BUILD SELESAI
+[20:36:19] build surakarta diulang (sebelumnya terputus)
+[ 80%] Built target minizero_py
+[ 91%] Built target actor
+[ 96%] Built target console
+[ 98%] Linking CXX executable ../minizero_surakarta
+[100%] Built target minizero
+[20:36:22] build surakarta selesai
+[20:36:38] Langkah 3/4: training uji tictactoe (AZ, 5 iterasi x 200 game)
+exit 0
+[20:37:06] tictactoe lulus: loss_value 0,59 -> 0,16, panjang game -> 8,9, hasil rata-rata -> 0 (seri)
+[20:37:06] Langkah 4/4: training singkat Surakarta (AZ bawaan: 50 simulasi, 1 blok x 256, 2000 game/iterasi, 3 iterasi)
+program_quiet=false # true for silencing the error message
+[2026/12/22_20:37:10.514] [Iteration] =====1=====
+[20:40:13] TRAINING SURAKARTA SELESAI
+[20:40:16] DIHENTIKAN (PC akan dimatikan): iterasi 1 Surakarta belum selesai setelah ~3,5 menit; 980 game self-play tercatat. Dilanjutkan sesi berikutnya.
+== E6 langkah 4 diulang 2026-12-23 15:36:07 ==
+[15:36:09] training Surakarta mulai (3 iterasi x 2000 game)
+  program_quiet=false # true for silencing the error message
+  [2026/12/23_15:36:15.129] [Iteration] =====1=====
+[15:37:09]   iterasi 1: 272 / 2000 game selesai
+[15:38:09]   iterasi 1: 615 / 2000 game selesai
+[15:39:09]   iterasi 1: 942 / 2000 game selesai
+[15:40:09]   iterasi 1: 1278 / 2000 game selesai
+[15:41:09]   iterasi 1: 1608 / 2000 game selesai
+[15:42:09]   iterasi 1: 1924 / 2000 game selesai
+  [2026/12/23_15:42:23.134] [SelfPlay Avg. Game Lengths] 174.539500
+  [2026/12/23_15:42:23.134] [SelfPlay Avg. Game Returns] -0.025000
+  [2026-12-23 15:42:23] [Iteration] =====1=====
+  	loss_policy: 5.18407
+  	accuracy_policy: 0.02828
+  	loss_value: 0.89412
+  	loss_policy: 3.93493
+  	accuracy_policy: 0.04941
+  	loss_value: 0.84444
+  	loss_policy: 3.72755
+  	accuracy_policy: 0.05361
+  	loss_value: 0.82666
+  	loss_policy: 3.64598
+  	accuracy_policy: 0.05597
+  	loss_value: 0.82015
+  	loss_policy: 3.60096
+  	accuracy_policy: 0.05988
+  	loss_value: 0.8065
+  [2026/12/23_15:42:29.761] [Iteration] =====2=====
+[15:43:09]   iterasi 2: 213 / 2000 game selesai
+[15:44:09]   iterasi 2: 535 / 2000 game selesai
+[15:45:09]   iterasi 2: 845 / 2000 game selesai
+[15:46:09]   iterasi 2: 1177 / 2000 game selesai
+[15:47:09]   iterasi 2: 1497 / 2000 game selesai
+[15:48:09]   iterasi 2: 1814 / 2000 game selesai
+  [2026/12/23_15:48:43.939] [SelfPlay Avg. Game Lengths] 177.690000
+  [2026/12/23_15:48:43.939] [SelfPlay Avg. Game Returns] 0.009000
+  [2026-12-23 15:48:43] [Iteration] =====2=====
+  	loss_policy: 3.52527
+  	accuracy_policy: 0.06286
+  	loss_value: 0.8426
+  	loss_policy: 3.50984
+  	accuracy_policy: 0.06295
+  	loss_value: 0.83595
+  	loss_policy: 3.48636
+  	accuracy_policy: 0.06333
+  	loss_value: 0.8305
+  	loss_policy: 3.46922
+  	accuracy_policy: 0.06475
+  	loss_value: 0.82947
+  	loss_policy: 3.46156
+  	accuracy_policy: 0.06538
+  	loss_value: 0.82576
+  [2026/12/23_15:48:49.903] [Iteration] =====3=====
+[15:49:09]   iterasi 3: 113 / 2000 game selesai
+[15:50:09]   iterasi 3: 442 / 2000 game selesai
+[15:51:09]   iterasi 3: 768 / 2000 game selesai
+[15:52:09]   iterasi 3: 1093 / 2000 game selesai
+[15:53:09]   iterasi 3: 1421 / 2000 game selesai
+[15:54:09]   iterasi 3: 1738 / 2000 game selesai
+  [2026/12/23_15:54:57.232] [SelfPlay Avg. Game Lengths] 172.867500
+  [2026/12/23_15:54:57.232] [SelfPlay Avg. Game Returns] 0.019500
+  [2026-12-23 15:54:57] [Iteration] =====3=====
+  	loss_policy: 3.42593
+  	accuracy_policy: 0.0656
+  	loss_value: 0.83913
+  	loss_policy: 3.41663
+  	accuracy_policy: 0.06536
+  	loss_value: 0.83317
+  	loss_policy: 3.4052
+  	accuracy_policy: 0.06596
+  	loss_value: 0.83042
+  	loss_policy: 3.39473
+  	accuracy_policy: 0.06782
+  	loss_value: 0.83236
+  	loss_policy: 3.39106
+  	accuracy_policy: 0.06753
+  	loss_value: 0.83303
+  Training successfully completed!
+[15:55:03] TRAINING SURAKARTA SELESAI

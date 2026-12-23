@@ -135,6 +135,7 @@ Prinsip: **hasil yang tidak bisa diulang tidak boleh masuk paper.** Simpan seed,
 - **Langkah:** ikuti README `rlglab/minizero`, lalu jalankan training singkat pada game yang sudah didukung (misalnya Othello) dengan konfigurasi kecil.
 - **Catat:** cara instalasi yang berhasil (WSL2/Docker/Linux), versi, dan throughput (game self-play per jam, langkah training per jam).
 - **Berhasil jika:** training berjalan, loss turun, dan agen hasil training mengalahkan agen acak.
+- ✅ **Selesai (E6-run01, 2026-12-23):** Linux + Docker 29.1.3 + NVIDIA Container Toolkit 1.20.3, image `rlglab/minizero:latest` (CUDA 12.9.1, PyTorch 2.9). Uji kewarasan memakai **tictactoe** (agen belajar bermain seri sempurna); throughput diukur langsung di **Surakarta** (aturan asli MiniZero). Self-play ±19.600 game/jam (≈ 98% waktu iterasi), training ±300.000 langkah/jam.
 
 ### E7. Environment Surakarta di MiniZero
 - **Tujuan:** menambahkan Surakarta (6×6 dan varian kecil) sebagai environment MiniZero.
@@ -162,15 +163,18 @@ Prinsip: **hasil yang tidak bisa diulang tidak boleh masuk paper.** Simpan seed,
 - **Verifikasi:** perft lewat environment MiniZero harus **identik** dengan E1. Kalau berbeda, environment-nya salah.
 - **Berhasil jika:** perft identik dan permainan acak berjalan sampai selesai tanpa error.
 
-### E8. Pilot training di varian 4×4
-- **Tujuan:** murah dan cepat, untuk mengukur throughput dan memastikan agen benar-benar belajar.
-- **Langkah:** latih agen AlphaZero (atau Gumbel AlphaZero) di 4×4 dengan network kecil.
+### E8. Pilot training 6×6
+- **Diubah (2026-12-23):** semula di varian 4×4, sekarang langsung di **6×6**, karena E5 (papan kecil) ditunda dan environment Surakarta MiniZero sudah identik dengan engine kita (E7.1).
+- **Tujuan:** murah dan cepat (beberapa jam, misalnya semalam), untuk memastikan agen Surakarta benar-benar makin kuat dan memperkirakan biaya training penuh (E9).
+- **Syarat:** E7 selesai (aturan akhir MiniZero diubah menjadi seri seperti DB), supaya agen pilot dilatih dengan aturan yang sama dengan K1.
+- **Langkah:** AlphaZero dengan network kecil (misalnya 3 blok, mengikuti paper MiniZero) dan simulasi sedikit; simpan checkpoint setiap beberapa iterasi.
 - **Ukur:**
-  - throughput (game per jam);
-  - win rate melawan agen acak dan melawan agen "selalu menangkap jika bisa";
-  - akurasi terhadap solusi lengkap E5.
-- **Kegunaan:** dari throughput di sini, **perkirakan** waktu GPU untuk 6×6 sebelum menjalankan E9.
-- **Berhasil jika:** win rate melawan agen acak > 95% dan meningkat seiring training.
+  - throughput (game self-play per jam, langkah training per jam), dibandingkan dengan angka E6;
+  - kurva loss (value dan policy) dan panjang permainan per iterasi;
+  - win rate checkpoint terhadap agen acak dan agen "selalu menangkap jika bisa", serta antar checkpoint;
+  - **uji awal K3:** akurasi tanda value dan *blunder rate* checkpoint pada sampel kecil posisi DB (E10), dari network mentah. Ini memberi gambaran awal apakah kesalahan bisa diukur.
+- **Kegunaan:** dari throughput dan kurva belajar, **perkirakan** waktu GPU untuk E9 dan isi timeline proposal.
+- **Berhasil jika:** win rate melawan agen acak > 95% dan naik antar checkpoint; loss turun.
 
 ### E9. Training 6×6
 - **Langkah:** training penuh dengan konfigurasi yang dicatat. **Simpan checkpoint secara berkala** (misalnya setiap N iterasi), karena K3 membutuhkan agen di berbagai tingkat kekuatan.
@@ -230,7 +234,7 @@ Analisis tambahan: *blunder rate* sebagai fungsi bertingkat dari jarak, jumlah l
 - **Checkpoint:** minimal 3 (awal, tengah, akhir training).
 - **Kategori posisi:** L / N / Q, ditambah variabel bertingkat jarak, loop, panjang lintasan.
 
-**Kontrol:** jalankan evaluasi yang sama pada **4×4** (E5 + E8). Di sana ground truth lengkap untuk seluruh permainan, jadi hasil 6×6 bisa dibandingkan dengan papan kecil.
+**Kontrol papan kecil (4×4, E5):** ditunda bersama E5; evaluasi hanya di 6×6.
 
 ### E12. Uji H1
 - **Uji:** dua proporsi (*blunder rate* L vs N), untuk setiap kondisi. Laporkan **selang kepercayaan 95%** dan besar efek (selisih atau rasio).
@@ -254,7 +258,7 @@ Analisis tambahan: *blunder rate* sebagai fungsi bertingkat dari jarak, jumlah l
 | Risiko | Tanda | Rencana cadangan |
 |---|---|---|
 | MiniZero sulit dijalankan di Windows | E6 gagal | Pakai WSL2/Docker, atau dual-boot Linux. Kalau tetap buntu, jalankan K3 dengan implementasi AlphaZero sederhana sendiri di 4×4 dan laporkan. |
-| Training 6×6 terlalu lama | Perkiraan dari E8 melebihi waktu yang tersedia | Network lebih kecil, simulasi lebih sedikit, atau fokus K3 pada 4×4/5×5 |
+| Training 6×6 terlalu lama | Perkiraan dari E8 melebihi waktu yang tersedia | Network lebih kecil, simulasi lebih sedikit, Gumbel AlphaZero, atau training lebih pendek (pola kesalahan tetap bisa diukur) |
 | Agen hampir sempurna (blunder ≈ 0) | E11: blunder < 0,1% di semua kategori | Pakai network mentah, checkpoint awal, simulasi sedikit, dan posisi DTW panjang; kurva "kapan kesalahan hilang" tetap informatif |
 | Aturan MiniZero ≠ K1 | Agen menilai posisi seri di DB sebagai menang/kalah | Ubah `eval()` agar seri (agen sendiri); untuk agen lab, batasi evaluasi ke posisi menang/kalah di DB (lihat E7) |
 | DB salah | Uji konsistensi gagal | Jangan lanjut ke K3. Bandingkan dengan E2 per kelas untuk mencari bug. |
@@ -269,7 +273,7 @@ Analisis tambahan: *blunder rate* sebagai fungsi bertingkat dari jarak, jumlah l
 E1 ──► E2 ──► E3 ──► E4
               │
               └──► E5 (4×4)
-E6 ──► E7 ──► E8 (4×4) ──► E9 (6×6)
+E6 ──► E7 ──► E8 (pilot 6×6) ──► E9 (6×6 penuh)
                             │
 E3 + E5 ───────────────────►┴──► E10 ──► E11 ──► E12 ──► E13
 ```
@@ -299,6 +303,7 @@ Tambahkan satu baris setiap kali menjalankan percobaan.
 | E3.3-run01 | 2026-12-21 | f5fa73c | C++20 g++ 13.3 Release, OpenMP 16 thread; un-move + benih tangkapan, reduksi 8 simetri; cek silang 2.000 menang/kalah (DTW ≤ 9) + 300 SERI, seed 2026 | DB ≤ 6 bidak: 33.260.236 keadaan wakil (= 265.883.268 keadaan), build 148 s, puncak 884 MB; ≤ 4 bidak identik dengan E2 (0 beda dari 1.737.540, label + DTW); konsistensi 0 gagal dari 33.260.236; cek silang search maju 0 beda; statistik ≤ 4 bidak = E2; DTW terpanjang 3v3 = 23 ply, 2v4 = 21 ply | ✅ | `research/results/E3.3-run01/` |
 | E3.4-run01 | 2026-12-21 | df033ca | C++20 g++ 13.3 Release, OpenMP 16 thread; sama dengan E3.3, max 7 bidak; cek silang 2.000 menang/kalah (DTW ≤ 9) + 300 SERI, seed 2026 | DB ≤ 7 bidak: 296.265.556 keadaan wakil (≈ 2,37 × 10⁹ keadaan), build 837 s, puncak 5,0 GB, file 848 MB; ≤ 4 bidak identik dengan E2 (0 beda dari 1.737.540); konsistensi 0 gagal dari 296.265.556; cek silang 0 beda; statistik = E2 (12 baris) dan = E3.3 (30 baris); DTW terpanjang 3v4/4v3 = 29 ply; 1v6/6v1: pihak 6 bidak yang jalan menang 100 %; total 28,5 menit | ✅ | `research/results/E3.4-run01/` |
 | E3.5-run01 | 2026-12-21 | d018518 | C++20 g++ 13.3 Release, OpenMP 16 thread; resume dari DB E3.4 (≤ 7) + 1v7, 2v6 dari run pertama yang dihentikan (0cdff32, memori 16,7 GB); pendahulu per potongan; cek silang 2.000 + 300, seed 2026 | DB ≤ 8 bidak: 2.217.991.012 keadaan wakil (= 17.741.751.348 keadaan), build kelas 8 bidak 9.716 s (4v4: 4.017 s), puncak build 6,9 GB, puncak semua tahap 13,6 GB, file 11 GB; ≤ 4 bidak identik dengan E2; konsistensi 0 gagal dari 2.217.991.012; cek silang 0 beda; statistik = E2, E3.3, E3.4; DTW terpanjang 4v4 = 35 ply; total 3 j 37 m | ✅ | `research/results/E3.5-run01/` |
+| E6-run01 | 2026-12-23 | 50dd862 | MiniZero `06bcbef`, image `rlglab/minizero:latest` (CUDA 12.9.1, torch 2.9), RTX 5080; tictactoe AZ 5 iterasi × 200 game; Surakarta AZ bawaan (50 simulasi, 1 blok × 256, 2.000 game + 500 langkah training batch 1.024 per iterasi), 3 iterasi | Build tictactoe + Surakarta berhasil. **Tictactoe:** 9 s, loss value 0,59 → 0,16, panjang game → 8,9, hasil rata-rata → 0 (seri sempurna). **Surakarta:** self-play ±6 menit 8 s per 2.000 game (≈ 19.600 game/jam, ≈ 3,4 juta posisi/jam), training 500 langkah ±6 s (≈ 300.000 langkah/jam); panjang game rata-rata 173–178 ply (min 50: berakhir aturan 50 ply tanpa tangkapan, maks 420); loss policy 3,60 → 3,39, akurasi policy 6,0% → 6,8%, loss value ±0,83 (datar, wajar setelah 3 iterasi). Perkiraan kasar 300 iterasi: ±31 jam (50 simulasi, 1 blok); lebih lama dengan 3 blok/200 simulasi, diukur di E8 | ✅ | `research/results/E6-run01/` |
 | E7.1-run01 | 2026-12-22 | ed322e7 | MiniZero `06bcbef` (surakarta.cpp apa adanya, dikompilasi di host g++ 13.3 -O2, stub boost iostreams); 100.000 posisi acak + 1.000 permainan acak, seed 2026 | Perft acuan E1 identik (awal d1–d5 s.d. 2.572.484, B d1–3, M d1–3); daftar langkah identik dengan surakarta_movegen_dump: 0 beda dari 336.154 posisi (8.910.527 langkah, 837.683 tangkapan). Catatan: larangan mengulang posisi MiniZero membuang 256 simpul di awal d4 dan 9.222 di d5; 34 s, puncak 375 MB | ✅ | `research/results/E7.1-run01/` |
 | E10-run01 | 2026-12-23 | f35770f | DB E3.5 (≤8 bidak); 500.000 keadaan wakil acak per kelas (3v3, 4v3, 4v4, 5v3, 6v2), seed 2026; tangkapan penentu = tangkapan pertama pihak menang di jalur optimal | Non-lokal (jarak Chebyshev ≥3 atau ≥2 loop): 42–50% posisi menang, jadi kelompok lokal/non-lokal seimbang. Jarak ≥3: 37–44%; ≥2 loop: 19–25%. Tangkapan penentu langsung (k=0) di 91–96% posisi menang acak; langkah optimal berupa langkah biasa hanya 4–10%. Langkah menang unik: 20% (3v3), 15% (4v4), ~0% (6v2). Tiap sel DTW × unik × lokal/non-lokal di 4v4 berisi ≥99 posisi (DTW 12–19: 11.795–17.039). 83 s, puncak 4,5 GB | ✅ | `research/results/E10-run01/` |
 
