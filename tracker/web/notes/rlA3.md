@@ -335,3 +335,80 @@ UJI DIRI
 6. 7 × 36 + 13 = **265**.
 7. Softmax di lapisan terakhir policy head (semua ≥ 0, jumlah 1).
 8. 2,3026 × (−1) = **−2,303**.
+
+---
+
+# Tambahan (24 Des 2026): langkah ilegal dan entropi
+
+## J. Indeks langkah ilegal: apakah p-nya 0?
+Dari 1.296 indeks, di satu posisi hanya belasan sampai puluhan yang **legal** (16 di posisi awal). Sisanya ilegal: petak asal bukan bidak sendiri, tujuan tidak terjangkau, atau asal = tujuan.
+
+- **p dari network tidak pernah tepat 0.** Softmax pᵢ = e^(zᵢ) / Σ e^(zⱼ), dan e pangkat apa pun selalu positif. Langkah ilegal hanya diberi peluang **sangat kecil** (misalnya 0,00001).
+- **π dari MCTS tepat 0** di langkah ilegal, karena MCTS tidak pernah mengunjunginya.
+- **MiniZero membuang langkah ilegal saat search.** Di `zero_actor.cpp`, hanya langkah yang lolos `isLegalAction` yang dijadikan cabang. Prior langkah legal dipakai apa adanya (tidak dinormalkan ulang).
+- **Saat training:** πᵢ = 0 sehingga πᵢ · ln pᵢ = 0, jadi langkah ilegal tidak menyumbang loss langsung. Tapi karena total p = 1, menaikkan p langkah yang benar otomatis menurunkan p langkah ilegal.
+- **Untuk K3:** "langkah teratas network mentah" = p terbesar **di antara langkah legal saja**.
+
+```
+             langkah legal         langkah ilegal
+p (network)  0,31  0,22  0,08 …    0,0001  0,00003 …   ← kecil tapi > 0
+π (MCTS)     0,40  0,25  0,10 …    0       0       …   ← tepat 0
+```
+
+## K. Entropi: contoh cuaca (video Aurélien Géron, menit ±3:49)
+
+**Ide dasar: 1 bit = informasi yang memotong ketidakpastian menjadi separuh.**
+
+| Kemungkinan yang sama besar | Ketidakpastian dibagi | Bit |
+|---|---|---|
+| 2 (cerah/hujan, 50:50) | 2 | log₂2 = 1 |
+| 4 | 4 | log₂4 = 2 |
+| 8 | 8 | log₂8 = 3 |
+
+**Kalau peluangnya tidak sama** (cerah 75%, hujan 25%), lihat setiap pesan sendiri-sendiri:
+- Pesan "**hujan**" (p = 0,25): kejadian ini "1 dari 4", jadi pesan itu memotong ketidakpastian **4 kali**. Informasinya **log₂(1/0,25) = log₂4 = 2 bit**.
+- Pesan "**cerah**" (p = 0,75): kejadian ini sudah diduga, hanya memotong **1/0,75 = 4/3 kali**. Informasinya **log₂(4/3) ≈ 0,415 bit**.
+
+**Aturan umumnya: informasi sebuah kejadian = log₂(1/p) = −log₂ p.** Makin jarang kejadiannya, makin besar informasinya ("rasa terkejut").
+
+**Entropi = rata-rata informasi** (expected value!) dari semua pesan, ditimbang dengan seberapa sering pesan itu muncul:
+
+```
+H = 0,75 × 0,415  +  0,25 × 2
+  = 0,311 + 0,5  ≈ 0,81 bit
+
+Rumus umum:  H(p) = Σ pᵢ · log₂(1/pᵢ) = −Σ pᵢ · log₂ pᵢ
+```
+
+Jadi rata-rata cukup **0,81 bit**, bukan 1 bit, karena cuaca mudah ditebak (lebih sering cerah).
+
+**Hubungan ke cross-entropy:** entropi = "kenyataan π, dan kode Anda juga dibuat dari π". Cross-entropy = "kenyataan π, tapi kode dibuat dari tebakan p": H(π, p) = −Σ πᵢ log pᵢ. Kalau p ≠ π, rata-ratanya lebih besar dari entropi. Selisihnya disebut **KL-divergence** (bagian akhir video).
+
+Di AlphaZero dipakai **ln** (basis e), bukan log₂. Satuannya "nat", bukan bit. Bentuk rumusnya sama.
+
+## ✍️ Untuk ditulis di buku (24 Des)
+
+```
+LANGKAH ILEGAL
+  p (network): tidak pernah 0 (softmax selalu > 0), hanya sangat kecil
+  π (MCTS)   : tepat 0 (tidak pernah dikunjungi)
+  MiniZero membuang langkah ilegal saat search
+  K3: ambil argmax p HANYA di antara langkah legal
+
+ENTROPI
+  1 bit = memotong ketidakpastian jadi separuh
+  informasi kejadian = log₂(1/p) = −log₂ p
+     hujan p=0,25 → log₂4     = 2 bit
+     cerah p=0,75 → log₂(4/3) ≈ 0,415 bit
+  entropi = RATA-RATA informasi
+     H = −Σ pᵢ log₂ pᵢ = 0,75·0,415 + 0,25·2 ≈ 0,81 bit
+  cross-entropy H(π,p) = −Σ πᵢ log pᵢ  ≥  H(π)
+  selisihnya = KL-divergence
+```
+
+**Uji diri**
+1. Peluang cerah 50%, hujan 50%. Berapa entropinya?
+2. Peluang hujan 1/8. Berapa bit informasi pesan "hujan"?
+3. Kenapa p untuk langkah ilegal tidak pernah tepat 0?
+
+**Jawaban:** 1. 0,5·1 + 0,5·1 = **1 bit**. 2. log₂8 = **3 bit**. 3. Softmax memakai e^z, yang selalu positif.
