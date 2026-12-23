@@ -12,7 +12,7 @@
 
 | Tahap | Pertanyaan | Hardware utama | Hasil akhir |
 |---|---|---|---|
-| **K1**: Ground truth | Apa nilai pasti setiap posisi ≤ 6 bidak? Siapa yang menang di varian papan kecil? | **CPU + RAM** (GPU tidak dipakai) | DB endgame + statistik; solusi varian 4×4 (dan 5×5) |
+| **K1**: Ground truth | Apa nilai pasti setiap posisi ≤ 8 bidak? | **CPU + RAM** (GPU tidak dipakai) | DB endgame + statistik (✅ selesai, E3.5) |
 | **K2**: Agen | Bisakah MiniZero melatih agen Surakarta yang kuat? | **GPU** | Environment Surakarta di MiniZero; checkpoint agen |
 | **K3**: Diagnosis | Di mana agen salah? Apakah kesalahan menumpuk pada taktik non-lokal? | GPU (evaluasi) + hasil K1 | Tabel *blunder rate*; uji H1 dan H2 |
 
@@ -118,6 +118,7 @@ Prinsip: **hasil yang tidak bisa diulang tidak boleh masuk paper.** Simpan seed,
 - **Kalau gagal:** catat simetri mana yang tidak berlaku. Itu juga temuan.
 
 ### E5. Varian papan kecil
+- **Status (2026-12-23): ditunda menjadi future work, dihapus dari proposal.** Alasannya: aturan 4×4/5×5 tidak standar, engine khusus 6×6, dan waktu sebelum email 7 Jan dipakai untuk metode K3. E8 dilakukan langsung di 6×6 (environment MiniZero sudah identik, E7.1).
 - **Langkah 1, definisi aturan (sebelum menghitung apa pun):** tuliskan aturan varian 4×4 (dan 5×5) dengan prinsip yang jelas: bentuk lintasan, letak loop, jumlah dan posisi awal bidak, siapa jalan duluan, aturan seri. Untuk 5×5, putuskan secara eksplisit bagaimana garis tengah diperlakukan.
 - **Langkah 2:** verifikasi generator langkah varian dengan perft tulisan tangan untuk posisi-posisi kecil.
 - **Langkah 3:** pecahkan **4×4** dengan retrograde penuh. Seluruh ruang posisinya kecil (±4,5 juta posisi untuk 4 bidak per pemain), jadi semua posisi bisa dilabeli.

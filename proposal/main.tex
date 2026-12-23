@@ -49,7 +49,7 @@
 %    Mendiagnosis Kesalahan Taktik Non-Lokal pada Agen Bergaya AlphaZero)
 %
 % STRUKTUR RISET (K1 -> K2 -> K3):
-%   K1 Ground truth : DB endgame 6x6 <= 6 bidak + solve varian papan kecil
+%   K1 Ground truth : DB endgame 6x6 <= 8 bidak (selesai, E3.5)
 %                     (tanpa GPU, hasil pasti).
 %   K2 Agen         : pakai agen Surakarta MiniZero (lab Prof. Wu, Olympiad 2024-2025) + varian terkontrol; latih agen
 %                     AlphaZero/Gumbel (butuh GPU).
@@ -86,10 +86,9 @@ $6\times6$ board and contested at the ICGA Computer Olympiad since 2007
 order of $10^{16}$ positions, far beyond what can be solved exhaustively.
 \todo{Gap, e.g., ``To our knowledge, no endgame database for Surakarta
 has been published'' -- verify before claiming.}
-We propose to build endgame databases for the standard $6\times6$ board
-using retrograde analysis, giving the perfect-play value and
-distance-to-win of every position with few pieces remaining, and to solve
-small-board Surakarta variants (K1).
+We build endgame databases for the standard $6\times6$ board using
+retrograde analysis, giving the perfect-play value and distance-to-win of
+every position with few pieces remaining (K1).
 We have solved all $1.77\times10^{10}$ positions with up to eight
 pieces ($2.2\times10^{9}$ after symmetry reduction) in under four hours
 on a single desktop PC, and found that with equal material the side to
@@ -156,9 +155,9 @@ restrict the number of remaining pieces, as was done for chess
 This proposal has three stages, each building on the previous one:
 \begin{itemize}
   \item \textbf{K1 -- Ground truth.} Build endgame databases for
-        $6\times6$ Surakarta with up to $k$ pieces (value and
-        distance-to-win of each position), and solve small-board
-        Surakarta variants from their initial positions.
+        $6\times6$ Surakarta with up to eight pieces (value and
+        distance-to-win of each position). This stage is complete
+        (Section~\ref{sec:prelim}).
   \item \textbf{K2 -- Agents.} Obtain AlphaZero-style agents for
         Surakarta with the MiniZero framework \cite{wu2025minizero}:
         ideally the existing MiniZero Surakarta agent, which competed at
@@ -179,10 +178,10 @@ an endgame-specialised AlphaZero network was cross-validated against a
 4--5 piece DTC tablebase with about 99\% overall agreement
 \cite{chen2019surakartarl}. Surakarta tablebases also exist inside
 programs \cite{chen2018fuchou,winands2016sia} but their contents are
-unpublished. The new parts here are (i) published, verified databases and
-small-board solutions, (ii) agents trained on the full game rather than on
-endgames, and (iii) asking \emph{where} agents fail---the loop-capture
-hypothesis and the effect of global attention---instead of an overall
+unpublished. The new parts here are (i) published, verified databases,
+(ii) agents trained on the full game rather than on
+endgames, and (iii) asking \emph{where} agents fail---the non-local
+tactics hypothesis and the effect of global attention---instead of an overall
 agreement rate.}
 
 % =====================================================================
@@ -242,13 +241,9 @@ Fanorona solved with endgame databases plus proof-number search
 \section{Research Questions}
 % =====================================================================
 \begin{description}
-  \item[RQ1 (main).] For positions on the standard $6\times6$ board with
-        at most $k$ pieces, what is the perfect-play value and the
-        distance-to-win, and how far can $k$ be pushed on commodity
-        hardware?
-  \item[RQ1b (K1).] What is the game-theoretic value of small-board
-        Surakarta variants from their initial positions (first-player win,
-        second-player win, or draw)?
+  \item[RQ1 (K1).] For positions on the standard $6\times6$ board with
+        at most eight pieces, what is the perfect-play value and the
+        distance-to-win?
   \item[RQ2 (K2--K3).] How accurate are the value estimates and move
         choices of an AlphaZero-style agent on these endgame positions,
         compared with the database?
@@ -731,14 +726,13 @@ capture alone number 11\,795 in the sample.
     \toprule
     Period & Milestone \\
     \midrule
-    Months 1--3  & K1: complete and verify endgame databases up to
-                   $m=6$; solve the smallest board variants; write-up
-                   for ACG/CG. \\
+    Months 1--3  & K1: release the verified databases with up to eight
+                   pieces; write-up for ACG/CG. \\
     Months 3--6  & K2: study MiniZero; obtain or reproduce the
                    MiniZero Surakarta agent; train controlled variants
-                   on small boards, then on $6\times6$. \\
+                   on $6\times6$. \\
     Months 6--9  & K3: measure agent errors against K1 (RQ2); test the
-                   loop-capture hypothesis H1 and the architecture
+                   non-local tactics hypothesis H1 and the architecture
                    comparison H2 (RQ3). \\
     Months 9--12 & Write-up of K3 (e.g., IEEE ToG or a main AI venue);
                    explore using databases to improve agents (RQ4). \\
@@ -754,11 +748,9 @@ capture alone number 11\,795 in the sample.
         and distance-to-win, released as open source.
   \item New facts about the game, such as which material balances are
         forced wins and the longest forced sequences.
-  \item The first published solutions of small-board Surakarta variants.
-  \item Small-board Surakarta environments (4$\times$4, 5$\times$5)
-        and an evaluation harness that connects MiniZero agents to the
-        databases. (A $6\times6$ Surakarta environment already exists
-        in Prof.~Wu's lab; it competed at the 2024--2025 Olympiads.)
+  \item An evaluation harness that connects MiniZero agents to the
+        databases, built on MiniZero's $6\times6$ Surakarta environment,
+        whose move generator we verified to match ours exactly.
   \item A ground-truth benchmark for evaluating AlphaZero-style agents in
         Surakarta endgames, and evidence on whether non-local tactics
         are a systematic blind spot for such agents.
