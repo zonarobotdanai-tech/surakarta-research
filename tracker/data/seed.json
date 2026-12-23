@@ -2832,13 +2832,13 @@
   },
   "rl": {
     "title": "Roadmap Belajar Reinforcement Learning",
-    "intro": "Dari dasar sampai akhir proyek: setiap fase mengarah ke riset (database = nilai optimal V*, MiniZero = AlphaZero, K3 = diagnosis). Cara belajar tiap item: baca → tulis rumusnya dengan kata sendiri → kerjakan contoh kecil di kertas → jelaskan lisan tanpa catatan. Centang hanya jika sudah bisa menjelaskan. ⭐ = wajib sebelum email ke Prof. Ti-Rong Wu (7 Jan 2027).",
+    "intro": "Dari dasar sampai akhir proyek: setiap fase mengarah ke riset (database = nilai optimal V*, MiniZero = AlphaZero, K3 = diagnosis). Cara belajar tiap item: baca → tulis rumusnya dengan kata sendiri → kerjakan contoh kecil di kertas → jelaskan lisan tanpa catatan. Urutan mengikuti jalur kritis: semua item ⭐ ada di Fase A–E dan selesai sebelum email; pendalaman menyusul sesudahnya. Centang hanya jika sudah bisa menjelaskan. ⭐ = wajib sebelum email ke Prof. Ti-Rong Wu (7 Jan 2027).",
     "phases": [
       {
         "id": "rlA",
         "name": "Fase A — Matematika dasar",
-        "when": "22 Des → 28 Des 2026",
-        "goal": "Bahasa matematika yang dipakai semua rumus RL: peluang, nilai harapan, turunan, gradien, vektor.",
+        "when": "22 → 24 Des 2026 ✅",
+        "goal": "Bahasa matematika semua rumus RL: peluang, nilai harapan, turunan, gradien, vektor, cross-entropy.",
         "groups": [
           {
             "name": "",
@@ -2912,7 +2912,7 @@
       {
         "id": "rlB",
         "name": "Fase B — Pencarian permainan (jembatan ke database Anda)",
-        "when": "26 Des → 30 Des 2026",
+        "when": "25 → 27 Des 2026",
         "goal": "Minimax, negamax, alpha-beta, dan kenapa retrograde analysis = persamaan Bellman untuk permainan.",
         "groups": [
           {
@@ -2964,9 +2964,9 @@
       },
       {
         "id": "rlC",
-        "name": "Fase C — Inti RL (Sutton & Barto bab 2–6)",
-        "when": "29 Des 2026 → 31 Jan 2027",
-        "goal": "Bandit, MDP, Bellman, dynamic programming, Monte Carlo, TD.",
+        "name": "Fase C — Inti RL yang dipakai AlphaZero",
+        "when": "27 Des 2026 → 1 Jan 2027",
+        "goal": "Kosakata RL, bandit dan UCB (dasar rumus pemilihan langkah MCTS), MDP dan Bellman.",
         "groups": [
           {
             "name": "",
@@ -3028,7 +3028,124 @@
                 "practice": "Untuk Surakarta: apa state, action, reward, γ? Kenapa posisi saja bukan state Markov di MiniZero?",
                 "must": true,
                 "note": "rlC3"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rlE",
+        "name": "Fase D — MCTS",
+        "when": "1 → 3 Jan 2027",
+        "goal": "Rollout, MCTS 4 langkah, UCT; dari sini π (jumlah kunjungan) menjadi nyata.",
+        "groups": [
+          {
+            "name": "",
+            "items": [
+              {
+                "id": "rlE1",
+                "text": "Rollout dan MCTS (selection, expansion, simulation, backup)",
+                "why": "Self-play AlphaZero memakai MCTS di setiap langkah.",
+                "read": [
+                  "Sutton & Barto (S&B) 8.8–8.11",
+                  "Catatan Sutton & Barto di tracker"
+                ],
+                "res": [
+                  "sutton-barto",
+                  "browne-mcts",
+                  "kocsis-uct"
+                ],
+                "videos": [
+                  [
+                    "Monte Carlo Tree Search — John Levine",
+                    "https://www.youtube.com/watch?v=UXW2yZndl7U"
+                  ],
+                  [
+                    "RL Course by David Silver – Lecture 8: Integrating Learning and Planning",
+                    "https://www.youtube.com/watch?v=ItMutbeOHtc"
+                  ]
+                ],
+                "practice": "Simulasikan 2–3 iterasi MCTS di kertas pada posisi 2v1 dari database (Q awal 0, c = 1,4), lalu cocokkan dengan langkah optimal.",
+                "must": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rlF",
+        "name": "Fase E — AlphaZero dan MiniZero",
+        "when": "3 → 6 Jan 2027 (sebelum email 7 Jan)",
+        "goal": "PUCT, loss AlphaZero, paper MiniZero, dan membaca log training E8 Anda sendiri.",
+        "groups": [
+          {
+            "name": "",
+            "items": [
+              {
+                "id": "rlF1",
+                "note": "rlF1",
+                "text": "AlphaGo Zero / AlphaZero: network dua kepala, PUCT, loss (z − v)² − πᵀ log p",
+                "why": "Inilah agen yang Anda diagnosis.",
+                "read": [
+                  "Sutton & Barto (S&B) 16.6",
+                  "Silver dkk. 2017 (AlphaGo Zero), 2018 (AlphaZero)"
+                ],
+                "res": [
+                  "silver-agz",
+                  "silver-alphazero",
+                  "sutton-barto"
+                ],
+                "videos": [
+                  [
+                    "Alpha Zero and Monte Carlo Tree Search — Josh Varty",
+                    "https://www.youtube.com/watch?v=62nq4Zsn8vc"
+                  ],
+                  [
+                    "AlphaGo – The Movie (opsional, motivasi)",
+                    "https://www.youtube.com/watch?v=WXuK6gekU1Y"
+                  ]
+                ],
+                "practice": "Jelaskan setiap suku loss dan rumus PUCT tanpa catatan.",
+                "must": true
               },
+              {
+                "id": "rlF2",
+                "text": "Paper MiniZero: framework, estimated Q pesimis, progressive simulation",
+                "why": "Framework lab Prof. Ti-Rong Wu; estimated Q = hipotesis mekanisme kesalahan non-lokal.",
+                "read": [
+                  "Catatan MiniZero di tracker"
+                ],
+                "res": [
+                  "wu-minizero",
+                  "minizero-github"
+                ],
+                "videos": [],
+                "practice": "",
+                "must": true
+              },
+              {
+                "id": "rlF5",
+                "text": "Praktik: training MiniZero Surakarta (E6/E8) dan membaca log",
+                "why": "E8 sedang berjalan: hubungkan teori dengan Training.log dan kurva loss agen Anda sendiri.",
+                "read": [],
+                "res": [],
+                "videos": [],
+                "practice": "Catat loss policy/value per iterasi; jelaskan kenapa turun atau naik.",
+                "must": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rlP",
+        "name": "Fase F — Pendalaman RL (Sutton & Barto bab 4–6)",
+        "when": "Januari 2027",
+        "goal": "Dynamic programming, Monte Carlo, TD: memperkuat dasar teori setelah email terkirim.",
+        "groups": [
+          {
+            "name": "",
+            "items": [
               {
                 "id": "rlC4",
                 "text": "Dynamic programming: policy evaluation, policy iteration, value iteration",
@@ -3104,9 +3221,9 @@
       },
       {
         "id": "rlD",
-        "name": "Fase D — Deep learning dan aproksimasi fungsi",
+        "name": "Fase G — Deep learning dan aproksimasi fungsi",
         "when": "Februari 2027",
-        "goal": "Neural network, gradient descent, backprop, softmax/cross-entropy, CNN/ResNet; network sebagai v̂(s, θ).",
+        "goal": "Neural network, backprop, softmax, CNN/ResNet; network sebagai v̂(s, θ).",
         "groups": [
           {
             "name": "",
@@ -3145,7 +3262,7 @@
               },
               {
                 "id": "rlD2",
-                "text": "Softmax dan cross-entropy",
+                "text": "Softmax (cross-entropy sudah dipelajari di Fase A)",
                 "why": "Policy head = softmax; loss −πᵀ log p = cross-entropy.",
                 "read": [],
                 "res": [],
@@ -3205,95 +3322,14 @@
         ]
       },
       {
-        "id": "rlE",
-        "name": "Fase E — Planning dan MCTS",
-        "when": "Februari → awal Maret 2027",
-        "goal": "Rollout, MCTS 4 langkah, UCT; MCTS sebagai policy improvement.",
+        "id": "rlZ",
+        "name": "Fase H — Pendalaman AlphaZero",
+        "when": "Februari → Maret 2027 (bersama E9)",
+        "goal": "Menulis AlphaZero dari nol dan Gumbel AlphaZero.",
         "groups": [
           {
             "name": "",
             "items": [
-              {
-                "id": "rlE1",
-                "text": "Rollout dan MCTS (selection, expansion, simulation, backup)",
-                "why": "Self-play AlphaZero memakai MCTS di setiap langkah.",
-                "read": [
-                  "Sutton & Barto (S&B) 8.8–8.11",
-                  "Catatan Sutton & Barto di tracker"
-                ],
-                "res": [
-                  "sutton-barto",
-                  "browne-mcts",
-                  "kocsis-uct"
-                ],
-                "videos": [
-                  [
-                    "Monte Carlo Tree Search — John Levine",
-                    "https://www.youtube.com/watch?v=UXW2yZndl7U"
-                  ],
-                  [
-                    "RL Course by David Silver – Lecture 8: Integrating Learning and Planning",
-                    "https://www.youtube.com/watch?v=ItMutbeOHtc"
-                  ]
-                ],
-                "practice": "Simulasikan 2–3 iterasi MCTS di kertas pada posisi 2v1 dari database (Q awal 0, c = 1,4), lalu cocokkan dengan langkah optimal.",
-                "must": true
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "rlF",
-        "name": "Fase F — AlphaZero dan MiniZero",
-        "when": "Maret 2027 (bersamaan dengan E8)",
-        "goal": "PUCT, loss AlphaZero, self-play sebagai policy iteration, Gumbel, estimated Q, progressive simulation.",
-        "groups": [
-          {
-            "name": "",
-            "items": [
-              {
-                "id": "rlF1",
-                "note": "rlF1",
-                "text": "AlphaGo Zero / AlphaZero: network dua kepala, PUCT, loss (z − v)² − πᵀ log p",
-                "why": "Inilah agen yang Anda diagnosis.",
-                "read": [
-                  "Sutton & Barto (S&B) 16.6",
-                  "Silver dkk. 2017 (AlphaGo Zero), 2018 (AlphaZero)"
-                ],
-                "res": [
-                  "silver-agz",
-                  "silver-alphazero",
-                  "sutton-barto"
-                ],
-                "videos": [
-                  [
-                    "Alpha Zero and Monte Carlo Tree Search — Josh Varty",
-                    "https://www.youtube.com/watch?v=62nq4Zsn8vc"
-                  ],
-                  [
-                    "AlphaGo – The Movie (opsional, motivasi)",
-                    "https://www.youtube.com/watch?v=WXuK6gekU1Y"
-                  ]
-                ],
-                "practice": "Jelaskan setiap suku loss dan rumus PUCT tanpa catatan.",
-                "must": true
-              },
-              {
-                "id": "rlF2",
-                "text": "Paper MiniZero: framework, estimated Q pesimis, progressive simulation",
-                "why": "Framework lab Prof. Ti-Rong Wu; estimated Q = hipotesis mekanisme kesalahan non-lokal.",
-                "read": [
-                  "Catatan MiniZero di tracker"
-                ],
-                "res": [
-                  "wu-minizero",
-                  "minizero-github"
-                ],
-                "videos": [],
-                "practice": "",
-                "must": true
-              },
               {
                 "id": "rlF3",
                 "text": "Implementasi AlphaZero dari nol (opsional, sangat membantu)",
@@ -3322,16 +3358,6 @@
                 "videos": [],
                 "practice": "",
                 "must": false
-              },
-              {
-                "id": "rlF5",
-                "text": "Praktik: training MiniZero Surakarta (E6/E8) dan membaca log",
-                "why": "Menghubungkan teori dengan Training.log dan kurva loss.",
-                "read": [],
-                "res": [],
-                "videos": [],
-                "practice": "Catat loss policy/value per iterasi; jelaskan kenapa turun atau naik.",
-                "must": false
               }
             ]
           }
@@ -3339,7 +3365,7 @@
       },
       {
         "id": "rlG",
-        "name": "Fase G — Menuju akhir proyek (K3)",
+        "name": "Fase I — Menuju akhir proyek (K3)",
         "when": "April 2027 → seterusnya",
         "goal": "Topik khusus diagnosis: policy gradient sekilas, kelemahan agen AlphaZero, search control, statistik eksperimen.",
         "groups": [

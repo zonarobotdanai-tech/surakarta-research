@@ -284,7 +284,7 @@ Paling kecil kalau **p = π**. Contoh π = (0,5 ; 0,5):
 Intuisi: rata-rata "rasa terkejut" network kalau kenyataan mengikuti π tapi network menebak p. Training mengecilkannya.
 
 ## I. Pengingat
-**"Network setuju dengan MCTS"** akan dibahas lagi di materi MCTS (Fase E). Gambaran singkat: network = intuisi cepat, MCTS = berpikir lama; *setuju* = intuisi cepat menunjuk langkah yang sama dengan hasil berpikir lama.
+**"Network setuju dengan MCTS"** akan dibahas lagi di materi MCTS (Fase D: MCTS). Gambaran singkat: network = intuisi cepat, MCTS = berpikir lama; *setuju* = intuisi cepat menunjuk langkah yang sama dengan hasil berpikir lama.
 
 ## ✍️ Untuk ditulis di buku (tambahan)
 
