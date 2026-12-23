@@ -148,3 +148,190 @@ UJI DIRI
 2. −(0,5·ln 0,5 + 0,5·ln 0,5) = −ln 0,5 = **0,693** (nilai terkecil yang mungkin untuk π ini).
 3. −(0,5·ln 0,9 + 0,5·ln 0,1) = −(0,5·(−0,105) + 0,5·(−2,303)) = **1,204**. Lebih besar, karena p berbeda dari π.
 4. log dari peluang selalu ≤ 0, jadi tanpa minus hasilnya negatif. Tanda minus membuat loss positif: makin besar, makin salah.
+
+---
+
+# Tambahan (23 Des 2026): pertanyaan lanjutan
+
+## A. θ (bobot) vs p (tebakan)
+
+| | **θ (bobot)** | **p (tebakan)** |
+|---|---|---|
+| Apa | Jutaan angka **di dalam** network | **Keluaran** network untuk **satu posisi** |
+| Ukuran | Jutaan parameter | 1.296 angka (satu per langkah) |
+| Berubah kapan | Saat **training** (optimizer) | Setiap posisi berbeda; ikut berubah kalau θ berubah |
+
+```
+posisi s ──► [ network dengan bobot θ ] ──► p = (0,6 ; 0,3 ; 0,1 ; …)
+```
+
+Analogi: **θ = otak**, **p = jawaban** otak itu untuk satu soal (posisi).
+- Bobot awal (`weight_iter_0`) **acak**.
+- Self-play hanya **memakai** network; bobot diperbarui di tahap **training**.
+
+## B. Kapan bobot baru dipakai?
+**Setiap iterasi**, bukan setiap game. Di MiniZero (seperti E8):
+
+```
+iterasi k:
+  1. SELF-PLAY : 2.000 game, SEMUA memakai bobot yang sama
+                 (hasil akhir iterasi k−1)
+  2. TRAINING  : optimizer 500 langkah memakai data replay buffer
+                 → bobot BARU (disimpan sebagai checkpoint)
+iterasi k+1:
+  1. SELF-PLAY : 2.000 game dengan bobot baru itu
+  ...
+```
+
+Selama satu iterasi, bobot **tetap**. Contoh E8: `weight_iter_3500.pt` = bobot setelah iterasi 7 (7 × 500 langkah), dipakai untuk semua game iterasi 8.
+
+## C. Setiap angka di p mewakili apa?
+**Satu angka = peluang satu langkah, di posisi yang sedang dilihat.** Bukan peluang di matriks lain.
+
+Di Surakarta MiniZero, langkah dikodekan sebagai **(petak asal, petak tujuan)**:
+
+```
+indeks = asal × 36 + tujuan        (asal, tujuan = 0 … 35)
+p[indeks] = peluang network memilih langkah "asal → tujuan" di posisi s
+```
+
+Contoh: langkah dari petak 30 ke petak 24 → indeks 30·36 + 24 = 1.104, jadi p[1.104] = peluang langkah itu.
+
+Langkah yang ilegal di posisi itu diabaikan (search hanya mempertimbangkan langkah legal), sehingga yang berarti hanya peluang langkah legal.
+
+## D. π dari MCTS vs p dari network: kapan dipakai?
+Konsepnya sama: **peluang memilih langkah a di posisi s**. Bedanya siapa yang menghasilkan:
+
+| Simbol | Dari | Sifat |
+|---|---|---|
+| **p** = π_θ(a\|s) | **Network**, sekali hitung | Intuisi cepat |
+| **π** (di loss) | **MCTS**, dari **jumlah kunjungan** tiap langkah setelah ratusan simulasi | Hasil berpikir, lebih baik |
+
+**Alurnya dalam satu langkah self-play:**
+
+```
+1. Network memberi p dan v untuk posisi s
+2. MCTS memakai p sebagai PRIOR (P di rumus PUCT) dan v untuk menilai daun
+3. Setelah N simulasi: π = jumlah kunjungan tiap langkah / total
+4. Langkah dimainkan berdasarkan π
+5. π DISIMPAN sebagai target training
+```
+
+**Saat training:** loss membandingkan **p** (tebakan network sekarang) dengan **π** yang disimpan, lewat −πᵀ log p.
+
+**Di riset Anda (K3):**
+- "network mentah" = langkah dengan p terbesar, **tanpa** MCTS;
+- "dengan search" = langkah dari π setelah MCTS 16 / 64 / 256 / 800 simulasi.
+
+## E. Transpose bisa mengubah hasil
+Transpose menukar baris dan kolom. Posisinya menentukan **jenis perkalian**:
+
+```
+π, x = kolom (3×1)
+
+πᵀ x = (1×3)(3×1) = 1×1  → SATU ANGKA   (dot product)
+π xᵀ = (3×1)(1×3) = 3×3  → MATRIKS 3×3  (outer product)
+π x                      → TIDAK BISA dikalikan
+```
+
+Sifat: untuk vektor **πᵀx = xᵀπ**. Untuk matriks umum **AB ≠ BA** dan **(AB)ᵀ = BᵀAᵀ**.
+
+## F. log p tidak membuat p menjadi peluang atau satu angka
+
+```
+1. p sudah PELUANG sejak keluar dari network (lapisan terakhir = SOFTMAX)
+      p        = ( 0,8   ; 0,2   )
+2. log p = log SETIAP komponen → masih VEKTOR
+      log p    = ( −0,22 ; −1,61 )
+3. πᵀ log p = dot product → SATU ANGKA
+      πᵀ log p = 1·(−0,22) + 0·(−1,61) = −0,22
+```
+
+- **Softmax** membuat p menjadi peluang.
+- **Dot product dengan π** membuat hasilnya satu angka.
+- **log** hanya mengubah skala supaya keyakinan yang salah dihukum keras.
+
+## G. ln p (logaritma natural)
+**ln p = x artinya eˣ = p**, dengan e ≈ 2,71828. Sama seperti ¹⁰log p = 2 artinya 10² = p, hanya basisnya e.
+
+| p | 1 | 0,8 | 0,5 | 0,2 | 0,1 | 0,01 | → 0 |
+|---|---|---|---|---|---|---|---|
+| ln p | 0 | −0,223 | −0,693 | −1,609 | −2,303 | −4,605 | → −∞ |
+
+Cara menghitung: tombol **ln** di kalkulator; atau ln p = 2,3026 × ¹⁰log p; atau Python `math.log(p)`.
+
+**Kenapa dipakai:**
+1. **Menghukum keyakinan salah dengan keras:** −ln 0,9 = 0,105, tapi −ln 0,01 = 4,605.
+2. **Perkalian jadi penjumlahan:** ln(a·b·c) = ln a + ln b + ln c.
+3. **Turunan sederhana:** turunan ln x = 1/x; digabung softmax, gradiennya **p − π**.
+4. **Makna:** −ln p = "rasa terkejut" kalau langkah itu ternyata yang benar.
+
+## H. Cross-entropy
+**Ukuran seberapa berbeda dua distribusi peluang:**
+
+```
+H(π, p) = −Σ πᵢ · ln pᵢ = −πᵀ log p
+   π = target (MCTS),  p = tebakan (network)
+```
+
+Paling kecil kalau **p = π**. Contoh π = (0,5 ; 0,5):
+
+| p | H(π, p) |
+|---|---|
+| (0,5 ; 0,5) | **0,693** (terkecil) |
+| (0,9 ; 0,1) | 1,204 |
+
+Intuisi: rata-rata "rasa terkejut" network kalau kenyataan mengikuti π tapi network menebak p. Training mengecilkannya.
+
+## I. Pengingat
+**"Network setuju dengan MCTS"** akan dibahas lagi di materi MCTS (Fase E). Gambaran singkat: network = intuisi cepat, MCTS = berpikir lama; *setuju* = intuisi cepat menunjuk langkah yang sama dengan hasil berpikir lama.
+
+## ✍️ Untuk ditulis di buku (tambahan)
+
+```
+═══════════════════════════════════════════════
+ LANJUTAN: θ, p, π, TRANSPOSE, ln, CROSS-ENTROPY
+═══════════════════════════════════════════════
+θ = bobot (otak, jutaan angka, berubah saat TRAINING)
+p = keluaran network untuk 1 posisi (jawaban)
+  bobot awal acak; self-play hanya MEMAKAI network
+
+BOBOT BARU DIPAKAI: setiap ITERASI
+  self-play 2.000 game (bobot sama) → training
+  → bobot baru → iterasi berikutnya
+
+p[asal×36 + tujuan] = peluang langkah asal→tujuan
+                      di posisi s
+
+p  = policy NETWORK (cepat)
+π  = policy MCTS (kunjungan/total, lebih baik)
+  self-play: p → prior MCTS → π → main → simpan π
+  training : loss bandingkan p dengan π
+
+TRANSPOSE: posisi ᵀ menentukan perkalian
+  πᵀx = angka | πxᵀ = matriks | πx = tidak bisa
+
+p peluang karena SOFTMAX
+log p masih vektor; πᵀ log p → 1 angka
+
+ln p = x ⟺ eˣ = p   (e ≈ 2,718)
+  ln 1 = 0 | ln 0,5 = −0,693 | ln 0,01 = −4,605
+  ln p = 2,3026 × ¹⁰log p
+
+CROSS-ENTROPY  H(π,p) = −Σ πᵢ ln pᵢ
+  terkecil saat p = π
+───────────────────────────────────────────────
+UJI DIRI
+  5. Bobot iterasi berapa dipakai di self-play
+     iterasi 10?
+  6. Indeks p untuk langkah petak 7 → petak 13?
+  7. Apa yang membuat p menjadi peluang?
+  8. ln 0,1 = ? (pakai ¹⁰log 0,1 = −1)
+═══════════════════════════════════════════════
+```
+
+**Jawaban uji diri (tambahan):**
+5. Bobot hasil akhir iterasi 9.
+6. 7 × 36 + 13 = **265**.
+7. Softmax di lapisan terakhir policy head (semua ≥ 0, jumlah 1).
+8. 2,3026 × (−1) = **−2,303**.

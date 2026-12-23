@@ -2884,14 +2884,22 @@
               {
                 "id": "rlA3",
                 "note": "rlA3",
-                "text": "Vektor dan notasi πᵀ log p",
-                "why": "Loss policy AlphaZero memakai perkalian vektor.",
+                "text": "Vektor, notasi πᵀ log p, dan cross-entropy",
+                "why": "Loss policy AlphaZero memakai perkalian vektor dan cross-entropy (−πᵀ log p).",
                 "read": [],
                 "res": [],
                 "videos": [
                   [
                     "Vectors — Essence of linear algebra ch. 1 — 3Blue1Brown",
                     "https://www.youtube.com/watch?v=fNk_zzaMoSs"
+                  ],
+                  [
+                    "A Short Introduction to Entropy, Cross-Entropy and KL-Divergence — Aurélien Géron",
+                    "https://www.youtube.com/watch?v=ErfnhcEV1O8"
+                  ],
+                  [
+                    "Neural Networks Part 6: Cross Entropy — StatQuest",
+                    "https://www.youtube.com/watch?v=6ArSys5qHAU"
                   ]
                 ],
                 "practice": "Hitung −πᵀ log p untuk π = (1, 0), p = (0,8; 0,2), lalu untuk p = (0,2; 0,8). Mana yang lebih kecil?",
