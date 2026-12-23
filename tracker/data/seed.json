@@ -3362,6 +3362,7 @@
               },
               {
                 "id": "rlG2",
+                "note": "rlG2",
                 "text": "Kelemahan agen AlphaZero: ladder, ResTNet, adversarial",
                 "why": "Dasar H1 (non-lokal) dan H2 (ResTNet).",
                 "read": [],
