@@ -2883,6 +2883,7 @@
               },
               {
                 "id": "rlA3",
+                "note": "rlA3",
                 "text": "Vektor dan notasi πᵀ log p",
                 "why": "Loss policy AlphaZero memakai perkalian vektor.",
                 "read": [],
