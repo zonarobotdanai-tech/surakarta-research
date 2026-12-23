@@ -1,0 +1,81 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+WARNING: The NVIDIA Driver was not detected.  GPU functionality will not be available.
+   Use the NVIDIA Container Toolkit to start this container with GPU support; see
+   https://docs.nvidia.com/datacenter/cloud-native/ .
+
+game type: surakarta
+build type: Release
+[  1%] Building CXX object minizero/config/CMakeFiles/config.dir/configuration.cpp.o
+[  7%] Built target utils
+[ 10%] Built target network
+[ 12%] Linking CXX static library ../../libconfig.a
+[ 14%] Built target config
+[ 16%] Building CXX object minizero/zero/CMakeFiles/zero.dir/zero_server.cpp.o
+[ 17%] Building CXX object minizero/environment/CMakeFiles/environment.dir/amazons/amazons.cpp.o
+[ 19%] Building CXX object minizero/environment/CMakeFiles/environment.dir/atari/atari.cpp.o
+[ 21%] Building CXX object minizero/environment/CMakeFiles/environment.dir/atari/obs_recover.cpp.o
+[ 23%] Building CXX object minizero/environment/CMakeFiles/environment.dir/atari/obs_remover.cpp.o
+[ 25%] Building CXX object minizero/environment/CMakeFiles/environment.dir/base/base_env.cpp.o
+[ 26%] Building CXX object minizero/environment/CMakeFiles/environment.dir/breakthrough/breakthrough.cpp.o
+[ 28%] Building CXX object minizero/environment/CMakeFiles/environment.dir/clobber/clobber.cpp.o
+[ 30%] Building CXX object minizero/environment/CMakeFiles/environment.dir/conhex/conhex.cpp.o
+[ 32%] Building CXX object minizero/environment/CMakeFiles/environment.dir/conhex/conhex_graph.cpp.o
+[ 33%] Building CXX object minizero/environment/CMakeFiles/environment.dir/conhex/conhex_graph_cell.cpp.o
+[ 35%] Building CXX object minizero/environment/CMakeFiles/environment.dir/conhex/disjoint_set_union.cpp.o
+[ 37%] Building CXX object minizero/environment/CMakeFiles/environment.dir/connect6/connect6.cpp.o
+[ 39%] Building CXX object minizero/environment/CMakeFiles/environment.dir/dotsandboxes/dotsandboxes.cpp.o
+[ 41%] Building CXX object minizero/environment/CMakeFiles/environment.dir/go/go.cpp.o
+[ 42%] Building CXX object minizero/environment/CMakeFiles/environment.dir/go/go_data_structure_check.cpp.o
+[ 44%] Building CXX object minizero/environment/CMakeFiles/environment.dir/gomoku/gomoku.cpp.o
+[ 46%] Building CXX object minizero/environment/CMakeFiles/environment.dir/havannah/havannah.cpp.o
+[ 48%] Building CXX object minizero/environment/CMakeFiles/environment.dir/hex/hex.cpp.o
+[ 50%] Building CXX object minizero/environment/CMakeFiles/environment.dir/killallgo/killallgo.cpp.o
+[ 51%] Building CXX object minizero/environment/CMakeFiles/environment.dir/killallgo/killallgo_seki_7x7.cpp.o
+[ 53%] Building CXX object minizero/environment/CMakeFiles/environment.dir/linesofaction/linesofaction.cpp.o
+[ 55%] Building CXX object minizero/environment/CMakeFiles/environment.dir/othello/othello.cpp.o
+[ 57%] Building CXX object minizero/environment/CMakeFiles/environment.dir/rubiks/rubiks.cpp.o
+[ 58%] Building CXX object minizero/environment/CMakeFiles/environment.dir/santorini/board.cpp.o
+[ 60%] Building CXX object minizero/environment/CMakeFiles/environment.dir/santorini/santorini.cpp.o
+[ 62%] Building CXX object minizero/environment/CMakeFiles/environment.dir/stochastic/puzzle2048/puzzle2048.cpp.o
+[ 64%] Building CXX object minizero/environment/CMakeFiles/environment.dir/stochastic/tetrisblockpuzzle/tetrisblockpuzzle.cpp.o
+[ 66%] Building CXX object minizero/environment/CMakeFiles/environment.dir/surakarta/surakarta.cpp.o
+[ 67%] Building CXX object minizero/environment/CMakeFiles/environment.dir/tictactoe/tictactoe.cpp.o
+[ 69%] Linking CXX static library ../../libenvironment.a
+[ 69%] Built target environment
+[ 71%] Building CXX object minizero/learner/CMakeFiles/learner.dir/data_loader.cpp.o
+[ 73%] Building CXX object minizero/learner/CMakeFiles/minizero_py.dir/data_loader.cpp.o
+[ 75%] Building CXX object minizero/learner/CMakeFiles/minizero_py.dir/pybind.cpp.o
+[ 76%] Building CXX object minizero/actor/CMakeFiles/actor.dir/actor_group.cpp.o
+[ 78%] Building CXX object minizero/actor/CMakeFiles/actor.dir/base_actor.cpp.o
+[ 80%] Building CXX object minizero/actor/CMakeFiles/actor.dir/gumbel_zero.cpp.o
+[ 82%] Building CXX object minizero/actor/CMakeFiles/actor.dir/mcts.cpp.o
+[ 83%] Building CXX object minizero/actor/CMakeFiles/actor.dir/zero_actor.cpp.o
+[ 85%] Linking CXX static library ../../libzero.a
+[ 85%] Built target zero
+[ 87%] Linking CXX static library ../../liblearner.a
+[ 87%] Built target learner
+[ 89%] Linking CXX shared module ../../minizero_py.cpython-310-x86_64-linux-gnu.so
+[ 89%] Built target minizero_py
+[ 91%] Linking CXX static library ../../libactor.a
+[ 91%] Built target actor
+[ 92%] Building CXX object minizero/console/CMakeFiles/console.dir/console.cpp.o
+[ 94%] Building CXX object minizero/console/CMakeFiles/console.dir/mode_handler.cpp.o
+[ 96%] Linking CXX static library ../../libconsole.a
+[ 96%] Built target console
+[ 98%] Building CXX object minizero/CMakeFiles/minizero.dir/minizero.cpp.o
+[100%] Linking CXX executable ../minizero_surakarta
+[100%] Built target minizero

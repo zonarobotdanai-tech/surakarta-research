@@ -1,0 +1,74 @@
+In file included from /usr/include/c++/13/bits/stl_iterator.h:85,
+                 from /usr/include/c++/13/bits/stl_algobase.h:67,
+                 from /usr/include/c++/13/array:43,
+                 from /home/pclab212/project/MIni-Research/Rise_Project/surakarta-research/engine/include/surakarta/board.hpp:12,
+                 from /home/pclab212/project/MIni-Research/Rise_Project/surakarta-research/engine/src/board.cpp:1:
+In function ‘constexpr decltype (::new(void*(0)) _Tp) std::construct_at(_Tp*, _Args&& ...) [with _Tp = surakarta::Move; _Args = {surakarta::Move}]’,
+    inlined from ‘static constexpr void std::allocator_traits<std::allocator<_CharT> >::construct(allocator_type&, _Up*, _Args&& ...) [with _Up = surakarta::Move; _Args = {surakarta::Move}; _Tp = surakarta::Move]’ at /usr/include/c++/13/bits/alloc_traits.h:540:21,
+    inlined from ‘constexpr void std::vector<_Tp, _Alloc>::_M_realloc_insert(iterator, _Args&& ...) [with _Args = {surakarta::Move}; _Tp = surakarta::Move; _Alloc = std::allocator<surakarta::Move>]’ at /usr/include/c++/13/bits/vector.tcc:468:28,
+    inlined from ‘constexpr std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::emplace_back(_Args&& ...) [with _Args = {surakarta::Move}; _Tp = surakarta::Move; _Alloc = std::allocator<surakarta::Move>]’ at /usr/include/c++/13/bits/vector.tcc:123:21,
+    inlined from ‘constexpr void std::vector<_Tp, _Alloc>::push_back(value_type&&) [with _Tp = surakarta::Move; _Alloc = std::allocator<surakarta::Move>]’ at /usr/include/c++/13/bits/stl_vector.h:1299:21,
+    inlined from ‘void surakarta::normal_moves(const Board&, Piece, std::vector<Move>&)’ at /home/pclab212/project/MIni-Research/Rise_Project/surakarta-research/engine/src/board.cpp:81:46:
+/usr/include/c++/13/bits/stl_construct.h:97:14: warning: writing 2 bytes into a region of size 0 [-Wstringop-overflow=]
+   97 |     { return ::new((void*)__location) _Tp(std::forward<_Args>(__args)...); }
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/c++/13/bits/c++allocator.h:33,
+                 from /usr/include/c++/13/bits/allocator.h:46,
+                 from /usr/include/c++/13/string:43,
+                 from /home/pclab212/project/MIni-Research/Rise_Project/surakarta-research/engine/include/surakarta/board.hpp:14:
+In member function ‘_Tp* std::__new_allocator<_Tp>::allocate(size_type, const void*) [with _Tp = std::pair<unsigned char, unsigned char>]’,
+    inlined from ‘constexpr _Tp* std::allocator< <template-parameter-1-1> >::allocate(std::size_t) [with _Tp = std::pair<unsigned char, unsigned char>]’ at /usr/include/c++/13/bits/allocator.h:198:40,
+    inlined from ‘static constexpr _Tp* std::allocator_traits<std::allocator<_CharT> >::allocate(allocator_type&, size_type) [with _Tp = std::pair<unsigned char, unsigned char>]’ at /usr/include/c++/13/bits/alloc_traits.h:482:28,
+    inlined from ‘constexpr std::_Vector_base<_Tp, _Alloc>::pointer std::_Vector_base<_Tp, _Alloc>::_M_allocate(std::size_t) [with _Tp = std::pair<unsigned char, unsigned char>; _Alloc = std::allocator<std::pair<unsigned char, unsigned char> >]’ at /usr/include/c++/13/bits/stl_vector.h:381:33,
+    inlined from ‘constexpr std::_Vector_base<_Tp, _Alloc>::pointer std::_Vector_base<_Tp, _Alloc>::_M_allocate(std::size_t) [with _Tp = surakarta::Move; _Alloc = std::allocator<surakarta::Move>]’ at /usr/include/c++/13/bits/stl_vector.h:378:7,
+    inlined from ‘constexpr void std::vector<_Tp, _Alloc>::_M_realloc_insert(iterator, _Args&& ...) [with _Args = {surakarta::Move}; _Tp = surakarta::Move; _Alloc = std::allocator<surakarta::Move>]’ at /usr/include/c++/13/bits/vector.tcc:459:44,
+    inlined from ‘constexpr std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::emplace_back(_Args&& ...) [with _Args = {surakarta::Move}; _Tp = surakarta::Move; _Alloc = std::allocator<surakarta::Move>]’ at /usr/include/c++/13/bits/vector.tcc:123:21,
+    inlined from ‘constexpr void std::vector<_Tp, _Alloc>::push_back(value_type&&) [with _Tp = surakarta::Move; _Alloc = std::allocator<surakarta::Move>]’ at /usr/include/c++/13/bits/stl_vector.h:1299:21,
+    inlined from ‘void surakarta::normal_moves(const Board&, Piece, std::vector<Move>&)’ at /home/pclab212/project/MIni-Research/Rise_Project/surakarta-research/engine/src/board.cpp:81:46:
+/usr/include/c++/13/bits/new_allocator.h:151:55: note: at offset -2 into destination object of size 9223372036854775806 allocated by ‘operator new’
+  151 |         return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+      |                                                       ^
+In function ‘constexpr decltype (::new(void*(0)) _Tp) std::construct_at(_Tp*, _Args&& ...) [with _Tp = surakarta::Move; _Args = {surakarta::Move}]’,
+    inlined from ‘static constexpr void std::allocator_traits<std::allocator<_CharT> >::construct(allocator_type&, _Up*, _Args&& ...) [with _Up = surakarta::Move; _Args = {surakarta::Move}; _Tp = surakarta::Move]’ at /usr/include/c++/13/bits/alloc_traits.h:540:21,
+    inlined from ‘constexpr void std::vector<_Tp, _Alloc>::_M_realloc_insert(iterator, _Args&& ...) [with _Args = {surakarta::Move}; _Tp = surakarta::Move; _Alloc = std::allocator<surakarta::Move>]’ at /usr/include/c++/13/bits/vector.tcc:468:28,
+    inlined from ‘constexpr std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::emplace_back(_Args&& ...) [with _Args = {surakarta::Move}; _Tp = surakarta::Move; _Alloc = std::allocator<surakarta::Move>]’ at /usr/include/c++/13/bits/vector.tcc:123:21,
+    inlined from ‘constexpr void std::vector<_Tp, _Alloc>::push_back(value_type&&) [with _Tp = surakarta::Move; _Alloc = std::allocator<surakarta::Move>]’ at /usr/include/c++/13/bits/stl_vector.h:1299:21,
+    inlined from ‘void surakarta::capture_moves(const Board&, Piece, std::vector<Move>&)’ at /home/pclab212/project/MIni-Research/Rise_Project/surakarta-research/engine/src/board.cpp:102:38:
+/usr/include/c++/13/bits/stl_construct.h:97:14: warning: writing 1 byte into a region of size 0 [-Wstringop-overflow=]
+   97 |     { return ::new((void*)__location) _Tp(std::forward<_Args>(__args)...); }
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In member function ‘_Tp* std::__new_allocator<_Tp>::allocate(size_type, const void*) [with _Tp = std::pair<unsigned char, unsigned char>]’,
+    inlined from ‘constexpr _Tp* std::allocator< <template-parameter-1-1> >::allocate(std::size_t) [with _Tp = std::pair<unsigned char, unsigned char>]’ at /usr/include/c++/13/bits/allocator.h:198:40,
+    inlined from ‘static constexpr _Tp* std::allocator_traits<std::allocator<_CharT> >::allocate(allocator_type&, size_type) [with _Tp = std::pair<unsigned char, unsigned char>]’ at /usr/include/c++/13/bits/alloc_traits.h:482:28,
+    inlined from ‘constexpr std::_Vector_base<_Tp, _Alloc>::pointer std::_Vector_base<_Tp, _Alloc>::_M_allocate(std::size_t) [with _Tp = std::pair<unsigned char, unsigned char>; _Alloc = std::allocator<std::pair<unsigned char, unsigned char> >]’ at /usr/include/c++/13/bits/stl_vector.h:381:33,
+    inlined from ‘constexpr std::_Vector_base<_Tp, _Alloc>::pointer std::_Vector_base<_Tp, _Alloc>::_M_allocate(std::size_t) [with _Tp = surakarta::Move; _Alloc = std::allocator<surakarta::Move>]’ at /usr/include/c++/13/bits/stl_vector.h:378:7,
+    inlined from ‘constexpr void std::vector<_Tp, _Alloc>::_M_realloc_insert(iterator, _Args&& ...) [with _Args = {surakarta::Move}; _Tp = surakarta::Move; _Alloc = std::allocator<surakarta::Move>]’ at /usr/include/c++/13/bits/vector.tcc:459:44,
+    inlined from ‘constexpr std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::emplace_back(_Args&& ...) [with _Args = {surakarta::Move}; _Tp = surakarta::Move; _Alloc = std::allocator<surakarta::Move>]’ at /usr/include/c++/13/bits/vector.tcc:123:21,
+    inlined from ‘constexpr void std::vector<_Tp, _Alloc>::push_back(value_type&&) [with _Tp = surakarta::Move; _Alloc = std::allocator<surakarta::Move>]’ at /usr/include/c++/13/bits/stl_vector.h:1299:21,
+    inlined from ‘void surakarta::capture_moves(const Board&, Piece, std::vector<Move>&)’ at /home/pclab212/project/MIni-Research/Rise_Project/surakarta-research/engine/src/board.cpp:102:38:
+/usr/include/c++/13/bits/new_allocator.h:151:55: note: at offset -2 into destination object of size 9223372036854775806 allocated by ‘operator new’
+  151 |         return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+      |                                                       ^
+	Command being timed: "python3 engine/scripts/e7_run.py --minizero ../minizero"
+	User time (seconds): 54.71
+	System time (seconds): 2.00
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:56.72
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4486048
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 2567949
+	Voluntary context switches: 200
+	Involuntary context switches: 553
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 5696
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

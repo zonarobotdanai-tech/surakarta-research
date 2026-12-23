@@ -1,0 +1,9 @@
+PASS  buntu (1 lawan 3) -> W menang (bidak terbanyak)
+PASS  buntu (1 lawan 3) -> seri
+PASS  50 ply tanpa tangkapan (2 lawan 1) -> B menang (bidak terbanyak)
+PASS  50 ply tanpa tangkapan (2 lawan 1) -> seri
+PASS  pengulangan posisi -> langkah dilarang (aturan asli)
+PASS  pengulangan posisi -> boleh, permainan berakhir seri
+PASS  lawan habis bidak -> menang (aturan asli)
+PASS  lawan habis bidak -> menang (aturan K1)
+scenarios: 0 gagal

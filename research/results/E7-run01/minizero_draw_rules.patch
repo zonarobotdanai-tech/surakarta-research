@@ -1,0 +1,98 @@
+diff --git a/minizero/config/configuration.cpp b/minizero/config/configuration.cpp
+index 246fdca..aad7d16 100644
+--- a/minizero/config/configuration.cpp
++++ b/minizero/config/configuration.cpp
+@@ -88,6 +88,7 @@ bool env_hex_use_swap_rule = true;
+ bool env_killallgo_use_seki = false;
+ int env_rubiks_scramble_rotate = 5;
+ int env_surakarta_no_capture_plies = 50;
++bool env_surakarta_draw_rules = false;
+ int env_tetris_block_puzzle_num_holding_block = 3;
+ int env_tetris_block_puzzle_num_preview_holding_block = 0;
+ 
+@@ -194,6 +195,7 @@ void setConfiguration(ConfigureLoader& cl)
+     cl.addParameter("env_rubiks_scramble_rotate", env_rubiks_scramble_rotate, "the number random rotations from the initial state of a rubik's cube", "Enviroment");
+ #elif SURAKARTA
+     cl.addParameter("env_surakarta_no_capture_plies", env_surakarta_no_capture_plies, "game is over if playing this plies without capture", "Environment");
++    cl.addParameter("env_surakarta_draw_rules", env_surakarta_draw_rules, "true: the no-capture limit, no legal move and a repeated position end the game in a draw (repetition is allowed); false: original rules (more pieces wins, repetition forbidden)", "Environment");
+ #elif TETRISBLOCKPUZZLE
+     cl.addParameter("env_tetris_block_puzzle_num_holding_block", env_tetris_block_puzzle_num_holding_block, "number of holding block", "Environment");
+     cl.addParameter("env_tetris_block_puzzle_num_preview_holding_block", env_tetris_block_puzzle_num_preview_holding_block, "number of preview holding block", "Environment");
+diff --git a/minizero/config/configuration.h b/minizero/config/configuration.h
+index ba7ba5e..bef4c8b 100644
+--- a/minizero/config/configuration.h
++++ b/minizero/config/configuration.h
+@@ -92,6 +92,7 @@ extern bool env_hex_use_swap_rule;
+ extern bool env_killallgo_use_seki;
+ extern int env_rubiks_scramble_rotate;
+ extern int env_surakarta_no_capture_plies;
++extern bool env_surakarta_draw_rules;
+ extern int env_tetris_block_puzzle_num_holding_block;
+ extern int env_tetris_block_puzzle_num_preview_holding_block;
+ 
+diff --git a/minizero/environment/surakarta/surakarta.cpp b/minizero/environment/surakarta/surakarta.cpp
+index d1d00e6..f52649a 100644
+--- a/minizero/environment/surakarta/surakarta.cpp
++++ b/minizero/environment/surakarta/surakarta.cpp
+@@ -333,8 +333,9 @@ bool SurakartaEnv::runCircuit(int pos, int dest_pos, Player next_player, std::ve
+ 
+ bool SurakartaEnv::isLegalAction(const SurakartaAction& action) const
+ {
+-    // Always forbid circular/repetition status in self-play training and tree search.
+-    return isLegalActionInternal(action, true);
++    // Original rules: always forbid circular/repetition status in self-play training and tree search.
++    // Draw rules: a repetition is allowed and ends the game in a draw (see isTerminal and eval).
++    return isLegalActionInternal(action, !minizero::config::env_surakarta_draw_rules);
+ }
+ 
+ bool SurakartaEnv::isLegalActionInternal(const SurakartaAction& action, bool forbid_circular) const
+@@ -421,6 +422,10 @@ bool SurakartaEnv::isTerminal() const
+         // One side player has no piece. The game is over.
+         return true;
+     }
++    if (minizero::config::env_surakarta_draw_rules && isRepetition()) {
++        // Draw rules: the current position already appeared earlier in the game.
++        return true;
++    }
+     return getLegalActions().empty();
+ }
+ 
+@@ -538,11 +543,25 @@ bool SurakartaEnv::isCircularAction(const SurakartaAction& action) const
+     return find(hashkey_history_.rbegin(), hashkey_history_.rend(), hash_key) != hashkey_history_.rend();
+ }
+ 
++bool SurakartaEnv::isRepetition() const
++{
++    // True if the current position (board and side to move) appeared earlier in the game.
++    if (hashkey_history_.size() < 2) { return false; }
++    return find(hashkey_history_.begin(), hashkey_history_.end() - 1, hash_key_) != hashkey_history_.end() - 1;
++}
++
+ Player SurakartaEnv::eval() const
+ {
+-    // The player who has the most pieces is winner.
+     int player1_piece_count = bitboard_.get(Player::kPlayer1).count();
+     int player2_piece_count = bitboard_.get(Player::kPlayer2).count();
++    if (minizero::config::env_surakarta_draw_rules) {
++        // Draw rules: only capturing all opponent pieces wins; every other end
++        // (no-capture limit, no legal move, repetition) is a draw.
++        if (player2_piece_count == 0 && player1_piece_count > 0) { return Player::kPlayer1; }
++        if (player1_piece_count == 0 && player2_piece_count > 0) { return Player::kPlayer2; }
++        return Player::kPlayerNone;
++    }
++    // Original rules: the player who has the most pieces is winner.
+     if (player1_piece_count > player2_piece_count) {
+         return Player::kPlayer1;
+     } else if (player2_piece_count > player1_piece_count) {
+diff --git a/minizero/environment/surakarta/surakarta.h b/minizero/environment/surakarta/surakarta.h
+index ad08119..6cbc5f2 100644
+--- a/minizero/environment/surakarta/surakarta.h
++++ b/minizero/environment/surakarta/surakarta.h
+@@ -102,6 +102,7 @@ private:
+     bool runCircuit(int pos, int dest_pos, Player next_player, std::vector<Point> circuit, std::vector<int> colorline) const;
+     bool testCircular(const SurakartaAction& action, bool forbid_circular) const;
+     bool isCircularAction(const SurakartaAction& action) const;
++    bool isRepetition() const;
+     bool isLegalActionInternal(const SurakartaAction& action, bool forbid_circular) const;
+ 
+     Player eval() const;

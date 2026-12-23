@@ -1,0 +1,22 @@
+{
+  "run_id": "E7-run01",
+  "date": "2026-12-23T16:01:59",
+  "git_commit": "4fc6827e17fe2c2bab44fc9a0f081dd37ff51770",
+  "git_dirty": true,
+  "python": "3.12.3",
+  "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor",
+  "threads_used": 1,
+  "logical_cpus": 16,
+  "config": {
+    "minizero": "../minizero",
+    "run_id": "E7-run01",
+    "samples": 20000,
+    "seed": 2026,
+    "classes": "3v3,4v4,5v3"
+  },
+  "minizero_branch": "surakarta-k1-rules",
+  "minizero_commit": "9a03daa",
+  "minizero_dirty": false,
+  "seconds": 56.7,
+  "passed": true
+}

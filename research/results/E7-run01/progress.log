@@ -1,0 +1,40 @@
+[16:01:59] E7 mulai: MiniZero surakarta-k1-rules @ 9a03daa
+[16:01:59] [1/4] patch MiniZero disimpan; kompilasi alat uji ...
+[16:02:05] [2/4] skenario buatan (kedua aturan)
+[16:02:05]     PASS  buntu (1 lawan 3) -> W menang (bidak terbanyak)
+[16:02:05]     PASS  buntu (1 lawan 3) -> seri
+[16:02:05]     PASS  50 ply tanpa tangkapan (2 lawan 1) -> B menang (bidak terbanyak)
+[16:02:05]     PASS  50 ply tanpa tangkapan (2 lawan 1) -> seri
+[16:02:05]     PASS  pengulangan posisi -> langkah dilarang (aturan asli)
+[16:02:05]     PASS  pengulangan posisi -> boleh, permainan berakhir seri
+[16:02:05]     PASS  lawan habis bidak -> menang (aturan asli)
+[16:02:05]     PASS  lawan habis bidak -> menang (aturan K1)
+[16:02:05]     scenarios: 0 gagal
+[16:02:05] [3/4] perft posisi acuan E1: MiniZero vs acuan engine kita
+[16:02:05]     awal aturan asli d1: MiniZero 16 acuan 16 (E1 mentah 16) OK
+[16:02:05]     awal aturan asli d2: MiniZero 256 acuan 256 (E1 mentah 256) OK
+[16:02:05]     awal aturan asli d3: MiniZero 5,382 acuan 5,382 (E1 mentah 5,382) OK
+[16:02:05]     awal aturan asli d4: MiniZero 110,866 acuan 110,866 (E1 mentah 111,122) OK
+[16:02:12]     awal aturan asli d5: MiniZero 2,563,262 acuan 2,563,262 (E1 mentah 2,572,484) OK
+[16:02:12]     awal aturan K1   d1: MiniZero 16 acuan 16 (E1 mentah 16) OK
+[16:02:12]     awal aturan K1   d2: MiniZero 256 acuan 256 (E1 mentah 256) OK
+[16:02:12]     awal aturan K1   d3: MiniZero 5,382 acuan 5,382 (E1 mentah 5,382) OK
+[16:02:12]     awal aturan K1   d4: MiniZero 111,122 acuan 111,122 (E1 mentah 111,122) OK
+[16:02:19]     awal aturan K1   d5: MiniZero 2,568,388 acuan 2,568,388 (E1 mentah 2,572,484) OK
+[16:02:19]     B aturan asli d1: MiniZero 6 acuan 6 (E1 mentah 6) OK
+[16:02:19]     B aturan asli d2: MiniZero 44 acuan 44 (E1 mentah 44) OK
+[16:02:19]     B aturan asli d3: MiniZero 247 acuan 247 (E1 mentah 247) OK
+[16:02:19]     B aturan K1   d1: MiniZero 6 acuan 6 (E1 mentah 6) OK
+[16:02:19]     B aturan K1   d2: MiniZero 44 acuan 44 (E1 mentah 44) OK
+[16:02:19]     B aturan K1   d3: MiniZero 247 acuan 247 (E1 mentah 247) OK
+[16:02:19]     M aturan asli d1: MiniZero 25 acuan 25 (E1 mentah 25) OK
+[16:02:19]     M aturan asli d2: MiniZero 603 acuan 603 (E1 mentah 603) OK
+[16:02:19]     M aturan asli d3: MiniZero 14,580 acuan 14,580 (E1 mentah 14,580) OK
+[16:02:19]     M aturan K1   d1: MiniZero 25 acuan 25 (E1 mentah 25) OK
+[16:02:19]     M aturan K1   d2: MiniZero 603 acuan 603 (E1 mentah 603) OK
+[16:02:19]     M aturan K1   d3: MiniZero 14,580 acuan 14,580 (E1 mentah 14,580) OK
+[16:02:19] [4/4] cek dengan DB: 20,000 posisi per kelas (3v3,4v4,5v3)
+[16:02:28]     3v3 menang/kalah 15880: gagal aturan asli 0, gagal aturan K1 0 | seri 4120: gagal 0 (berakhir: 50 ply 33, ulangan 4087, buntu 0)
+[16:02:43]     4v4 menang/kalah 15990: gagal aturan asli 0, gagal aturan K1 0 | seri 4010: gagal 0 (berakhir: 50 ply 24, ulangan 3986, buntu 0)
+[16:02:55]     5v3 menang/kalah 19479: gagal aturan asli 0, gagal aturan K1 0 | seri 521: gagal 0 (berakhir: 50 ply 3, ulangan 518, buntu 0)
+[16:02:55] E7 LULUS dalam 57 s -> /home/pclab212/project/MIni-Research/Rise_Project/surakarta-research/research/results/E7-run01

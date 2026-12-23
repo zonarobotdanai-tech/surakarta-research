@@ -1,0 +1,3 @@
+3v3 menang/kalah 15880: gagal aturan asli 0, gagal aturan K1 0 | seri 4120: gagal 0 (berakhir: 50 ply 33, ulangan 4087, buntu 0)
+4v4 menang/kalah 15990: gagal aturan asli 0, gagal aturan K1 0 | seri 4010: gagal 0 (berakhir: 50 ply 24, ulangan 3986, buntu 0)
+5v3 menang/kalah 19479: gagal aturan asli 0, gagal aturan K1 0 | seri 521: gagal 0 (berakhir: 50 ply 3, ulangan 518, buntu 0)
