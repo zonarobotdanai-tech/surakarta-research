@@ -44,3 +44,7 @@ target_link_libraries(test_index PRIVATE surakarta_core)
 add_test(NAME index COMMAND test_index)
 add_test(NAME index_verify_4 COMMAND surakarta_index verify --max-pieces 4)
 add_test(NAME perft_reference COMMAND surakarta_perft)
+
+# E10: kategori taktik penentu (lokal vs non-lokal) dari database
+add_executable(surakarta_e10 tools/e10_categories.cpp)
+target_link_libraries(surakarta_e10 PRIVATE surakarta_core)
