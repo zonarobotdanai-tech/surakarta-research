@@ -54,7 +54,8 @@
 %   K2 Agen         : pakai agen Surakarta MiniZero (lab Prof. Wu, Olympiad 2024-2025) + varian terkontrol; latih agen
 %                     AlphaZero/Gumbel (butuh GPU).
 %   K3 Diagnosis    : ukur kesalahan agen terhadap K1; uji H1 (kesalahan
-%                     menumpuk pada tangkapan loop = "ladder"-nya Surakarta)
+%                     menumpuk pada taktik non-lokal: jarak papan >= 3 atau
+%                     >= 2 loop = "ladder"-nya Surakarta; definisi E10)
 %                     dan H2 (arsitektur global seperti ResTNet mengurangi
 %                     kesalahan itu).
 % Kebaruan BUKAN metode audit (sudah ada: Haque dkk. 2021 di catur), tetapi:
@@ -95,9 +96,10 @@ on a single desktop PC, and found that with equal material the side to
 move wins about 70\% of positions, while the longest forced win grows
 from 3 plies (1v1) to 35 plies (4v4).
 These exact results then serve as ground truth for diagnosing where
-AlphaZero-style agents trained with MiniZero make errors (K2--K3), in
-particular on loop captures, a long-range tactic we hypothesise to be
-hard for such agents, much like ladders in Go.
+AlphaZero-style agents trained with MiniZero make errors (K2--K3),
+in particular on non-local tactics, captures whose capturer and target
+are far apart or whose path runs through several corner loops, which we
+hypothesise to be hard for such agents, much like ladders in Go.
 
 \keywords{Surakarta; Endgame Database; Retrograde Analysis;
 Game Solving; AlphaZero; MiniZero}
@@ -166,8 +168,9 @@ This proposal has three stages, each building on the previous one:
         study.
   \item \textbf{K3 -- Diagnosis.} Use K1 as ground truth to measure where
         these agents make errors, and test whether errors concentrate in
-        positions that require loop captures---a long-range, non-local
-        tactic that may play the role of the ladder in Go, a known
+        positions whose decisive tactic is non-local
+        (Section~\ref{sec:nonlocal}): a long-range capture along the
+        circuits, which may play the role of the ladder in Go, a known
         weakness of AlphaZero-style networks \cite{ju2025restnet}.
 \end{itemize}
 \todo{Novelty statement: evaluating AlphaZero-style engines against
@@ -250,8 +253,12 @@ Fanorona solved with endgame databases plus proof-number search
         choices of an AlphaZero-style agent on these endgame positions,
         compared with the database?
   \item[RQ3 (K3).] Are the agent's errors more frequent in positions whose
-        only winning move is a loop capture (H1), and does an architecture
-        with global attention such as ResTNet reduce them (H2)?
+        decisive tactic is non-local---a capture whose capturer and target
+        are far apart on the board or whose path passes through several
+        corner loops, or a quiet move that prepares such a capture---than
+        in matched positions where it is local (H1), and does an
+        architecture with global attention such as ResTNet reduce this
+        gap (H2)?
   \item[RQ4 (future).] Can database-labelled positions improve the agent,
         for example as additional training targets or as a probe during
         search?
@@ -489,10 +496,46 @@ on all positions including lost ones, and score both the game-theoretic
 value and the move choice against the database. For an agent trained
 under MiniZero's original termination rules, restrict the comparison to
 positions won or lost in the database (Section~\ref{sec:method}). Report accuracy by piece
-count and by position category (loop capture needed or not).}
+count and by position category (local or non-local,
+Section~\ref{sec:nonlocal}).}
+
+\subsection{Local and Non-Local Tactics (RQ3)}\label{sec:nonlocal}
+Every capture in Surakarta travels along a circuit and passes at least
+one corner loop, so ``loop capture'' alone cannot separate local from
+non-local tactics. We therefore classify each won or lost position by
+the geometry of its \emph{decisive capture}: the first capture by the
+winning side when both sides follow the database's optimal line (the
+winner takes the fastest win, the loser delays as long as possible).
+For this capture we record (i) the board distance between capturer and
+target (Chebyshev distance, 1--5), (ii) the number of corner loops on
+the shortest capturing path (1--4), (iii) the length of that path in
+circuit squares, all of which must be empty, and (iv) the ply at which
+it occurs on the optimal line.
+
+A position is \emph{non-local} if the decisive capture spans a board
+distance of at least 3 or passes at least two loops, and \emph{local}
+otherwise. A third group, closest to the ladder in Go, contains
+positions whose optimal move is a quiet move and whose decisive capture
+is non-local. On a $6\times6$ board a few residual blocks already see
+the whole board, so ``non-local'' here does not mean outside the
+network's receptive field; it means that the network must combine many
+distant squares along a circuit, and know that all of them are empty,
+to see the capture.
+
+Agent errors are compared between local and non-local positions within
+strata of piece count, value, DTW and the number of winning moves, since
+positions with a single winning move or a long DTW are harder whatever
+their geometry. Beyond this binary split, we test whether the error rate
+grows with distance, number of loops and path length, using logistic
+regression with the same controls; a steady rise would be stronger
+evidence for H1 than a difference between two groups. Uniformly sampled
+positions are dominated by immediate captures
+(Section~\ref{sec:prelim}), so the test set over-samples hard positions
+(a single winning move, long DTW, quiet first move) and also includes
+positions that occur in the agent's own games.
 
 % =====================================================================
-\section{Preliminary Results}
+\section{Preliminary Results}\label{sec:prelim}
 \label{sec:prelim}
 % =====================================================================
 % BAGIAN TERPENTING. Isi HANYA dengan hasil yang benar-benar Anda
@@ -640,6 +683,41 @@ and distance as their transformed state. No check failed. The number of
 symmetry classes counted directly in the four-piece databases equals the
 number given by Burnside's lemma for every class.
 
+To check that the local and non-local groups of
+Section~\ref{sec:nonlocal} are large enough to compare, we classified
+500\,000 random states from each of the classes 3v3, 4v3, 4v4, 5v3 and
+6v2 (run E10-run01, 83\,s). Table~\ref{tab:nonlocal} shows that the
+two groups are of similar size: 42--50\% of the won positions have a
+non-local decisive capture. In more than 90\% of the won positions,
+however, the decisive capture can be played at once, and in only 4--10\%
+is the optimal move a quiet move, so uniform sampling mostly yields easy
+positions; this is why the test set of K3 over-samples hard ones. Even
+so, the rare groups are large enough: in 4v4, the positions with a
+single winning move, a DTW of 12--19 plies and a non-local decisive
+capture alone number 11\,795 in the sample.
+
+\begin{table}[t]
+  \centering
+  \caption{Geometry of the decisive capture in won positions
+    (500\,000 random states per class). Non-local: board distance
+    $\geq 3$ or $\geq 2$ loops. Immediate: the decisive capture is the
+    first move. Quiet: the optimal move is not a capture. Unique: a
+    single winning move.}
+  \label{tab:nonlocal}
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    Class & Distance $\geq 3$ & Loops $\geq 2$ & Non-local
+          & Immediate & Quiet & Unique \\
+    \midrule
+    3v3 & 43.5\% & 25.2\% & 50.4\% & 95.7\% & 4.3\% & 20.4\% \\
+    4v3 & 44.2\% & 23.9\% & 50.0\% & 93.5\% & 6.5\% &  8.3\% \\
+    4v4 & 37.0\% & 18.9\% & 41.9\% & 96.0\% & 4.0\% & 14.5\% \\
+    5v3 & 41.9\% & 20.4\% & 46.5\% & 91.6\% & 8.4\% &  1.5\% \\
+    6v2 & 41.8\% & 19.6\% & 46.1\% & 90.5\% & 9.5\% &  0.0\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
 % =====================================================================
 \section{Research Plan and Timeline}
 % =====================================================================
@@ -682,8 +760,8 @@ number given by Burnside's lemma for every class.
         databases. (A $6\times6$ Surakarta environment already exists
         in Prof.~Wu's lab; it competed at the 2024--2025 Olympiads.)
   \item A ground-truth benchmark for evaluating AlphaZero-style agents in
-        Surakarta endgames, and evidence on whether loop captures are a
-        systematic blind spot for such agents.
+        Surakarta endgames, and evidence on whether non-local tactics
+        are a systematic blind spot for such agents.
 \end{enumerate}
 
 % =====================================================================

@@ -14,11 +14,12 @@
 |---|---|---|---|
 | **K1**: Ground truth | Apa nilai pasti setiap posisi ≤ 6 bidak? Siapa yang menang di varian papan kecil? | **CPU + RAM** (GPU tidak dipakai) | DB endgame + statistik; solusi varian 4×4 (dan 5×5) |
 | **K2**: Agen | Bisakah MiniZero melatih agen Surakarta yang kuat? | **GPU** | Environment Surakarta di MiniZero; checkpoint agen |
-| **K3**: Diagnosis | Di mana agen salah? Apakah kesalahan menumpuk pada tangkapan loop? | GPU (evaluasi) + hasil K1 | Tabel *blunder rate*; uji H1 dan H2 |
+| **K3**: Diagnosis | Di mana agen salah? Apakah kesalahan menumpuk pada taktik non-lokal? | GPU (evaluasi) + hasil K1 | Tabel *blunder rate*; uji H1 dan H2 |
 
 **Hipotesis:**
-- **H1:** *blunder rate* agen lebih tinggi pada posisi yang langkah menangnya **hanya** berupa tangkapan loop dibanding posisi yang langkah menangnya **hanya** berupa langkah biasa.
-- **H2:** arsitektur dengan perhatian global (gaya ResTNet) menurunkan *blunder rate* pada posisi loop dibanding ResNet biasa dengan anggaran training yang sama.
+- **H1:** *blunder rate* dan *value error* agen lebih tinggi pada posisi yang **tangkapan penentunya non-lokal** (jarak papan ≥ 3 atau lewat ≥ 2 loop) dibanding posisi yang tangkapan penentunya lokal, dengan kontrol jumlah bidak, nilai, DTW dan jumlah langkah menang. Definisi lengkap di E10.
+  - *Catatan (2026-12-23):* definisi lama ("langkah menang hanya tangkapan loop" vs "hanya langkah biasa") dibuang, karena **setiap tangkapan di Surakarta adalah tangkapan loop**; definisi lama hanya membandingkan tangkapan vs langkah biasa.
+- **H2:** arsitektur dengan perhatian global (gaya ResTNet) memperkecil selisih *blunder rate* non-lokal vs lokal dibanding ResNet biasa dengan anggaran training yang sama.
 
 ---
 
@@ -184,22 +185,27 @@ Prinsip: **hasil yang tidak bisa diulang tidak boleh masuk paper.** Simpan seed,
 
 **Tulis bagian ini SEBELUM melihat hasil evaluasi apa pun** (pre-registrasi).
 
-**Definisi kategori** (hanya untuk posisi MENANG bagi pemain yang jalan):
+**Definisi kategori** (versi 2026-12-23, dipakai di proposal Section "Local and Non-Local Tactics"):
+
+*Tangkapan penentu* = tangkapan pertama pihak yang menang ketika kedua pihak mengikuti jalur optimal DB (pemenang memilih kemenangan tercepat, yang kalah bertahan selama mungkin). Berlaku untuk posisi MENANG dan KALAH. Yang dicatat:
+- **jarak papan** penangkap–target (Chebyshev, 1–5);
+- **jumlah loop** di jalur tangkap terpendek (1–4);
+- **panjang lintasan** dalam petak lintasan (semuanya harus kosong);
+- **k** = ply ke berapa tangkapan itu terjadi di jalur optimal.
 
 | Kategori | Definisi |
 |---|---|
-| **L** (loop) | **Semua** langkah menang (langkah ke anak KALAH) adalah tangkapan |
-| **N** (normal) | **Semua** langkah menang adalah langkah biasa |
-| **M** (campuran) | Ada langkah menang dari kedua jenis |
+| **N** (non-lokal) | Tangkapan penentu: jarak ≥ 3 **atau** ≥ 2 loop |
+| **L** (lokal) | Selain itu |
+| **Q** (langkah biasa + non-lokal, analog *ladder*) | Langkah optimal berupa langkah biasa **dan** tangkapan penentunya non-lokal |
 
-Kategori tambahan untuk kesalahan bertahan:
+Analisis tambahan: *blunder rate* sebagai fungsi bertingkat dari jarak, jumlah loop dan panjang lintasan (regresi logistik, kontrol yang sama).
 
-| Kategori | Definisi |
-|---|---|
-| **T** (ancaman loop) | Posisi SERI/MENANG di mana sebagian langkah membuat lawan **bisa menangkap lewat loop** dan nilai posisinya jatuh |
+**Hasil distribusi (E10-run01):** non-lokal 42–50% dari posisi menang; tangkapan penentu langsung (k = 0) di 91–96%; langkah optimal biasa 4–10%; langkah menang unik 0–20% tergantung kelas. Jadi kelompok N/L seimbang, tetapi sampel seragam didominasi posisi mudah.
 
 **Pengambilan sampel:**
-- Ambil sampel acak dari DB untuk setiap kategori. Seimbangkan menurut **kelas bidak** (2v1 … 3v3) dan **DTW** (misalnya kelompok 1, 2–5, 6–15, >15 ply), supaya perbedaan L vs N tidak disebabkan oleh perbedaan tingkat kesulitan lain.
+- Ambil sampel acak dari DB untuk setiap kategori. Seimbangkan menurut **kelas bidak** (3v3 … 4v4, 5v3), **nilai** dan **DTW** (kelompok 2–5, 6–11, 12–19, ≥ 20 ply) serta **jumlah langkah menang** (unik vs banyak), supaya perbedaan L vs N tidak disebabkan oleh tingkat kesulitan lain.
+- **Perkaya posisi sulit:** langkah menang unik, DTW panjang, dan kategori Q. Tambahkan juga posisi ≤ 8 bidak yang muncul di permainan agen sendiri.
 - **Ukuran sampel:** untuk mendeteksi beda *blunder rate* 5% vs 8% (α = 0,05, power 0,8) dibutuhkan ±1.100 posisi per kelompok. **Target: ≥ 2.000 posisi per kategori** per kondisi.
 - Buang posisi yang memiliki tepat satu langkah legal.
 
@@ -221,7 +227,7 @@ Kategori tambahan untuk kesalahan bertahan:
 **Kondisi evaluasi (faktor):**
 - **Search:** network mentah (policy argmax, tanpa MCTS), MCTS dengan simulasi 16 / 64 / 256 / 800.
 - **Checkpoint:** minimal 3 (awal, tengah, akhir training).
-- **Kategori posisi:** L / N / M / T.
+- **Kategori posisi:** L / N / Q, ditambah variabel bertingkat jarak, loop, panjang lintasan.
 
 **Kontrol:** jalankan evaluasi yang sama pada **4×4** (E5 + E8). Di sana ground truth lengkap untuk seluruh permainan, jadi hasil 6×6 bisa dibandingkan dengan papan kecil.
 
@@ -230,7 +236,7 @@ Kategori tambahan untuk kesalahan bertahan:
 - **Koreksi uji berganda:** karena banyak kondisi diuji, pakai koreksi Holm atau Bonferroni.
 - **Kriteria keputusan (ditulis sekarang, bukan setelah melihat hasil):**
   - **H1 didukung** jika *blunder rate* L > N secara signifikan setelah koreksi pada **sebagian besar** kondisi, termasuk network mentah.
-  - **H1 tidak didukung** jika tidak signifikan, atau L ≤ N. Laporkan dengan tegas, misalnya: "Contrary to the ladder analogy, loop captures are not harder for the agent."
+  - **H1 tidak didukung** jika tidak signifikan, atau L ≤ N. Laporkan dengan tegas, misalnya: "Contrary to the ladder analogy, non-local captures are not harder for the agent."
   - **Hasil campuran:** misalnya L > N hanya tanpa search, lalu hilang dengan MCTS. Laporkan apa adanya. Ini juga temuan (search menutupi kelemahan network).
 - **Peringatan yang harus diingat:** papan 6×6 kecil, dan receptive field CNN menutup seluruh papan setelah beberapa layer. Kalau H1 terbukti, penjelasannya harus berupa **bentuk lintasan yang membelok**, bukan jarak semata.
 
