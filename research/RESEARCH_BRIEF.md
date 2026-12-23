@@ -203,7 +203,8 @@ Prinsip: **hasil yang tidak bisa diulang tidak boleh masuk paper.** Simpan seed,
 |---|---|
 | **N** (non-lokal) | Tangkapan penentu: jarak ≥ 3 **atau** ≥ 2 loop |
 | **L** (lokal) | Selain itu |
-| **Q** (langkah biasa + non-lokal, analog *ladder*) | Langkah optimal berupa langkah biasa **dan** tangkapan penentunya non-lokal |
+| **Q / ladder** (analog *ladder* Go) | **Semua** langkah menang berupa langkah biasa **dan** tangkapan penentunya non-lokal (diperketat 2026-12-23; definisi lama hanya melihat langkah optimal pertama) |
+| ↳ **ladder dengan godaan** | Ladder **dan** ada tangkapan legal, yang semuanya bukan langkah menang (menguji apakah agen tergoda menangkap) |
 
 Analisis tambahan: *blunder rate* sebagai fungsi bertingkat dari jarak, jumlah loop dan panjang lintasan (regresi logistik, kontrol yang sama).
 
@@ -308,6 +309,7 @@ Tambahkan satu baris setiap kali menjalankan percobaan.
 | E7.1-run01 | 2026-12-22 | ed322e7 | MiniZero `06bcbef` (surakarta.cpp apa adanya, dikompilasi di host g++ 13.3 -O2, stub boost iostreams); 100.000 posisi acak + 1.000 permainan acak, seed 2026 | Perft acuan E1 identik (awal d1–d5 s.d. 2.572.484, B d1–3, M d1–3); daftar langkah identik dengan surakarta_movegen_dump: 0 beda dari 336.154 posisi (8.910.527 langkah, 837.683 tangkapan). Catatan: larangan mengulang posisi MiniZero membuang 256 simpul di awal d4 dan 9.222 di d5; 34 s, puncak 375 MB | ✅ | `research/results/E7.1-run01/` |
 | E7-run01 | 2026-12-23 | 4fc6827 | MiniZero `surakarta-k1-rules` @ `9a03daa` (pengaturan `env_surakarta_draw_rules`); alat `engine/tools/minizero_rules.cpp` (sumber MiniZero + engine kita); 20.000 posisi DB per kelas (3v3, 4v4, 5v3), seed 2026 | **Lulus.** 8 skenario buatan (buntu, 50 ply, pengulangan, habis bidak; kedua aturan) PASS. Perft MiniZero = acuan engine kita untuk semua posisi acuan dan kedua aturan; aturan asli tetap sama dengan E7.1 (awal d4 110.866, d5 2.563.262); aturan K1: d1–d4 = E1 mentah, d5 2.568.388. Jalur optimal DB untuk 51.349 posisi menang/kalah selesai tepat DTW ply dengan pemenang benar di **kedua** aturan (0 gagal). 8.651 posisi seri dengan langkah penjaga seri berakhir seri dengan aturan K1 (0 gagal; hampir semua lewat pengulangan, 60 lewat 50 ply). 57 s, puncak 4,5 GB. Build container ulang berhasil | ✅ | `research/results/E7-run01/` |
 | E10-run01 | 2026-12-23 | f35770f | DB E3.5 (≤8 bidak); 500.000 keadaan wakil acak per kelas (3v3, 4v3, 4v4, 5v3, 6v2), seed 2026; tangkapan penentu = tangkapan pertama pihak menang di jalur optimal | Non-lokal (jarak Chebyshev ≥3 atau ≥2 loop): 42–50% posisi menang, jadi kelompok lokal/non-lokal seimbang. Jarak ≥3: 37–44%; ≥2 loop: 19–25%. Tangkapan penentu langsung (k=0) di 91–96% posisi menang acak; langkah optimal berupa langkah biasa hanya 4–10%. Langkah menang unik: 20% (3v3), 15% (4v4), ~0% (6v2). Tiap sel DTW × unik × lokal/non-lokal di 4v4 berisi ≥99 posisi (DTW 12–19: 11.795–17.039). 83 s, puncak 4,5 GB | ✅ | `research/results/E10-run01/` |
+| E10-run02 | 2026-12-23 | 02de4a0 | Sama dengan E10-run01, 1.000.000 keadaan wakil per kelas; kolom baru: jumlah tangkapan legal, jumlah langkah menang berupa tangkapan | Ladder (semua langkah menang biasa + non-lokal): 0,6–1,4% posisi menang (3v3 9.143, 4v3 5.262, 4v4 4.205, 5v3 3.513, 6v2 6.989). **Ladder dengan godaan:** 3v3 4.528, 4v3 1.851, 4v4 2.522, 5v3 497, 6v2 84 (total ±9.500). Definisi lama 1,4–4,2%. Cek konsistensi: 27.577 posisi ladder (3v3, 4v4) semuanya k ≥ 1 dan langkah optimal biasa, 0 pelanggaran. 161 s, puncak 4,5 GB | ✅ | `research/results/E10-run02/` |
 
 ---
 
