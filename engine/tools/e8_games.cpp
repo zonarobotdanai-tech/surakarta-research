@@ -21,9 +21,12 @@ using minizero::env::Player;
 using minizero::env::surakarta::SurakartaAction;
 using minizero::env::surakarta::SurakartaEnv;
 
-int main() {
+// Pemakaian: e8_games [draw_rules=1] [repetition_draw=1] < file.sgf
+//   K1: 1 1 (bawaan) | aturan asli MiniZero: 0 | pengulangan dilarang: 1 0
+int main(int argc, char** argv) {
     minizero::config::env_board_size = 6;
-    minizero::config::env_surakarta_draw_rules = true;
+    minizero::config::env_surakarta_draw_rules = argc > 1 ? std::atoi(argv[1]) != 0 : true;
+    minizero::config::env_surakarta_repetition_draw = argc > 2 ? std::atoi(argv[2]) != 0 : true;
     std::ios::sync_with_stdio(false);
     std::cout << "game,len,re,reason,nB,nW,captures,last_capture_ply,plies_le8\n";
     std::string line;

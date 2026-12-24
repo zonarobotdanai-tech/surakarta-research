@@ -22,11 +22,16 @@ def compile_tool(mz, exe):
                    + ["-o", exe], check=True)
 
 
+RULE_ARGS = {"k1": ["1", "1"], "asli": ["0", "1"], "ulangdilarang": ["1", "0"]}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--minizero", default=os.path.join(REPO, "..", "minizero"))
     ap.add_argument("--train-dir", default="e8_pilot")
     ap.add_argument("--iters", default="1,10,20,40,60,80")
+    ap.add_argument("--rules", default="k1", choices=["k1", "asli", "ulangdilarang"],
+                    help="aturan yang dipakai saat game dimainkan (menentukan cara replay)")
     ap.add_argument("--out", default=os.path.join(REPO, "research", "results", "E8-run01", "analisis"))
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
@@ -35,7 +40,7 @@ def main():
     summary = {}
     for it in [int(x) for x in a.iters.split(",")]:
         sgf = os.path.join(a.minizero, a.train_dir, "sgf", f"{it}.sgf")
-        out = subprocess.run([exe], stdin=open(sgf), capture_output=True, text=True, check=True).stdout
+        out = subprocess.run([exe] + RULE_ARGS[a.rules], stdin=open(sgf), capture_output=True, text=True, check=True).stdout
         rows = list(csv.DictReader(io.StringIO(out)))
         n = len(rows)
         reason = collections.Counter(r["reason"] for r in rows)

@@ -21,29 +21,6 @@
    "24": 385
   }
  },
- "5": {
-  "games": 2000,
-  "reason_pct": {
-   "wipeout": 79.5,
-   "no_capture_limit": 19.6,
-   "not_terminal": 0.9
-  },
-  "draw_pct": 15.0,
-  "avg_len": 180.3,
-  "pct_positions_le8": 16.21,
-  "pct_games_reach_le8": 79.7,
-  "avg_captures": 17.94,
-  "avg_pieces_left_draw": 23.43,
-  "draw_pieces_hist": {
-   "2": 1,
-   "14": 2,
-   "16": 1,
-   "18": 3,
-   "20": 10,
-   "22": 31,
-   "24": 252
-  }
- },
  "10": {
   "games": 2000,
   "reason_pct": {
@@ -64,27 +41,6 @@
    "20": 8,
    "22": 29,
    "24": 272
-  }
- },
- "15": {
-  "games": 2000,
-  "reason_pct": {
-   "wipeout": 74.8,
-   "no_capture_limit": 12.7,
-   "not_terminal": 12.6
-  },
-  "draw_pct": 9.8,
-  "avg_len": 159.3,
-  "pct_positions_le8": 13.88,
-  "pct_games_reach_le8": 87.0,
-  "avg_captures": 19.35,
-  "avg_pieces_left_draw": 23.26,
-  "draw_pieces_hist": {
-   "14": 2,
-   "18": 1,
-   "20": 12,
-   "22": 35,
-   "24": 145
   }
  },
  "20": {

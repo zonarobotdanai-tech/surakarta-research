@@ -34,42 +34,6 @@
    "24": 365
   }
  },
- "5": {
-  "games": 2000,
-  "reason_pct": {
-   "wipeout": 61.0,
-   "no_capture_limit": 38.8,
-   "not_terminal": 0.2
-  },
-  "draw_pct": 38.8,
-  "avg_len": 169.1,
-  "pct_positions_le8": 13.8,
-  "pct_games_reach_le8": 61.4,
-  "avg_captures": 14.46,
-  "avg_pieces_left_draw": 21.36,
-  "draw_pieces_hist": {
-   "5": 1,
-   "6": 2,
-   "7": 8,
-   "8": 4,
-   "9": 9,
-   "10": 14,
-   "11": 5,
-   "12": 6,
-   "13": 11,
-   "14": 11,
-   "15": 14,
-   "16": 9,
-   "17": 23,
-   "18": 24,
-   "19": 21,
-   "20": 34,
-   "21": 44,
-   "22": 61,
-   "23": 96,
-   "24": 378
-  }
- },
  "10": {
   "games": 2000,
   "reason_pct": {
@@ -105,47 +69,13 @@
    "24": 421
   }
  },
- "15": {
-  "games": 2000,
-  "reason_pct": {
-   "wipeout": 59.6,
-   "no_capture_limit": 29.6,
-   "not_terminal": 10.7
-  },
-  "draw_pct": 29.7,
-  "avg_len": 154.1,
-  "pct_positions_le8": 11.78,
-  "pct_games_reach_le8": 70.2,
-  "avg_captures": 15.86,
-  "avg_pieces_left_draw": 22.53,
-  "draw_pieces_hist": {
-   "2": 1,
-   "7": 1,
-   "8": 1,
-   "9": 1,
-   "10": 1,
-   "11": 3,
-   "12": 3,
-   "13": 2,
-   "14": 10,
-   "15": 2,
-   "16": 5,
-   "17": 8,
-   "18": 10,
-   "19": 19,
-   "20": 16,
-   "21": 29,
-   "22": 54,
-   "23": 63,
-   "24": 365
-  }
- },
  "20": {
   "games": 2000,
   "reason_pct": {
    "wipeout": 53.1,
    "no_capture_limit": 30.1,
-   "not_terminal": 16.8
+   "not_terminal": 16.8,
+   "no_legal_moves": 0.1
   },
   "draw_pct": 30.1,
   "avg_len": 149.9,
