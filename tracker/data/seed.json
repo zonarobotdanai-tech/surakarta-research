@@ -516,7 +516,8 @@
         "What role does the neural network play inside the solver?",
         "Why fine-tune the network online, during solving?",
         "Could an endgame database help a solver like this? How?"
-      ]
+      ],
+      "note": "res-wu-gsoft"
     },
     {
       "id": "wu-pcn",
