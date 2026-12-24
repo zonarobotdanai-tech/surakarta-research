@@ -253,6 +253,17 @@ Analisis tambahan: *blunder rate* sebagai fungsi bertingkat dari jarak, jumlah l
 - **Ukur:** E11 untuk kedua agen. Uji selisih *blunder rate* L di antara keduanya.
 - **Idealnya:** ≥ 2 seed per arsitektur, supaya perbedaannya bukan kebetulan satu run.
 
+### E14. Agen + database sebagai pembanding (tambahan, setelah E9)
+- **Tujuan:** mengukur **seberapa mahal** kesalahan endgame network dalam permainan sungguhan. Ini menjawab pertanyaan "apakah kesalahan yang ditemukan di K3 benar-benar memengaruhi hasil?".
+- **Desain:** adu agen murni (network + MCTS) melawan agen yang sama, tetapi **membaca database** di posisi ≤8 bidak. Database juga dipakai di perbatasan: di posisi 9 bidak, setiap tangkapan langsung masuk ke posisi 8 bidak yang nilainya pasti, jadi search bisa memakai nilai itu di daun. Pakai pengadu E8 (`engine/scripts/e8_match.py`), warna bergantian, aturan yang dipakai E9.
+- **Ukur:** selisih win rate dan berapa persen game yang hasilnya berubah setelah masuk ≤8 bidak.
+- **Catatan:** ini **pembanding**, bukan pengganti. Inti K3 tetap mengukur network **tanpa** database; agen yang membaca database tidak pernah salah di ≤8 bidak, jadi tidak ada lagi yang bisa didiagnosis.
+- **Masuk proposal** hanya jika hasilnya ada dan selisihnya besar (cukup satu kalimat di motivasi K3).
+
+### Arah lanjutan (bukan bagian rencana sekarang)
+- **Database untuk melatih network.** Pakai nilai database sebagai target value (atau fine-tuning dengan posisi database) lalu ukur apakah kesalahan non-lokal berkurang. Ini mengubah agen, bukan mendiagnosisnya, jadi baru masuk akal setelah H1 terbukti. Dekat dengan ide *online fine-tuning* lab Prof. Ti-Rong Wu (Wu dkk., NeurIPS 2023, `wu-gsoft.pdf`): heuristik AlphaZero salah di posisi yang jarang dilihat self-play (E8-run01: hanya ±2% posisi self-play sudah ≤8 bidak). Cocok dibicarakan langsung dengan lab, tidak ditulis sebagai janji di proposal.
+- **Pencarian adversarial terhadap database.** Cari posisi ≤8 bidak tempat agen paling salah, lalu cek apakah posisi itu non-lokal. Database memberi label yang benar, sehingga hambatan utama metode *state adversarial* di tempat lain tidak ada di sini.
+
 ---
 
 ## 5. Risiko dan rencana cadangan
