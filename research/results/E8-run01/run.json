@@ -1,11 +1,53 @@
 {
-  "run_id": "E8-run01",
-  "date": "2026-12-23/24",
-  "minizero": "surakarta-k1-rules @ 9a03daa",
-  "settings": {"rules": "K1 (env_surakarta_draw_rules=true)", "algorithm": "AlphaZero", "nn_num_blocks": 3, "actor_num_simulation": 50, "games_per_iter": 2000, "train_steps_per_iter": 500, "iterations": 80},
-  "timing": "iter 1-7: 17:59-18:45 (sesi Claude berakhir, training mati); dilanjutkan iter 8 pukul 22:58, selesai 04:40; ~4,7 menit per iterasi",
-  "curve": {"1": {"loss_value": 0.576, "loss_policy": 3.588, "acc": 0.068, "len": 151.9}, "40": {"loss_value": 0.329, "loss_policy": 3.075, "acc": 0.147, "len": 99.3}, "80": {"loss_value": 0.185, "loss_policy": 2.741, "acc": 0.341, "len": 79.4}},
-  "game_endings": "analisis/akhir_permainan.json (engine/scripts/e8_analyze.py)",
-  "eval": {"i80_vs_i0": "50-50-0", "i80_vs_i10": "0-100-0", "i80_vs_i20": "0-100-0", "i80_vs_i40": "0-27-0 (27 game; satu engine gagal start, pasangan berhenti)", "i80_vs_i60": "0-100-0", "tool": "engine/scripts/e8_match.py"},
-  "conclusion": "Agen belajar (policy), tetapi aturan pengulangan K1 membuat self-play didominasi seri cepat; kekuatan tidak terukur antar checkpoint; posisi <=8 bidak hanya 2% di iter 80."
+ "run_id": "E8-run01",
+ "date": "2026-12-23/24",
+ "minizero": "surakarta-k1-rules @ 9a03daa",
+ "settings": {
+  "rules": "K1 (env_surakarta_draw_rules=true)",
+  "algorithm": "AlphaZero",
+  "nn_num_blocks": 3,
+  "actor_num_simulation": 50,
+  "games_per_iter": 2000,
+  "train_steps_per_iter": 500,
+  "iterations": 80
+ },
+ "timing": "iter 1-7: 17:59-18:45 (sesi Claude berakhir, training mati); dilanjutkan iter 8 pukul 22:58, selesai 04:40; ~4,7 menit per iterasi",
+ "curve": {
+  "1": {
+   "loss_value": 0.576,
+   "loss_policy": 3.588,
+   "acc": 0.068,
+   "len": 151.9
+  },
+  "40": {
+   "loss_value": 0.329,
+   "loss_policy": 3.075,
+   "acc": 0.147,
+   "len": 99.3
+  },
+  "80": {
+   "loss_value": 0.185,
+   "loss_policy": 2.741,
+   "acc": 0.341,
+   "len": 79.4
+  }
+ },
+ "game_endings": "analisis/akhir_permainan.json (engine/scripts/e8_analyze.py)",
+ "eval": {
+  "i80_vs_i0": "50-50-0",
+  "i80_vs_i10": "0-100-0",
+  "i80_vs_i20": "0-100-0",
+  "i80_vs_i40": "0-27-0 (27 game; satu engine gagal start, pasangan berhenti)",
+  "i80_vs_i60": "0-100-0",
+  "tool": "engine/scripts/e8_match.py"
+ },
+ "conclusion": "Agen belajar (policy) dan iterasi 80 memang lebih kuat (tidak pernah kalah), tetapi aturan pengulangan K1 membuat 75-81% game adu seri dan self-play 88% seri; posisi <=8 bidak hanya 2% di iter 80. Kekuatan sulit diukur dengan aturan K1.",
+ "eval_note": "Hasil 'eval' di atas TIDAK VALID: e8_match.py memakai program_seed=0 untuk semua engine, sehingga 100 game = 2 game unik. Diulang dengan seed unik (6020b0b), lihat eval_ulang.",
+ "eval_ulang": {
+  "i20_vs_i0": "29-67-4",
+  "i20_vs_i10": "17-77-6",
+  "i80_vs_i20": "25-75-0",
+  "i80_vs_i60": "19-81-0",
+  "dir": "research/results/E8-eval-ulang/"
+ }
 }

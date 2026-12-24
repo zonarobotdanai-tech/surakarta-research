@@ -1,0 +1,32 @@
+{
+ "run_id": "E8-run02",
+ "date": "2026-12-24",
+ "rules": "aturan asli MiniZero (env_surakarta_draw_rules=false): 50 ply tanpa tangkapan / buntu = bidak terbanyak menang, pengulangan dilarang",
+ "train_dir": "e8a_asli",
+ "settings": {
+  "minizero": "surakarta-k1-rules @ 59cade3",
+  "algorithm": "AlphaZero",
+  "nn_num_blocks": 3,
+  "actor_num_simulation": 50,
+  "games_per_iter": 2000,
+  "train_steps_per_iter": 500,
+  "iterations": 20
+ },
+ "timing": "12:56-15:27 (~7,5 menit/iterasi)",
+ "stats": {
+  "iter20": {
+   "draw_pct": 7.8,
+   "games_reach_le8_pct": 89.7,
+   "positions_le8_pct": 14.4,
+   "acc": 0.095,
+   "loss_value": 0.893
+  }
+ },
+ "eval": {
+  "i20_vs_i0": "88-11-1",
+  "i20_vs_i10": "85-12-3",
+  "dir": "research/results/E8-eval-ulang/",
+  "catatan": "adu pertama (i20_vs_i0.csv, i20_vs_i10.csv di folder ini) tidak valid: seed sama"
+ },
+ "game_endings": "analisis/akhir_permainan.json"
+}

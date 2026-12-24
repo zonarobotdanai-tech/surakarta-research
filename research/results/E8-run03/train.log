@@ -1,0 +1,968 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+MiniZero quick-run session: minizero_surakarta.59cade.train.20261224153721
+Already running inside the container, will launch the program directly
+Building the executable for surakarta ...
+game type: surakarta
+build type: Release
+[  8%] Built target utils
+[ 10%] Built target config
+[ 14%] Built target zero
+[ 67%] Built target environment
+[ 71%] Built target network
+[ 75%] Built target learner
+[ 80%] Built target minizero_py
+[ 91%] Built target actor
+[ 96%] Built target console
+[100%] Built target minizero
+Executable: build/surakarta/minizero_surakarta
+Config file unspecified, generating default config file ...
+Default config file: surakarta-59cade.cfg
+Use training algorithm az, set additional config: nn_type_name=alphazero
+Training folder: e8b_ulangdilarang
+create e8b_ulangdilarang ...
+# Program
+program_seed=0 # assign a program seed
+program_auto_seed=false # true for assigning a random seed automatically
+program_quiet=false # true for silencing the error message
+program_use_color_message=true # true for enabling color message output
+
+# Actor
+actor_num_simulation=50 # simulation number of MCTS
+actor_mcts_puct_base=19652 # hyperparameter for puct_bias in the PUCT formula of MCTS, determining the level of exploration
+actor_mcts_puct_init=1.25 # hyperparameter for puct_bias in the PUCT formula of MCTS
+actor_mcts_reward_discount=1 # discount factor for calculating Q values
+actor_mcts_value_rescale=false # true for games whose rewards are not bounded in [-1, 1], e.g., Atari games
+actor_mcts_think_batch_size=1 # the MCTS selection batch size; only works when running console
+actor_mcts_think_time_limit=0 # the MCTS time limit in seconds, 0 represents disabling time limit (only uses actor_num_simulation); only works when running console
+actor_select_action_by_count=false # true for selecting the action by the maximum MCTS count; should not be true together with actor_select_action_by_softmax_count
+actor_select_action_by_softmax_count=true # true for selecting the action by the propotion of MCTS count; should not be true together with actor_select_action_by_count
+actor_select_action_softmax_temperature=1 # the softmax temperature when using actor_select_action_by_softmax_count
+# true for decaying the temperature based on training iteration; set 1, 0.5, and 0.25 for 0%-50%, 50%-75%, and 75%-100% of total iterations, respectively
+actor_select_action_softmax_temperature_decay=false
+actor_use_random_rotation_features=true # true for randomly rotating input features; only supports in alphazero
+actor_use_dirichlet_noise=true # true for adding dirchlet noise to the policy
+actor_dirichlet_noise_alpha=0.03 # hyperparameter for dirchlet noise, usually (1 / sqrt(number of actions))
+actor_dirichlet_noise_epsilon=0.25 # hyperparameter for dirchlet noise
+actor_use_gumbel=false # true for enabling Gumbel Zero
+actor_use_gumbel_noise=false # true for adding Gumbel noise to the policy
+actor_gumbel_sample_size=16 # hyperparameter for Gumbel Zero; the number of sampled actions
+actor_gumbel_sigma_visit_c=50 # hyperparameter for the monotonically increasing transformation sigma in Gumbel Zero
+actor_gumbel_sigma_scale_c=1 # hyperparameter for the monotonically increasing transformation sigma in Gumbel Zero
+actor_resign_threshold=-0.9 # the threshold determining when to resign in the actor
+
+# Zero
+zero_num_threads=4 # the number of threads that the zero server uses for zero training
+zero_num_parallel_games=32 # the number of games to be run in parallel for zero training
+zero_server_port=9999 # the port number to host the server; workers should connect to this port number
+zero_training_directory=e8b_ulangdilarang # the output directory name for storing training results
+zero_num_games_per_iteration=2000 # the nunmber of games to play in each iteration
+zero_start_iteration=1 # the first iteration of training; usually 1 unless continuing with previous training
+zero_end_iteration=20 # the last iteration of training
+zero_current_iteration=0 # the current iteration of training; set by the zero server, not intended to be edited manually
+zero_replay_buffer=20 # hyperparameter for replay buffer; replay buffer stores (zero_replay_buffer x zero_num_games_per_iteration) games/sequences
+zero_disable_resign_ratio=0.1 # the probability to keep playing when the winrate is below actor_resign_threshold
+zero_actor_intermediate_sequence_length=0 # the max sequence length when running self-play; usually 0 (unlimited) for board games, 200 for atari games
+zero_actor_ignored_command=reset_actors # the commands to ignore by the actor; format: command1 command2 ...
+zero_server_accept_different_model_games=true # true for accepting self-play games generated by out-of-date model
+zero_display_latest_games=0 # the number of latest games to display statistics in log; 0 to disable
+
+# Learner
+learner_use_per=false # true for enabling Prioritized Experience Replay
+learner_per_alpha=1 # hyperparameter for PER that controlls the probability of sampling transition
+learner_per_init_beta=1 # hyperparameter for PER that sets the initial beta value of linearly annealing
+learner_per_beta_anneal=true # hyperparameter for PER that enables linearly anneal beta based on current training iteration
+learner_training_step=500 # the number of training steps for updating the model in each iteration
+learner_training_display_step=100 # the training step interval to display training information
+learner_batch_size=1024 # the batch size for training
+learner_muzero_unrolling_step=5 # the number of steps to unroll for muzero training
+learner_n_step_return=0 # the number of steps to calculate the n-step value; usually 0 for board games, 10 for atari games
+learner_optimizer=SGD # the type of optimizer, support SGD, Adam, AdamW
+learner_learning_rate=0.02 # hyperparameter for learning rate; usually 0.02 for sgd, 0.001 for adam and adamw
+learner_momentum=0.9 # hyperparameter for momentum; only for sgd
+learner_weight_decay=0.0001 # hyperparameter for weight decay; usually 0.0001 for sgd, 0 for adam, 0.01 for adamw
+learner_value_loss_scale=1 # hyperparameter for scaling of the value loss
+learner_num_thread=8 # the number of threads for training
+
+# Network
+nn_file_name=weight_iter_0.pt # the file name of model weights
+nn_num_blocks=3 # hyperparameter for the model; the number of the residual blocks
+nn_num_hidden_channels=256 # hyperparameter for the model; the size of the hidden channels in residual blocks
+nn_num_value_hidden_channels=256 # hyperparameter for the model; the size of the hidden channels in the value network
+nn_type_name=alphazero # the type of training algorithm and network: alphazero/muzero
+
+# Environment
+env_board_size=6 # the size of board
+env_surakarta_no_capture_plies=50 # game is over if playing this plies without capture
+# true: the no-capture limit, no legal move and a repeated position end the game in a draw (repetition is allowed); false: original rules (more pieces wins, repetition forbidden)
+env_surakarta_draw_rules=true
+env_surakarta_repetition_draw=false # only with env_surakarta_draw_rules=true; true: a repeated position ends the game in a draw; false: a move that repeats a position is illegal
+
+(Version: 59cade)
+[2026/12/24_15:37:24.275] [Version] 59cade
+[2026/12/24_15:37:24.275] Server initialize over.
+[2026/12/24_15:37:24.275] [Iteration] =====1=====
+[2026/12/24_15:37:24.275] [SelfPlay] Start 0
+connect success
+Info eead1db5769b_0 sp
+[2026/12/24_15:37:24.446] [Worker Connection] eead1db5769b_0 sp
+CUDA_VISIBLE_DEVICES=0 build/surakarta/minizero_surakarta -mode sp -conf_file e8b_ulangdilarang/e8b_ulangdilarang.cfg -conf_str "nn_file_name=e8b_ulangdilarang/model/weight_iter_0.pt:program_auto_seed=false:program_seed=1749605806:zero_training_directory=e8b_ulangdilarang:zero_num_threads=4:zero_num_parallel_games=64:program_quiet=true"
+[2026/12/24_15:37:24.446] [Log] eead1db5769b_0 sp: CUDA_VISIBLE_DEVICES=0 build/surakarta/minizero_surakarta -mode sp -conf_file e8b_ulangdilarang/e8b_ulangdilarang.cfg -conf_str "nn_file_name=e8b_ulangdilarang/model/weight_iter_0.pt:program_auto_seed=false:program_seed=1749605806:zero_training_directory=e8b_ulangdilarang:zero_num_threads=4:zero_num_parallel_games=64:program_quiet=true"
+connect success
+Info eead1db5769b_0 op
+[2026/12/24_15:37:25.448] [Worker Connection] eead1db5769b_0 op
+CUDA_VISIBLE_DEVICES=0 PYTHONPATH=. python minizero/learner/train.py surakarta e8b_ulangdilarang e8b_ulangdilarang/e8b_ulangdilarang.cfg
+[2026/12/24_15:37:25.448] [Log] eead1db5769b_0 op: CUDA_VISIBLE_DEVICES=0 PYTHONPATH=. python minizero/learner/train.py surakarta e8b_ulangdilarang e8b_ulangdilarang/e8b_ulangdilarang.cfg
+[2026-12-24 15:37:26] [command] update_config zero_current_iteration=1
+[2026/12/24_15:39:22.754] [SelfPlay Progress] 500 / 2000
+[2026/12/24_15:41:14.329] [SelfPlay Progress] 1000 / 2000
+[2026/12/24_15:43:07.504] [SelfPlay Progress] 1500 / 2000
+[2026/12/24_15:45:08.981] [SelfPlay Progress] 2000 / 2000
+[2026/12/24_15:45:08.981] [SelfPlay] Finished.
+[2026/12/24_15:45:08.981] [SelfPlay # Finished Games] 2000
+[2026/12/24_15:45:08.981] [SelfPlay Min. Game Lengths] 50
+[2026/12/24_15:45:08.981] [SelfPlay Max. Game Lengths] 416
+[2026/12/24_15:45:08.981] [SelfPlay Avg. Game Lengths] 168.588500
+[2026/12/24_15:45:08.981] [SelfPlay Std. Game Lengths] 77.554375
+[2026/12/24_15:45:08.981] [SelfPlay Min. Game Returns] -1.000000
+[2026/12/24_15:45:08.981] [SelfPlay Max. Game Returns] 1.000000
+[2026/12/24_15:45:08.981] [SelfPlay Avg. Game Returns] -0.010500
+[2026/12/24_15:45:08.981] [SelfPlay Std. Game Returns] 0.817144
+[2026/12/24_15:45:08.982] [Optimization] Start.
+[2026-12-24 15:45:08] [command] train weight_iter_0.pkl 1 1
+[2026-12-24 15:45:09] [Iteration] =====1=====
+[2026-12-24 15:45:12] nn step 100, lr: 0.02.
+	loss_policy: 5.16827
+	accuracy_policy: 0.02862
+	loss_value: 0.8225
+[2026-12-24 15:45:15] nn step 200, lr: 0.02.
+	loss_policy: 3.96495
+	accuracy_policy: 0.04982
+	loss_value: 0.77452
+[2026-12-24 15:45:18] nn step 300, lr: 0.02.
+	loss_policy: 3.75057
+	accuracy_policy: 0.0556
+	loss_value: 0.75545
+[2026-12-24 15:45:21] nn step 400, lr: 0.02.
+	loss_policy: 3.66275
+	accuracy_policy: 0.06119
+	loss_value: 0.74231
+[2026-12-24 15:45:24] nn step 500, lr: 0.02.
+	loss_policy: 3.60455
+	accuracy_policy: 0.06452
+	loss_value: 0.72528
+Optimization_Done 500
+[2026/12/24_15:45:24.303] [Optimization] Finished.
+[2026/12/24_15:45:24.303] [Iteration] =====2=====
+[2026/12/24_15:45:24.303] [SelfPlay] Start 500
+[2026-12-24 15:45:25] [command] update_config zero_current_iteration=2
+[2026/12/24_15:47:36.694] [SelfPlay Progress] 500 / 2000
+[2026/12/24_15:49:45.506] [SelfPlay Progress] 1000 / 2000
+[2026/12/24_15:51:54.798] [SelfPlay Progress] 1500 / 2000
+[2026/12/24_15:54:02.183] [SelfPlay Progress] 2000 / 2000
+[2026/12/24_15:54:02.183] [SelfPlay] Finished.
+[2026/12/24_15:54:02.183] [SelfPlay # Finished Games] 2000
+[2026/12/24_15:54:02.183] [SelfPlay Min. Game Lengths] 50
+[2026/12/24_15:54:02.183] [SelfPlay Max. Game Lengths] 376
+[2026/12/24_15:54:02.183] [SelfPlay Avg. Game Lengths] 169.203500
+[2026/12/24_15:54:02.183] [SelfPlay Std. Game Lengths] 85.276054
+[2026/12/24_15:54:02.183] [SelfPlay Min. Game Returns] -1.000000
+[2026/12/24_15:54:02.183] [SelfPlay Max. Game Returns] 1.000000
+[2026/12/24_15:54:02.183] [SelfPlay Avg. Game Returns] -0.019000
+[2026/12/24_15:54:02.183] [SelfPlay Std. Game Returns] 0.764154
+[2026/12/24_15:54:02.183] [Optimization] Start.
+[2026-12-24 15:54:02] [command] train weight_iter_500.pkl 1 2
+[2026-12-24 15:54:02] [Iteration] =====2=====
+[2026-12-24 15:54:06] nn step 600, lr: 0.02.
+	loss_policy: 3.50578
+	accuracy_policy: 0.07039
+	loss_value: 0.74222
+[2026-12-24 15:54:09] nn step 700, lr: 0.02.
+	loss_policy: 3.48485
+	accuracy_policy: 0.07214
+	loss_value: 0.73694
+[2026-12-24 15:54:13] nn step 800, lr: 0.02.
+	loss_policy: 3.45987
+	accuracy_policy: 0.07405
+	loss_value: 0.73201
+[2026-12-24 15:54:17] nn step 900, lr: 0.02.
+	loss_policy: 3.45176
+	accuracy_policy: 0.0743
+	loss_value: 0.72769
+[2026-12-24 15:54:20] nn step 1000, lr: 0.02.
+	loss_policy: 3.42685
+	accuracy_policy: 0.07454
+	loss_value: 0.72396
+[2026/12/24_15:54:20.378] [Optimization] Finished.
+[2026/12/24_15:54:20.378] [Iteration] =====3=====
+[2026/12/24_15:54:20.378] [SelfPlay] Start 1000
+Optimization_Done 1000
+[2026-12-24 15:54:21] [command] update_config zero_current_iteration=3
+[2026/12/24_15:56:21.983] [SelfPlay Progress] 500 / 2000
+[2026/12/24_15:58:26.569] [SelfPlay Progress] 1000 / 2000
+[2026/12/24_16:00:36.359] [SelfPlay Progress] 1500 / 2000
+[2026/12/24_16:02:47.552] [SelfPlay Progress] 2000 / 2000
+[2026/12/24_16:02:47.552] [SelfPlay] Finished.
+[2026/12/24_16:02:47.552] [SelfPlay # Finished Games] 2000
+[2026/12/24_16:02:47.552] [SelfPlay Min. Game Lengths] 50
+[2026/12/24_16:02:47.552] [SelfPlay Max. Game Lengths] 402
+[2026/12/24_16:02:47.552] [SelfPlay Avg. Game Lengths] 166.390000
+[2026/12/24_16:02:47.552] [SelfPlay Std. Game Lengths] 91.909081
+[2026/12/24_16:02:47.552] [SelfPlay Min. Game Returns] -1.000000
+[2026/12/24_16:02:47.552] [SelfPlay Max. Game Returns] 1.000000
+[2026/12/24_16:02:47.552] [SelfPlay Avg. Game Returns] 0.012000
+[2026/12/24_16:02:47.552] [SelfPlay Std. Game Returns] 0.712818
+[2026/12/24_16:02:47.552] [Optimization] Start.
+[2026-12-24 16:02:47] [command] train weight_iter_1000.pkl 1 3
+[2026-12-24 16:02:47] [Iteration] =====3=====
+[2026-12-24 16:02:51] nn step 1100, lr: 0.02.
+	loss_policy: 3.39989
+	accuracy_policy: 0.07662
+	loss_value: 0.70937
+[2026-12-24 16:02:54] nn step 1200, lr: 0.02.
+	loss_policy: 3.39495
+	accuracy_policy: 0.07634
+	loss_value: 0.7062
+[2026-12-24 16:02:58] nn step 1300, lr: 0.02.
+	loss_policy: 3.38029
+	accuracy_policy: 0.07623
+	loss_value: 0.70332
+[2026-12-24 16:03:01] nn step 1400, lr: 0.02.
+	loss_policy: 3.37499
+	accuracy_policy: 0.07734
+	loss_value: 0.69596
+[2026-12-24 16:03:04] nn step 1500, lr: 0.02.
+	loss_policy: 3.36309
+	accuracy_policy: 0.07812
+	loss_value: 0.69617
+Optimization_Done 1500
+[2026/12/24_16:03:04.988] [Optimization] Finished.
+[2026/12/24_16:03:04.988] [Iteration] =====4=====
+[2026/12/24_16:03:04.988] [SelfPlay] Start 1500
+[2026-12-24 16:03:06] [command] update_config zero_current_iteration=4
+[2026/12/24_16:05:05.666] [SelfPlay Progress] 500 / 2000
+[2026/12/24_16:07:03.646] [SelfPlay Progress] 1000 / 2000
+[2026/12/24_16:08:54.322] [SelfPlay Progress] 1500 / 2000
+[2026/12/24_16:10:49.800] [SelfPlay Progress] 2000 / 2000
+[2026/12/24_16:10:49.800] [SelfPlay] Finished.
+[2026/12/24_16:10:49.800] [SelfPlay # Finished Games] 2000
+[2026/12/24_16:10:49.800] [SelfPlay Min. Game Lengths] 50
+[2026/12/24_16:10:49.800] [SelfPlay Max. Game Lengths] 391
+[2026/12/24_16:10:49.800] [SelfPlay Avg. Game Lengths] 165.343500
+[2026/12/24_16:10:49.800] [SelfPlay Std. Game Lengths] 84.883919
+[2026/12/24_16:10:49.800] [SelfPlay Min. Game Returns] -1.000000
+[2026/12/24_16:10:49.800] [SelfPlay Max. Game Returns] 1.000000
+[2026/12/24_16:10:49.800] [SelfPlay Avg. Game Returns] 0.001000
+[2026/12/24_16:10:49.800] [SelfPlay Std. Game Returns] 0.765044
+[2026/12/24_16:10:49.800] [Optimization] Start.
+[2026-12-24 16:10:49] [command] train weight_iter_1500.pkl 1 4
+[2026-12-24 16:10:49] [Iteration] =====4=====
+[2026-12-24 16:10:52] nn step 1600, lr: 0.02.
+	loss_policy: 3.35197
+	accuracy_policy: 0.07953
+	loss_value: 0.7104
+[2026-12-24 16:10:55] nn step 1700, lr: 0.02.
+	loss_policy: 3.3466
+	accuracy_policy: 0.08052
+	loss_value: 0.71054
+[2026-12-24 16:10:58] nn step 1800, lr: 0.02.
+	loss_policy: 3.34183
+	accuracy_policy: 0.07796
+	loss_value: 0.71018
+[2026-12-24 16:11:01] nn step 1900, lr: 0.02.
+	loss_policy: 3.33797
+	accuracy_policy: 0.07875
+	loss_value: 0.70249
+[2026-12-24 16:11:04] nn step 2000, lr: 0.02.
+	loss_policy: 3.32933
+	accuracy_policy: 0.07966
+	loss_value: 0.70152
+Optimization_Done 2000
+[2026/12/24_16:11:04.155] [Optimization] Finished.
+[2026/12/24_16:11:04.155] [Iteration] =====5=====
+[2026/12/24_16:11:04.155] [SelfPlay] Start 2000
+[2026-12-24 16:11:05] [command] update_config zero_current_iteration=5
+[2026/12/24_16:13:00.432] [SelfPlay Progress] 500 / 2000
+[2026/12/24_16:14:56.409] [SelfPlay Progress] 1000 / 2000
+[2026/12/24_16:16:49.886] [SelfPlay Progress] 1500 / 2000
+[2026/12/24_16:18:48.964] [SelfPlay Progress] 2000 / 2000
+[2026/12/24_16:18:48.964] [SelfPlay] Finished.
+[2026/12/24_16:18:48.964] [SelfPlay # Finished Games] 2000
+[2026/12/24_16:18:48.964] [SelfPlay Min. Game Lengths] 50
+[2026/12/24_16:18:48.964] [SelfPlay Max. Game Lengths] 378
+[2026/12/24_16:18:48.964] [SelfPlay Avg. Game Lengths] 169.072500
+[2026/12/24_16:18:48.964] [SelfPlay Std. Game Lengths] 79.892838
+[2026/12/24_16:18:48.964] [SelfPlay Min. Game Returns] -1.000000
+[2026/12/24_16:18:48.964] [SelfPlay Max. Game Returns] 1.000000
+[2026/12/24_16:18:48.964] [SelfPlay Avg. Game Returns] -0.050500
+[2026/12/24_16:18:48.964] [SelfPlay Std. Game Returns] 0.781188
+[2026/12/24_16:18:48.964] [Optimization] Start.
+[2026-12-24 16:18:48] [command] train weight_iter_2000.pkl 1 5
+[2026-12-24 16:18:48] [Iteration] =====5=====
+[2026-12-24 16:18:51] nn step 2100, lr: 0.02.
+	loss_policy: 3.32526
+	accuracy_policy: 0.08079
+	loss_value: 0.71433
+[2026-12-24 16:18:54] nn step 2200, lr: 0.02.
+	loss_policy: 3.31492
+	accuracy_policy: 0.0819
+	loss_value: 0.71519
+[2026-12-24 16:18:57] nn step 2300, lr: 0.02.
+	loss_policy: 3.3144
+	accuracy_policy: 0.08018
+	loss_value: 0.71414
+[2026-12-24 16:19:00] nn step 2400, lr: 0.02.
+	loss_policy: 3.30623
+	accuracy_policy: 0.08066
+	loss_value: 0.70885
+[2026-12-24 16:19:03] nn step 2500, lr: 0.02.
+	loss_policy: 3.30656
+	accuracy_policy: 0.08186
+	loss_value: 0.71203
+Optimization_Done 2500
+[2026/12/24_16:19:03.418] [Optimization] Finished.
+[2026/12/24_16:19:03.418] [Iteration] =====6=====
+[2026/12/24_16:19:03.418] [SelfPlay] Start 2500
+[2026-12-24 16:19:04] [command] update_config zero_current_iteration=6
+[2026/12/24_16:21:01.024] [SelfPlay Progress] 500 / 2000
+[2026/12/24_16:23:02.008] [SelfPlay Progress] 1000 / 2000
+[2026/12/24_16:24:54.786] [SelfPlay Progress] 1500 / 2000
+[2026/12/24_16:26:42.959] [SelfPlay Progress] 2000 / 2000
+[2026/12/24_16:26:42.959] [SelfPlay] Finished.
+[2026/12/24_16:26:42.959] [SelfPlay # Finished Games] 2000
+[2026/12/24_16:26:42.959] [SelfPlay Min. Game Lengths] 50
+[2026/12/24_16:26:42.959] [SelfPlay Max. Game Lengths] 369
+[2026/12/24_16:26:42.959] [SelfPlay Avg. Game Lengths] 162.546000
+[2026/12/24_16:26:42.959] [SelfPlay Std. Game Lengths] 82.731682
+[2026/12/24_16:26:42.959] [SelfPlay Min. Game Returns] -1.000000
+[2026/12/24_16:26:42.959] [SelfPlay Max. Game Returns] 1.000000
+[2026/12/24_16:26:42.959] [SelfPlay Avg. Game Returns] -0.022000
+[2026/12/24_16:26:42.959] [SelfPlay Std. Game Returns] 0.772538
+[2026/12/24_16:26:42.959] [Optimization] Start.
+[2026-12-24 16:26:42] [command] train weight_iter_2500.pkl 1 6
+[2026-12-24 16:26:42] [Iteration] =====6=====
+[2026-12-24 16:26:45] nn step 2600, lr: 0.02.
+	loss_policy: 3.29818
+	accuracy_policy: 0.08218
+	loss_value: 0.72182
+[2026-12-24 16:26:48] nn step 2700, lr: 0.02.
+	loss_policy: 3.2938
+	accuracy_policy: 0.08139
+	loss_value: 0.72526
+[2026-12-24 16:26:51] nn step 2800, lr: 0.02.
+	loss_policy: 3.2927
+	accuracy_policy: 0.08185
+	loss_value: 0.71969
+[2026-12-24 16:26:53] nn step 2900, lr: 0.02.
+	loss_policy: 3.28518
+	accuracy_policy: 0.0822
+	loss_value: 0.72156
+[2026-12-24 16:26:56] nn step 3000, lr: 0.02.
+	loss_policy: 3.27971
+	accuracy_policy: 0.08322
+	loss_value: 0.71705
+Optimization_Done 3000
+[2026/12/24_16:26:56.641] [Optimization] Finished.
+[2026/12/24_16:26:56.641] [Iteration] =====7=====
+[2026/12/24_16:26:56.641] [SelfPlay] Start 3000
+[2026-12-24 16:26:57] [command] update_config zero_current_iteration=7
+[2026/12/24_16:28:49.318] [SelfPlay Progress] 500 / 2000
+[2026/12/24_16:30:42.203] [SelfPlay Progress] 1000 / 2000
+[2026/12/24_16:32:32.676] [SelfPlay Progress] 1500 / 2000
+[2026/12/24_16:34:22.954] [SelfPlay Progress] 2000 / 2000
+[2026/12/24_16:34:22.954] [SelfPlay] Finished.
+[2026/12/24_16:34:22.954] [SelfPlay # Finished Games] 2000
+[2026/12/24_16:34:22.954] [SelfPlay Min. Game Lengths] 50
+[2026/12/24_16:34:22.954] [SelfPlay Max. Game Lengths] 372
+[2026/12/24_16:34:22.954] [SelfPlay Avg. Game Lengths] 161.538000
+[2026/12/24_16:34:22.954] [SelfPlay Std. Game Lengths] 75.521431
+[2026/12/24_16:34:22.954] [SelfPlay Min. Game Returns] -1.000000
+[2026/12/24_16:34:22.954] [SelfPlay Max. Game Returns] 1.000000
+[2026/12/24_16:34:22.954] [SelfPlay Avg. Game Returns] -0.091500
+[2026/12/24_16:34:22.954] [SelfPlay Std. Game Returns] 0.801529
+[2026/12/24_16:34:22.954] [Optimization] Start.
+[2026-12-24 16:34:22] [command] train weight_iter_3000.pkl 1 7
+[2026-12-24 16:34:22] [Iteration] =====7=====
+[2026-12-24 16:34:25] nn step 3100, lr: 0.02.
+	loss_policy: 3.27622
+	accuracy_policy: 0.08234
+	loss_value: 0.73284
+[2026-12-24 16:34:28] nn step 3200, lr: 0.02.
+	loss_policy: 3.27452
+	accuracy_policy: 0.08258
+	loss_value: 0.7323
+[2026-12-24 16:34:31] nn step 3300, lr: 0.02.
+	loss_policy: 3.26858
+	accuracy_policy: 0.08304
+	loss_value: 0.72808
+[2026-12-24 16:34:34] nn step 3400, lr: 0.02.
+	loss_policy: 3.26287
+	accuracy_policy: 0.08411
+	loss_value: 0.72943
+[2026-12-24 16:34:37] nn step 3500, lr: 0.02.
+	loss_policy: 3.26351
+	accuracy_policy: 0.08356
+	loss_value: 0.72802
+Optimization_Done 3500
+[2026/12/24_16:34:37.249] [Optimization] Finished.
+[2026/12/24_16:34:37.249] [Iteration] =====8=====
+[2026/12/24_16:34:37.249] [SelfPlay] Start 3500
+[2026-12-24 16:34:38] [command] update_config zero_current_iteration=8
+[2026/12/24_16:36:26.826] [SelfPlay Progress] 500 / 2000
+[2026/12/24_16:38:24.810] [SelfPlay Progress] 1000 / 2000
+[2026/12/24_16:40:22.391] [SelfPlay Progress] 1500 / 2000
+[2026/12/24_16:42:18.185] [SelfPlay Progress] 2000 / 2000
+[2026/12/24_16:42:18.185] [SelfPlay] Finished.
+[2026/12/24_16:42:18.185] [SelfPlay # Finished Games] 2000
+[2026/12/24_16:42:18.185] [SelfPlay Min. Game Lengths] 50
+[2026/12/24_16:42:18.185] [SelfPlay Max. Game Lengths] 369
+[2026/12/24_16:42:18.185] [SelfPlay Avg. Game Lengths] 161.696500
+[2026/12/24_16:42:18.185] [SelfPlay Std. Game Lengths] 74.679871
+[2026/12/24_16:42:18.185] [SelfPlay Min. Game Returns] -1.000000
+[2026/12/24_16:42:18.185] [SelfPlay Max. Game Returns] 1.000000
+[2026/12/24_16:42:18.185] [SelfPlay Avg. Game Returns] -0.074000
+[2026/12/24_16:42:18.185] [SelfPlay Std. Game Returns] 0.795513
+[2026/12/24_16:42:18.185] [Optimization] Start.
+[2026-12-24 16:42:18] [command] train weight_iter_3500.pkl 1 8
+[2026-12-24 16:42:18] [Iteration] =====8=====
+[2026-12-24 16:42:21] nn step 3600, lr: 0.02.
+	loss_policy: 3.25572
+	accuracy_policy: 0.08608
+	loss_value: 0.73669
+[2026-12-24 16:42:24] nn step 3700, lr: 0.02.
+	loss_policy: 3.25754
+	accuracy_policy: 0.08691
+	loss_value: 0.73554
+[2026-12-24 16:42:26] nn step 3800, lr: 0.02.
+	loss_policy: 3.25097
+	accuracy_policy: 0.0852
+	loss_value: 0.73247
+[2026-12-24 16:42:30] nn step 3900, lr: 0.02.
+	loss_policy: 3.25087
+	accuracy_policy: 0.08682
+	loss_value: 0.73272
+[2026-12-24 16:42:33] nn step 4000, lr: 0.02.
+	loss_policy: 3.24772
+	accuracy_policy: 0.08602
+	loss_value: 0.73711
+Optimization_Done 4000
+[2026/12/24_16:42:33.246] [Optimization] Finished.
+[2026/12/24_16:42:33.246] [Iteration] =====9=====
+[2026/12/24_16:42:33.246] [SelfPlay] Start 4000
+[2026-12-24 16:42:34] [command] update_config zero_current_iteration=9
+[2026/12/24_16:44:27.223] [SelfPlay Progress] 500 / 2000
+[2026/12/24_16:46:15.495] [SelfPlay Progress] 1000 / 2000
+[2026/12/24_16:47:58.964] [SelfPlay Progress] 1500 / 2000
+[2026/12/24_16:49:47.136] [SelfPlay Progress] 2000 / 2000
+[2026/12/24_16:49:47.136] [SelfPlay] Finished.
+[2026/12/24_16:49:47.136] [SelfPlay # Finished Games] 2000
+[2026/12/24_16:49:47.136] [SelfPlay Min. Game Lengths] 50
+[2026/12/24_16:49:47.136] [SelfPlay Max. Game Lengths] 379
+[2026/12/24_16:49:47.136] [SelfPlay Avg. Game Lengths] 156.606000
+[2026/12/24_16:49:47.136] [SelfPlay Std. Game Lengths] 79.092140
+[2026/12/24_16:49:47.136] [SelfPlay Min. Game Returns] -1.000000
+[2026/12/24_16:49:47.136] [SelfPlay Max. Game Returns] 1.000000
+[2026/12/24_16:49:47.136] [SelfPlay Avg. Game Returns] -0.005500
+[2026/12/24_16:49:47.136] [SelfPlay Std. Game Returns] 0.768612
+[2026/12/24_16:49:47.136] [Optimization] Start.
+[2026-12-24 16:49:47] [command] train weight_iter_4000.pkl 1 9
+[2026-12-24 16:49:47] [Iteration] =====9=====
+[2026-12-24 16:49:49] nn step 4100, lr: 0.02.
+	loss_policy: 3.2445
+	accuracy_policy: 0.08669
+	loss_value: 0.73694
+[2026-12-24 16:49:52] nn step 4200, lr: 0.02.
+	loss_policy: 3.24124
+	accuracy_policy: 0.0853
+	loss_value: 0.73477
+[2026-12-24 16:49:55] nn step 4300, lr: 0.02.
+	loss_policy: 3.24052
+	accuracy_policy: 0.08696
+	loss_value: 0.73834
+[2026-12-24 16:49:58] nn step 4400, lr: 0.02.
+	loss_policy: 3.23915
+	accuracy_policy: 0.08639
+	loss_value: 0.73612
+[2026-12-24 16:50:01] nn step 4500, lr: 0.02.
+	loss_policy: 3.23542
+	accuracy_policy: 0.08672
+	loss_value: 0.73199
+Optimization_Done 4500
+[2026/12/24_16:50:01.082] [Optimization] Finished.
+[2026/12/24_16:50:01.082] [Iteration] =====10=====
+[2026/12/24_16:50:01.082] [SelfPlay] Start 4500
+[2026-12-24 16:50:02] [command] update_config zero_current_iteration=10
+[2026/12/24_16:51:56.259] [SelfPlay Progress] 500 / 2000
+[2026/12/24_16:53:49.234] [SelfPlay Progress] 1000 / 2000
+[2026/12/24_16:55:47.720] [SelfPlay Progress] 1500 / 2000
+[2026/12/24_16:57:44.298] [SelfPlay Progress] 2000 / 2000
+[2026/12/24_16:57:44.298] [SelfPlay] Finished.
+[2026/12/24_16:57:44.298] [SelfPlay # Finished Games] 2000
+[2026/12/24_16:57:44.298] [SelfPlay Min. Game Lengths] 50
+[2026/12/24_16:57:44.298] [SelfPlay Max. Game Lengths] 392
+[2026/12/24_16:57:44.298] [SelfPlay Avg. Game Lengths] 156.563500
+[2026/12/24_16:57:44.298] [SelfPlay Std. Game Lengths] 72.423019
+[2026/12/24_16:57:44.298] [SelfPlay Min. Game Returns] -1.000000
+[2026/12/24_16:57:44.298] [SelfPlay Max. Game Returns] 1.000000
+[2026/12/24_16:57:44.298] [SelfPlay Avg. Game Returns] -0.035500
+[2026/12/24_16:57:44.298] [SelfPlay Std. Game Returns] 0.807196
+[2026/12/24_16:57:44.298] [Optimization] Start.
+[2026-12-24 16:57:44] [command] train weight_iter_4500.pkl 1 10
+[2026-12-24 16:57:44] [Iteration] =====10=====
+[2026-12-24 16:57:47] nn step 4600, lr: 0.02.
+	loss_policy: 3.23403
+	accuracy_policy: 0.08613
+	loss_value: 0.74081
+[2026-12-24 16:57:50] nn step 4700, lr: 0.02.
+	loss_policy: 3.23478
+	accuracy_policy: 0.08678
+	loss_value: 0.74027
+[2026-12-24 16:57:52] nn step 4800, lr: 0.02.
+	loss_policy: 3.23411
+	accuracy_policy: 0.08745
+	loss_value: 0.73861
+[2026-12-24 16:57:55] nn step 4900, lr: 0.02.
+	loss_policy: 3.23307
+	accuracy_policy: 0.08782
+	loss_value: 0.7405
+[2026-12-24 16:57:58] nn step 5000, lr: 0.02.
+	loss_policy: 3.22913
+	accuracy_policy: 0.0866
+	loss_value: 0.7387
+Optimization_Done 5000
+[2026/12/24_16:57:58.817] [Optimization] Finished.
+[2026/12/24_16:57:58.817] [Iteration] =====11=====
+[2026/12/24_16:57:58.817] [SelfPlay] Start 5000
+[2026-12-24 16:57:59] [command] update_config zero_current_iteration=11
+[2026/12/24_16:59:51.892] [SelfPlay Progress] 500 / 2000
+[2026/12/24_17:01:51.969] [SelfPlay Progress] 1000 / 2000
+[2026/12/24_17:03:48.554] [SelfPlay Progress] 1500 / 2000
+[2026/12/24_17:05:42.353] [SelfPlay Progress] 2000 / 2000
+[2026/12/24_17:05:42.353] [SelfPlay] Finished.
+[2026/12/24_17:05:42.353] [SelfPlay # Finished Games] 2000
+[2026/12/24_17:05:42.353] [SelfPlay Min. Game Lengths] 50
+[2026/12/24_17:05:42.353] [SelfPlay Max. Game Lengths] 334
+[2026/12/24_17:05:42.353] [SelfPlay Avg. Game Lengths] 155.400500
+[2026/12/24_17:05:42.353] [SelfPlay Std. Game Lengths] 69.125435
+[2026/12/24_17:05:42.353] [SelfPlay Min. Game Returns] -1.000000
+[2026/12/24_17:05:42.353] [SelfPlay Max. Game Returns] 1.000000
+[2026/12/24_17:05:42.353] [SelfPlay Avg. Game Returns] -0.039000
+[2026/12/24_17:05:42.353] [SelfPlay Std. Game Returns] 0.821472
+[2026/12/24_17:05:42.353] [Optimization] Start.
+[2026-12-24 17:05:42] [command] train weight_iter_5000.pkl 1 11
+[2026-12-24 17:05:42] [Iteration] =====11=====
+[2026-12-24 17:05:45] nn step 5100, lr: 0.02.
+	loss_policy: 3.22713
+	accuracy_policy: 0.08841
+	loss_value: 0.74377
+[2026-12-24 17:05:48] nn step 5200, lr: 0.02.
+	loss_policy: 3.2278
+	accuracy_policy: 0.08679
+	loss_value: 0.74645
+[2026-12-24 17:05:50] nn step 5300, lr: 0.02.
+	loss_policy: 3.22353
+	accuracy_policy: 0.08815
+	loss_value: 0.74576
+[2026-12-24 17:05:53] nn step 5400, lr: 0.02.
+	loss_policy: 3.22227
+	accuracy_policy: 0.08881
+	loss_value: 0.74641
+[2026-12-24 17:05:56] nn step 5500, lr: 0.02.
+	loss_policy: 3.22496
+	accuracy_policy: 0.08794
+	loss_value: 0.74515
+Optimization_Done 5500
+[2026/12/24_17:05:56.778] [Optimization] Finished.
+[2026/12/24_17:05:56.778] [Iteration] =====12=====
+[2026/12/24_17:05:56.778] [SelfPlay] Start 5500
+[2026-12-24 17:05:57] [command] update_config zero_current_iteration=12
+[2026/12/24_17:07:54.357] [SelfPlay Progress] 500 / 2000
+[2026/12/24_17:09:47.829] [SelfPlay Progress] 1000 / 2000
+[2026/12/24_17:11:38.904] [SelfPlay Progress] 1500 / 2000
+[2026/12/24_17:13:32.384] [SelfPlay Progress] 2000 / 2000
+[2026/12/24_17:13:32.384] [SelfPlay] Finished.
+[2026/12/24_17:13:32.384] [SelfPlay # Finished Games] 2000
+[2026/12/24_17:13:32.384] [SelfPlay Min. Game Lengths] 50
+[2026/12/24_17:13:32.384] [SelfPlay Max. Game Lengths] 353
+[2026/12/24_17:13:32.384] [SelfPlay Avg. Game Lengths] 154.659000
+[2026/12/24_17:13:32.384] [SelfPlay Std. Game Lengths] 64.727692
+[2026/12/24_17:13:32.384] [SelfPlay Min. Game Returns] -1.000000
+[2026/12/24_17:13:32.384] [SelfPlay Max. Game Returns] 1.000000
+[2026/12/24_17:13:32.384] [SelfPlay Avg. Game Returns] -0.005500
+[2026/12/24_17:13:32.384] [SelfPlay Std. Game Returns] 0.834157
+[2026/12/24_17:13:32.384] [Optimization] Start.
+[2026-12-24 17:13:32] [command] train weight_iter_5500.pkl 1 12
+[2026-12-24 17:13:32] [Iteration] =====12=====
+[2026-12-24 17:13:35] nn step 5600, lr: 0.02.
+	loss_policy: 3.22116
+	accuracy_policy: 0.08874
+	loss_value: 0.75081
+[2026-12-24 17:13:38] nn step 5700, lr: 0.02.
+	loss_policy: 3.21843
+	accuracy_policy: 0.08917
+	loss_value: 0.75195
+[2026-12-24 17:13:41] nn step 5800, lr: 0.02.
+	loss_policy: 3.21714
+	accuracy_policy: 0.09009
+	loss_value: 0.74987
+[2026-12-24 17:13:43] nn step 5900, lr: 0.02.
+	loss_policy: 3.21866
+	accuracy_policy: 0.09032
+	loss_value: 0.75333
+[2026-12-24 17:13:46] nn step 6000, lr: 0.02.
+	loss_policy: 3.21476
+	accuracy_policy: 0.08956
+	loss_value: 0.75188
+Optimization_Done 6000
+[2026/12/24_17:13:46.758] [Optimization] Finished.
+[2026/12/24_17:13:46.758] [Iteration] =====13=====
+[2026/12/24_17:13:46.758] [SelfPlay] Start 6000
+[2026-12-24 17:13:47] [command] update_config zero_current_iteration=13
+[2026/12/24_17:15:37.430] [SelfPlay Progress] 500 / 2000
+[2026/12/24_17:17:24.328] [SelfPlay Progress] 1000 / 2000
+[2026/12/24_17:19:15.611] [SelfPlay Progress] 1500 / 2000
+[2026/12/24_17:21:05.782] [SelfPlay Progress] 2000 / 2000
+[2026/12/24_17:21:05.782] [SelfPlay] Finished.
+[2026/12/24_17:21:05.782] [SelfPlay # Finished Games] 2000
+[2026/12/24_17:21:05.782] [SelfPlay Min. Game Lengths] 50
+[2026/12/24_17:21:05.782] [SelfPlay Max. Game Lengths] 347
+[2026/12/24_17:21:05.782] [SelfPlay Avg. Game Lengths] 148.640000
+[2026/12/24_17:21:05.782] [SelfPlay Std. Game Lengths] 70.539238
+[2026/12/24_17:21:05.782] [SelfPlay Min. Game Returns] -1.000000
+[2026/12/24_17:21:05.782] [SelfPlay Max. Game Returns] 1.000000
+[2026/12/24_17:21:05.782] [SelfPlay Avg. Game Returns] -0.022500
+[2026/12/24_17:21:05.782] [SelfPlay Std. Game Returns] 0.793290
+[2026/12/24_17:21:05.782] [Optimization] Start.
+[2026-12-24 17:21:05] [command] train weight_iter_6000.pkl 1 13
+[2026-12-24 17:21:05] [Iteration] =====13=====
+[2026-12-24 17:21:08] nn step 6100, lr: 0.02.
+	loss_policy: 3.21566
+	accuracy_policy: 0.09124
+	loss_value: 0.75499
+[2026-12-24 17:21:11] nn step 6200, lr: 0.02.
+	loss_policy: 3.21819
+	accuracy_policy: 0.08921
+	loss_value: 0.75303
+[2026-12-24 17:21:14] nn step 6300, lr: 0.02.
+	loss_policy: 3.21703
+	accuracy_policy: 0.08841
+	loss_value: 0.75054
+[2026-12-24 17:21:17] nn step 6400, lr: 0.02.
+	loss_policy: 3.21253
+	accuracy_policy: 0.08893
+	loss_value: 0.75192
+[2026-12-24 17:21:20] nn step 6500, lr: 0.02.
+	loss_policy: 3.21335
+	accuracy_policy: 0.08954
+	loss_value: 0.75192
+Optimization_Done 6500
+[2026/12/24_17:21:20.117] [Optimization] Finished.
+[2026/12/24_17:21:20.117] [Iteration] =====14=====
+[2026/12/24_17:21:20.117] [SelfPlay] Start 6500
+[2026-12-24 17:21:21] [command] update_config zero_current_iteration=14
+[2026/12/24_17:23:11.695] [SelfPlay Progress] 500 / 2000
+[2026/12/24_17:25:03.471] [SelfPlay Progress] 1000 / 2000
+[2026/12/24_17:26:53.845] [SelfPlay Progress] 1500 / 2000
+[2026/12/24_17:28:46.168] [SelfPlay Progress] 2000 / 2000
+[2026/12/24_17:28:46.168] [SelfPlay] Finished.
+[2026/12/24_17:28:46.168] [SelfPlay # Finished Games] 2000
+[2026/12/24_17:28:46.168] [SelfPlay Min. Game Lengths] 50
+[2026/12/24_17:28:46.168] [SelfPlay Max. Game Lengths] 355
+[2026/12/24_17:28:46.168] [SelfPlay Avg. Game Lengths] 151.161500
+[2026/12/24_17:28:46.168] [SelfPlay Std. Game Lengths] 67.013428
+[2026/12/24_17:28:46.168] [SelfPlay Min. Game Returns] -1.000000
+[2026/12/24_17:28:46.168] [SelfPlay Max. Game Returns] 1.000000
+[2026/12/24_17:28:46.168] [SelfPlay Avg. Game Returns] 0.062000
+[2026/12/24_17:28:46.168] [SelfPlay Std. Game Returns] 0.815161
+[2026/12/24_17:28:46.168] [Optimization] Start.
+[2026-12-24 17:28:46] [command] train weight_iter_6500.pkl 1 14
+[2026-12-24 17:28:46] [Iteration] =====14=====
+[2026-12-24 17:28:49] nn step 6600, lr: 0.02.
+	loss_policy: 3.21192
+	accuracy_policy: 0.09021
+	loss_value: 0.75504
+[2026-12-24 17:28:51] nn step 6700, lr: 0.02.
+	loss_policy: 3.21319
+	accuracy_policy: 0.08854
+	loss_value: 0.75584
+[2026-12-24 17:28:54] nn step 6800, lr: 0.02.
+	loss_policy: 3.21032
+	accuracy_policy: 0.08875
+	loss_value: 0.75284
+[2026-12-24 17:28:57] nn step 6900, lr: 0.02.
+	loss_policy: 3.20831
+	accuracy_policy: 0.08943
+	loss_value: 0.75374
+[2026-12-24 17:29:00] nn step 7000, lr: 0.02.
+	loss_policy: 3.20825
+	accuracy_policy: 0.08974
+	loss_value: 0.75396
+Optimization_Done 7000
+[2026/12/24_17:29:00.524] [Optimization] Finished.
+[2026/12/24_17:29:00.524] [Iteration] =====15=====
+[2026/12/24_17:29:00.524] [SelfPlay] Start 7000
+[2026-12-24 17:29:01] [command] update_config zero_current_iteration=15
+[2026/12/24_17:30:57.899] [SelfPlay Progress] 500 / 2000
+[2026/12/24_17:32:49.298] [SelfPlay Progress] 1000 / 2000
+[2026/12/24_17:34:41.469] [SelfPlay Progress] 1500 / 2000
+[2026/12/24_17:36:33.542] [SelfPlay Progress] 2000 / 2000
+[2026/12/24_17:36:33.542] [SelfPlay] Finished.
+[2026/12/24_17:36:33.542] [SelfPlay # Finished Games] 2000
+[2026/12/24_17:36:33.542] [SelfPlay Min. Game Lengths] 50
+[2026/12/24_17:36:33.542] [SelfPlay Max. Game Lengths] 366
+[2026/12/24_17:36:33.542] [SelfPlay Avg. Game Lengths] 154.083500
+[2026/12/24_17:36:33.542] [SelfPlay Std. Game Lengths] 65.344521
+[2026/12/24_17:36:33.542] [SelfPlay Min. Game Returns] -1.000000
+[2026/12/24_17:36:33.542] [SelfPlay Max. Game Returns] 1.000000
+[2026/12/24_17:36:33.542] [SelfPlay Avg. Game Returns] 0.009000
+[2026/12/24_17:36:33.542] [SelfPlay Std. Game Returns] 0.838612
+[2026/12/24_17:36:33.542] [Optimization] Start.
+[2026-12-24 17:36:33] [command] train weight_iter_7000.pkl 1 15
+[2026-12-24 17:36:33] [Iteration] =====15=====
+[2026-12-24 17:36:36] nn step 7100, lr: 0.02.
+	loss_policy: 3.2059
+	accuracy_policy: 0.09141
+	loss_value: 0.75908
+[2026-12-24 17:36:39] nn step 7200, lr: 0.02.
+	loss_policy: 3.20292
+	accuracy_policy: 0.09223
+	loss_value: 0.76045
+[2026-12-24 17:36:42] nn step 7300, lr: 0.02.
+	loss_policy: 3.20381
+	accuracy_policy: 0.09081
+	loss_value: 0.76102
+[2026-12-24 17:36:44] nn step 7400, lr: 0.02.
+	loss_policy: 3.20408
+	accuracy_policy: 0.09175
+	loss_value: 0.76043
+[2026-12-24 17:36:47] nn step 7500, lr: 0.02.
+	loss_policy: 3.20427
+	accuracy_policy: 0.09161
+	loss_value: 0.75745
+Optimization_Done 7500
+[2026/12/24_17:36:47.902] [Optimization] Finished.
+[2026/12/24_17:36:47.902] [Iteration] =====16=====
+[2026/12/24_17:36:47.902] [SelfPlay] Start 7500
+[2026-12-24 17:36:48] [command] update_config zero_current_iteration=16
+[2026/12/24_17:38:39.975] [SelfPlay Progress] 500 / 2000
+[2026/12/24_17:40:32.264] [SelfPlay Progress] 1000 / 2000
+[2026/12/24_17:42:20.736] [SelfPlay Progress] 1500 / 2000
+[2026/12/24_17:44:10.135] [SelfPlay Progress] 2000 / 2000
+[2026/12/24_17:44:10.135] [SelfPlay] Finished.
+[2026/12/24_17:44:10.135] [SelfPlay # Finished Games] 2000
+[2026/12/24_17:44:10.135] [SelfPlay Min. Game Lengths] 50
+[2026/12/24_17:44:10.135] [SelfPlay Max. Game Lengths] 352
+[2026/12/24_17:44:10.135] [SelfPlay Avg. Game Lengths] 151.366000
+[2026/12/24_17:44:10.135] [SelfPlay Std. Game Lengths] 65.424843
+[2026/12/24_17:44:10.135] [SelfPlay Min. Game Returns] -1.000000
+[2026/12/24_17:44:10.135] [SelfPlay Max. Game Returns] 1.000000
+[2026/12/24_17:44:10.135] [SelfPlay Avg. Game Returns] -0.084500
+[2026/12/24_17:44:10.135] [SelfPlay Std. Game Returns] 0.823832
+[2026/12/24_17:44:10.135] [Optimization] Start.
+[2026-12-24 17:44:10] [command] train weight_iter_7500.pkl 1 16
+[2026-12-24 17:44:10] [Iteration] =====16=====
+[2026-12-24 17:44:13] nn step 7600, lr: 0.02.
+	loss_policy: 3.20392
+	accuracy_policy: 0.09203
+	loss_value: 0.76123
+[2026-12-24 17:44:15] nn step 7700, lr: 0.02.
+	loss_policy: 3.20143
+	accuracy_policy: 0.09145
+	loss_value: 0.75957
+[2026-12-24 17:44:18] nn step 7800, lr: 0.02.
+	loss_policy: 3.19861
+	accuracy_policy: 0.09061
+	loss_value: 0.76132
+[2026-12-24 17:44:21] nn step 7900, lr: 0.02.
+	loss_policy: 3.19793
+	accuracy_policy: 0.09293
+	loss_value: 0.76114
+[2026-12-24 17:44:24] nn step 8000, lr: 0.02.
+	loss_policy: 3.19834
+	accuracy_policy: 0.09309
+	loss_value: 0.7617
+Optimization_Done 8000
+[2026/12/24_17:44:24.613] [Optimization] Finished.
+[2026/12/24_17:44:24.614] [Iteration] =====17=====
+[2026/12/24_17:44:24.614] [SelfPlay] Start 8000
+[2026-12-24 17:44:25] [command] update_config zero_current_iteration=17
+[2026/12/24_17:46:16.416] [SelfPlay Progress] 500 / 2000
+[2026/12/24_17:48:08.788] [SelfPlay Progress] 1000 / 2000
+[2026/12/24_17:49:58.479] [SelfPlay Progress] 1500 / 2000
+[2026/12/24_17:51:44.547] [SelfPlay Progress] 2000 / 2000
+[2026/12/24_17:51:44.547] [SelfPlay] Finished.
+[2026/12/24_17:51:44.547] [SelfPlay # Finished Games] 2000
+[2026/12/24_17:51:44.547] [SelfPlay Min. Game Lengths] 50
+[2026/12/24_17:51:44.547] [SelfPlay Max. Game Lengths] 340
+[2026/12/24_17:51:44.547] [SelfPlay Avg. Game Lengths] 148.435500
+[2026/12/24_17:51:44.547] [SelfPlay Std. Game Lengths] 70.945320
+[2026/12/24_17:51:44.547] [SelfPlay Min. Game Returns] -1.000000
+[2026/12/24_17:51:44.547] [SelfPlay Max. Game Returns] 1.000000
+[2026/12/24_17:51:44.547] [SelfPlay Avg. Game Returns] -0.041500
+[2026/12/24_17:51:44.547] [SelfPlay Std. Game Returns] 0.785548
+[2026/12/24_17:51:44.547] [Optimization] Start.
+[2026-12-24 17:51:44] [command] train weight_iter_8000.pkl 1 17
+[2026-12-24 17:51:44] [Iteration] =====17=====
+[2026-12-24 17:51:47] nn step 8100, lr: 0.02.
+	loss_policy: 3.19906
+	accuracy_policy: 0.09245
+	loss_value: 0.76147
+[2026-12-24 17:51:50] nn step 8200, lr: 0.02.
+	loss_policy: 3.19751
+	accuracy_policy: 0.09404
+	loss_value: 0.76281
+[2026-12-24 17:51:53] nn step 8300, lr: 0.02.
+	loss_policy: 3.1938
+	accuracy_policy: 0.09315
+	loss_value: 0.76138
+[2026-12-24 17:51:56] nn step 8400, lr: 0.02.
+	loss_policy: 3.19641
+	accuracy_policy: 0.09435
+	loss_value: 0.76298
+[2026-12-24 17:51:59] nn step 8500, lr: 0.02.
+	loss_policy: 3.19613
+	accuracy_policy: 0.09264
+	loss_value: 0.76149
+Optimization_Done 8500
+[2026/12/24_17:51:59.126] [Optimization] Finished.
+[2026/12/24_17:51:59.126] [Iteration] =====18=====
+[2026/12/24_17:51:59.126] [SelfPlay] Start 8500
+[2026-12-24 17:52:00] [command] update_config zero_current_iteration=18
+[2026/12/24_17:53:57.005] [SelfPlay Progress] 500 / 2000
+[2026/12/24_17:55:53.432] [SelfPlay Progress] 1000 / 2000
+[2026/12/24_17:57:48.112] [SelfPlay Progress] 1500 / 2000
+[2026/12/24_17:59:43.088] [SelfPlay Progress] 2000 / 2000
+[2026/12/24_17:59:43.088] [SelfPlay] Finished.
+[2026/12/24_17:59:43.088] [SelfPlay # Finished Games] 2000
+[2026/12/24_17:59:43.088] [SelfPlay Min. Game Lengths] 50
+[2026/12/24_17:59:43.088] [SelfPlay Max. Game Lengths] 346
+[2026/12/24_17:59:43.088] [SelfPlay Avg. Game Lengths] 156.489500
+[2026/12/24_17:59:43.088] [SelfPlay Std. Game Lengths] 62.727005
+[2026/12/24_17:59:43.088] [SelfPlay Min. Game Returns] -1.000000
+[2026/12/24_17:59:43.088] [SelfPlay Max. Game Returns] 1.000000
+[2026/12/24_17:59:43.088] [SelfPlay Avg. Game Returns] -0.115500
+[2026/12/24_17:59:43.088] [SelfPlay Std. Game Returns] 0.844699
+[2026/12/24_17:59:43.088] [Optimization] Start.
+[2026-12-24 17:59:43] [command] train weight_iter_8500.pkl 1 18
+[2026-12-24 17:59:43] [Iteration] =====18=====
+[2026-12-24 17:59:46] nn step 8600, lr: 0.02.
+	loss_policy: 3.19283
+	accuracy_policy: 0.09331
+	loss_value: 0.76583
+[2026-12-24 17:59:48] nn step 8700, lr: 0.02.
+	loss_policy: 3.19733
+	accuracy_policy: 0.09413
+	loss_value: 0.76273
+[2026-12-24 17:59:51] nn step 8800, lr: 0.02.
+	loss_policy: 3.19775
+	accuracy_policy: 0.09204
+	loss_value: 0.76374
+[2026-12-24 17:59:54] nn step 8900, lr: 0.02.
+	loss_policy: 3.19823
+	accuracy_policy: 0.09325
+	loss_value: 0.76473
+[2026-12-24 17:59:57] nn step 9000, lr: 0.02.
+	loss_policy: 3.19392
+	accuracy_policy: 0.09236
+	loss_value: 0.76277
+Optimization_Done 9000
+[2026/12/24_17:59:57.658] [Optimization] Finished.
+[2026/12/24_17:59:57.658] [Iteration] =====19=====
+[2026/12/24_17:59:57.658] [SelfPlay] Start 9000
+[2026-12-24 17:59:58] [command] update_config zero_current_iteration=19
+[2026/12/24_18:01:51.156] [SelfPlay Progress] 500 / 2000
+[2026/12/24_18:03:41.056] [SelfPlay Progress] 1000 / 2000
+[2026/12/24_18:05:33.348] [SelfPlay Progress] 1500 / 2000
+[2026/12/24_18:07:22.923] [SelfPlay Progress] 2000 / 2000
+[2026/12/24_18:07:22.923] [SelfPlay] Finished.
+[2026/12/24_18:07:22.923] [SelfPlay # Finished Games] 2000
+[2026/12/24_18:07:22.923] [SelfPlay Min. Game Lengths] 50
+[2026/12/24_18:07:22.923] [SelfPlay Max. Game Lengths] 348
+[2026/12/24_18:07:22.923] [SelfPlay Avg. Game Lengths] 151.834500
+[2026/12/24_18:07:22.923] [SelfPlay Std. Game Lengths] 62.986298
+[2026/12/24_18:07:22.923] [SelfPlay Min. Game Returns] -1.000000
+[2026/12/24_18:07:22.924] [SelfPlay Max. Game Returns] 1.000000
+[2026/12/24_18:07:22.924] [SelfPlay Avg. Game Returns] -0.140500
+[2026-12-24 18:07:22] [command] train weight_iter_9000.pkl 1 19
+[2026-12-24 18:07:22] [Iteration] =====19=====
+[2026/12/24_18:07:22.924] [SelfPlay Std. Game Returns] 0.833131
+[2026/12/24_18:07:22.924] [Optimization] Start.
+[2026-12-24 18:07:25] nn step 9100, lr: 0.02.
+	loss_policy: 3.19008
+	accuracy_policy: 0.09313
+	loss_value: 0.76586
+[2026-12-24 18:07:28] nn step 9200, lr: 0.02.
+	loss_policy: 3.19371
+	accuracy_policy: 0.09317
+	loss_value: 0.76467
+[2026-12-24 18:07:31] nn step 9300, lr: 0.02.
+	loss_policy: 3.19168
+	accuracy_policy: 0.09439
+	loss_value: 0.76542
+[2026-12-24 18:07:34] nn step 9400, lr: 0.02.
+	loss_policy: 3.19569
+	accuracy_policy: 0.09271
+	loss_value: 0.76339
+[2026-12-24 18:07:37] nn step 9500, lr: 0.02.
+	loss_policy: 3.1908
+	accuracy_policy: 0.09348
+	loss_value: 0.76628
+Optimization_Done 9500
+[2026/12/24_18:07:37.527] [Optimization] Finished.
+[2026/12/24_18:07:37.527] [Iteration] =====20=====
+[2026/12/24_18:07:37.527] [SelfPlay] Start 9500
+[2026-12-24 18:07:38] [command] update_config zero_current_iteration=20
+[2026/12/24_18:09:26.003] [SelfPlay Progress] 500 / 2000
+[2026/12/24_18:11:15.374] [SelfPlay Progress] 1000 / 2000
+[2026/12/24_18:13:03.445] [SelfPlay Progress] 1500 / 2000
+[2026/12/24_18:14:56.018] [SelfPlay Progress] 2000 / 2000
+[2026/12/24_18:14:56.018] [SelfPlay] Finished.
+[2026/12/24_18:14:56.018] [SelfPlay # Finished Games] 2000
+[2026/12/24_18:14:56.018] [SelfPlay Min. Game Lengths] 50
+[2026/12/24_18:14:56.018] [SelfPlay Max. Game Lengths] 340
+[2026/12/24_18:14:56.018] [SelfPlay Avg. Game Lengths] 149.864500
+[2026/12/24_18:14:56.018] [SelfPlay Std. Game Lengths] 64.328049
+[2026/12/24_18:14:56.018] [SelfPlay Min. Game Returns] -1.000000
+[2026/12/24_18:14:56.018] [SelfPlay Max. Game Returns] 1.000000
+[2026/12/24_18:14:56.018] [SelfPlay Avg. Game Returns] -0.031000
+[2026/12/24_18:14:56.018] [SelfPlay Std. Game Returns] 0.835696
+[2026/12/24_18:14:56.018] [Optimization] Start.
+[2026-12-24 18:14:56] [command] train weight_iter_9500.pkl 1 20
+[2026-12-24 18:14:56] [Iteration] =====20=====
+[2026-12-24 18:14:59] nn step 9600, lr: 0.02.
+	loss_policy: 3.19193
+	accuracy_policy: 0.09355
+	loss_value: 0.77064
+[2026-12-24 18:15:02] nn step 9700, lr: 0.02.
+	loss_policy: 3.19178
+	accuracy_policy: 0.09526
+	loss_value: 0.76586
+[2026-12-24 18:15:04] nn step 9800, lr: 0.02.
+	loss_policy: 3.18844
+	accuracy_policy: 0.09604
+	loss_value: 0.7675
+[2026-12-24 18:15:07] nn step 9900, lr: 0.02.
+	loss_policy: 3.18874
+	accuracy_policy: 0.0949
+	loss_value: 0.77098
+[2026-12-24 18:15:10] nn step 10000, lr: 0.02.
+	loss_policy: 3.19079
+	accuracy_policy: 0.09352
+	loss_value: 0.76861
+Optimization_Done 10000
+[2026/12/24_18:15:10.932] [Optimization] Finished.
+Training successfully completed!
+Latest model: e8b_ulangdilarang/model/weight_iter_10000.pt

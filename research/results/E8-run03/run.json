@@ -1,0 +1,32 @@
+{
+ "run_id": "E8-run03",
+ "date": "2026-12-24",
+ "rules": "pengulangan dilarang (env_surakarta_draw_rules=true:env_surakarta_repetition_draw=false): 50 ply / buntu = seri",
+ "train_dir": "e8b_ulangdilarang",
+ "settings": {
+  "minizero": "surakarta-k1-rules @ 59cade3",
+  "algorithm": "AlphaZero",
+  "nn_num_blocks": 3,
+  "actor_num_simulation": 50,
+  "games_per_iter": 2000,
+  "train_steps_per_iter": 500,
+  "iterations": 20
+ },
+ "timing": "15:37-18:15 (~7,9 menit/iterasi)",
+ "stats": {
+  "iter20": {
+   "draw_pct": 30.1,
+   "games_reach_le8_pct": 69.8,
+   "positions_le8_pct": 11.9,
+   "acc": 0.094,
+   "loss_value": 0.769,
+   "draws_with_24_pieces": "380 dari 602"
+  }
+ },
+ "eval": {
+  "i20_vs_i0": "51-45-4",
+  "i20_vs_i10": "56-34-10",
+  "catatan": "sudah memakai seed unik"
+ },
+ "game_endings": "analisis/akhir_permainan.json"
+}

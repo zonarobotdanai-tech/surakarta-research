@@ -1,0 +1,14 @@
+[18:25:07] == ulang adu checkpoint dimulai (6 pasangan x 100 game) ==
+[18:25:08] mulai run02_i20_vs_i0 (e8a_asli: iterasi 20 vs 0)
+[18:30:18] run02_i20_vs_i0: 100 game: menang 88, seri 11, kalah 1
+[18:30:18] mulai run02_i20_vs_i10 (e8a_asli: iterasi 20 vs 10)
+[18:35:13] run02_i20_vs_i10: 100 game: menang 85, seri 12, kalah 3
+[18:35:13] mulai run01_i20_vs_i0 (e8_pilot: iterasi 20 vs 0)
+[18:39:36] run01_i20_vs_i0: 100 game: menang 29, seri 67, kalah 4
+[18:39:36] mulai run01_i20_vs_i10 (e8_pilot: iterasi 20 vs 10)
+[18:43:16] run01_i20_vs_i10: 100 game: menang 17, seri 77, kalah 6
+[18:43:16] mulai run01_i80_vs_i20 (e8_pilot: iterasi 80 vs 20)
+[18:46:28] run01_i80_vs_i20: 100 game: menang 25, seri 75, kalah 0
+[18:46:28] mulai run01_i80_vs_i60 (e8_pilot: iterasi 80 vs 60)
+[18:49:30] run01_i80_vs_i60: 100 game: menang 19, seri 81, kalah 0
+[18:49:30] == SELESAI ==
