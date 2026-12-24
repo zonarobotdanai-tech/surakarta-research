@@ -30,3 +30,5 @@ engine/db/
 # Sutton & Barto RL book (73 MB, free from the authors): keep local, not in git
 tracker/library/sutton-barto.pdf
 research/results/E10-*/samples/
+research/results/E8-run01/terputus/
+research/results/E8-run01/analisis/e8_games

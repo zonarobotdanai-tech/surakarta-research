@@ -1,0 +1,472 @@
+[17:59:25] E8 mulai: 80 iterasi x 2000 game (aturan K1, 3 blok, 50 simulasi)
+[18:00:25] iterasi 1/80 | game 259/2000 | berjalan 0 j 1 m | perkiraan selesai -
+[18:01:25] iterasi 1/80 | game 577/2000 | berjalan 0 j 2 m | perkiraan selesai 03:14
+[18:02:25] iterasi 1/80 | game 899/2000 | berjalan 0 j 3 m | perkiraan selesai 02:53
+[18:03:25] iterasi 1/80 | game 1196/2000 | berjalan 0 j 4 m | perkiraan selesai 02:54
+[18:04:25] iterasi 1/80 | game 1539/2000 | berjalan 0 j 5 m | perkiraan selesai 02:39
+[18:05:25] iterasi 1/80 | game 1840/2000 | berjalan 0 j 6 m | perkiraan selesai 02:41
+[18:06:25] iterasi 2/80 | game 103/2000 | berjalan 0 j 7 m | perkiraan selesai 02:51
+[18:07:25] iterasi 2/80 | game 459/2000 | berjalan 0 j 8 m | perkiraan selesai 02:39
+[18:08:25] iterasi 2/80 | game 814/2000 | berjalan 0 j 9 m | perkiraan selesai 02:31
+[18:09:25] iterasi 2/80 | game 1166/2000 | berjalan 0 j 10 m | perkiraan selesai 02:24
+[18:10:25] iterasi 2/80 | game 1526/2000 | berjalan 0 j 11 m | perkiraan selesai 02:18
+[18:11:25] iterasi 2/80 | game 1862/2000 | berjalan 0 j 12 m | perkiraan selesai 02:16
+[18:12:25] iterasi 3/80 | game 125/2000 | berjalan 0 j 13 m | perkiraan selesai 02:23
+[18:13:25] iterasi 3/80 | game 476/2000 | berjalan 0 j 14 m | perkiraan selesai 02:19
+[18:14:25] iterasi 3/80 | game 822/2000 | berjalan 0 j 15 m | perkiraan selesai 02:17
+[18:15:25] iterasi 3/80 | game 1199/2000 | berjalan 0 j 16 m | perkiraan selesai 02:11
+[18:16:25] iterasi 3/80 | game 1579/2000 | berjalan 0 j 17 m | perkiraan selesai 02:06
+[18:17:25] iterasi 3/80 | game 1924/2000 | berjalan 0 j 18 m | perkiraan selesai 02:05
+[18:18:25] iterasi 4/80 | game 218/2000 | berjalan 0 j 19 m | perkiraan selesai 02:08
+[18:19:25] iterasi 4/80 | game 567/2000 | berjalan 0 j 20 m | perkiraan selesai 02:06
+[18:20:25] iterasi 4/80 | game 928/2000 | berjalan 0 j 21 m | perkiraan selesai 02:04
+[18:21:25] iterasi 4/80 | game 1314/2000 | berjalan 0 j 22 m | perkiraan selesai 02:00
+[18:22:25] iterasi 4/80 | game 1676/2000 | berjalan 0 j 23 m | perkiraan selesai 01:58
+[18:23:25] iterasi 4/80 | game 2000/2000 | berjalan 0 j 24 m | perkiraan selesai 01:59
+[18:24:25] iterasi 5/80 | game 282/2000 | berjalan 0 j 25 m | perkiraan selesai 02:02
+[18:25:25] iterasi 5/80 | game 634/2000 | berjalan 0 j 26 m | perkiraan selesai 02:01
+[18:26:25] iterasi 5/80 | game 992/2000 | berjalan 0 j 27 m | perkiraan selesai 01:59
+[18:27:25] iterasi 5/80 | game 1354/2000 | berjalan 0 j 28 m | perkiraan selesai 01:58
+[18:28:25] iterasi 5/80 | game 1732/2000 | berjalan 0 j 29 m | perkiraan selesai 01:56
+[18:29:25] iterasi 5/80 | game 2000/2000 | berjalan 0 j 30 m | perkiraan selesai 01:59
+[18:30:25] iterasi 6/80 | game 370/2000 | berjalan 0 j 31 m | perkiraan selesai 01:57
+[18:31:25] iterasi 6/80 | game 734/2000 | berjalan 0 j 32 m | perkiraan selesai 01:56
+[18:32:25] iterasi 6/80 | game 1082/2000 | berjalan 0 j 33 m | perkiraan selesai 01:55
+[18:33:25] iterasi 6/80 | game 1432/2000 | berjalan 0 j 34 m | perkiraan selesai 01:55
+[18:34:25] iterasi 6/80 | game 1793/2000 | berjalan 0 j 35 m | perkiraan selesai 01:54
+[18:35:25] iterasi 7/80 | game 65/2000 | berjalan 0 j 36 m | perkiraan selesai 01:56
+[18:36:25] iterasi 7/80 | game 429/2000 | berjalan 0 j 37 m | perkiraan selesai 01:55
+[18:37:25] iterasi 7/80 | game 761/2000 | berjalan 0 j 38 m | perkiraan selesai 01:55
+[18:38:25] iterasi 7/80 | game 1106/2000 | berjalan 0 j 39 m | perkiraan selesai 01:55
+[18:39:25] iterasi 7/80 | game 1449/2000 | berjalan 0 j 40 m | perkiraan selesai 01:55
+[18:40:25] iterasi 7/80 | game 1793/2000 | berjalan 0 j 41 m | perkiraan selesai 01:55
+[18:41:25] iterasi 8/80 | game 76/2000 | berjalan 0 j 42 m | perkiraan selesai 01:56
+[18:42:25] iterasi 8/80 | game 455/2000 | berjalan 0 j 43 m | perkiraan selesai 01:55
+[18:43:25] iterasi 8/80 | game 818/2000 | berjalan 0 j 44 m | perkiraan selesai 01:54
+[18:44:25] iterasi 8/80 | game 1168/2000 | berjalan 0 j 45 m | perkiraan selesai 01:54
+[18:45:25] iterasi 8/80 | game 1531/2000 | berjalan 0 j 46 m | perkiraan selesai 01:53
+[22:57:46] TERPUTUS pukul 18:45 (iterasi 8, game ±1.531/2.000): training dijalankan sebagai tugas latar sesi Claude Code dan ikut berhenti saat sesi ditutup. Model iterasi 1-7 aman; 8.sgf sebagian dipindah ke terputus/.
+[22:57:46] E8 DILANJUTKAN dari iterasi 8/80
+[22:57:48] E8 SELESAI
+[22:58:22] percobaan lanjut pertama gagal (konfirmasi kedua 'Sure? (y/n)' belum dikirim); diulang
+[22:58:22] E8 DILANJUTKAN dari iterasi 8/80
+[22:58:23] E8 SELESAI
+[22:58:57] percobaan kedua gagal (konfirmasi ketiga 'Proceed with removal?' memangkas Training.log iterasi 8 yang terputus; log dicadangkan); diulang
+[22:58:57] E8 DILANJUTKAN dari iterasi 8/80
+[22:59:57] iterasi 8/80 | game 327/2000 | perkiraan selesai -
+[23:00:57] iterasi 8/80 | game 673/2000 | perkiraan selesai 06:12
+[23:01:57] iterasi 8/80 | game 1012/2000 | perkiraan selesai 06:11
+[23:02:57] iterasi 8/80 | game 1374/2000 | perkiraan selesai 06:03
+[23:03:57] iterasi 8/80 | game 1707/2000 | perkiraan selesai 06:06
+[23:04:57] iterasi 8/80 | game 2000/2000 | perkiraan selesai 06:16
+[23:05:57] iterasi 9/80 | game 326/2000 | perkiraan selesai 06:18
+[23:06:57] iterasi 9/80 | game 697/2000 | perkiraan selesai 06:12
+[23:07:57] iterasi 9/80 | game 1036/2000 | perkiraan selesai 06:11
+[23:08:57] iterasi 9/80 | game 1379/2000 | perkiraan selesai 06:11
+[23:09:57] iterasi 9/80 | game 1731/2000 | perkiraan selesai 06:09
+[23:10:57] iterasi 10/80 | game 11/2000 | perkiraan selesai 06:15
+[23:11:57] iterasi 10/80 | game 368/2000 | perkiraan selesai 06:13
+[23:12:57] iterasi 10/80 | game 745/2000 | perkiraan selesai 06:09
+[23:13:57] iterasi 10/80 | game 1114/2000 | perkiraan selesai 06:07
+[23:14:57] iterasi 10/80 | game 1480/2000 | perkiraan selesai 06:05
+[23:15:57] iterasi 10/80 | game 1832/2000 | perkiraan selesai 06:04
+[23:16:57] iterasi 11/80 | game 118/2000 | perkiraan selesai 06:08
+[23:17:57] iterasi 11/80 | game 512/2000 | perkiraan selesai 06:04
+[23:18:57] iterasi 11/80 | game 881/2000 | perkiraan selesai 06:03
+[23:19:57] iterasi 11/80 | game 1284/2000 | perkiraan selesai 05:59
+[23:20:57] iterasi 11/80 | game 1690/2000 | perkiraan selesai 05:56
+[23:21:57] iterasi 11/80 | game 2000/2000 | perkiraan selesai 05:58
+[23:22:57] iterasi 12/80 | game 338/2000 | perkiraan selesai 05:59
+[23:23:57] iterasi 12/80 | game 702/2000 | perkiraan selesai 05:58
+[23:24:57] iterasi 12/80 | game 1056/2000 | perkiraan selesai 05:58
+[23:25:57] iterasi 12/80 | game 1413/2000 | perkiraan selesai 05:57
+[23:26:57] iterasi 12/80 | game 1756/2000 | perkiraan selesai 05:57
+[23:27:57] iterasi 13/80 | game 38/2000 | perkiraan selesai 06:00
+[23:28:57] iterasi 13/80 | game 413/2000 | perkiraan selesai 05:59
+[23:29:57] iterasi 13/80 | game 829/2000 | perkiraan selesai 05:56
+[23:30:57] iterasi 13/80 | game 1220/2000 | perkiraan selesai 05:55
+[23:31:57] iterasi 13/80 | game 1600/2000 | perkiraan selesai 05:54
+[23:32:57] iterasi 13/80 | game 1975/2000 | perkiraan selesai 05:53
+[23:33:57] iterasi 14/80 | game 245/2000 | perkiraan selesai 05:56
+[23:34:57] iterasi 14/80 | game 602/2000 | perkiraan selesai 05:56
+[23:35:57] iterasi 14/80 | game 964/2000 | perkiraan selesai 05:55
+[23:36:57] iterasi 14/80 | game 1307/2000 | perkiraan selesai 05:55
+[23:37:57] iterasi 14/80 | game 1685/2000 | perkiraan selesai 05:55
+[23:38:57] iterasi 14/80 | game 2000/2000 | perkiraan selesai 05:56
+[23:39:57] iterasi 15/80 | game 339/2000 | perkiraan selesai 05:56
+[23:40:57] iterasi 15/80 | game 696/2000 | perkiraan selesai 05:56
+[23:41:57] iterasi 15/80 | game 1088/2000 | perkiraan selesai 05:55
+[23:42:57] iterasi 15/80 | game 1454/2000 | perkiraan selesai 05:54
+[23:43:57] iterasi 15/80 | game 1812/2000 | perkiraan selesai 05:54
+[23:44:57] iterasi 16/80 | game 101/2000 | perkiraan selesai 05:56
+[23:45:57] iterasi 16/80 | game 470/2000 | perkiraan selesai 05:55
+[23:46:57] iterasi 16/80 | game 841/2000 | perkiraan selesai 05:55
+[23:47:57] iterasi 16/80 | game 1210/2000 | perkiraan selesai 05:54
+[23:48:57] iterasi 16/80 | game 1571/2000 | perkiraan selesai 05:54
+[23:49:57] iterasi 16/80 | game 1942/2000 | perkiraan selesai 05:53
+[23:50:57] iterasi 17/80 | game 239/2000 | perkiraan selesai 05:55
+[23:51:57] iterasi 17/80 | game 596/2000 | perkiraan selesai 05:55
+[23:52:57] iterasi 17/80 | game 996/2000 | perkiraan selesai 05:53
+[23:53:57] iterasi 17/80 | game 1372/2000 | perkiraan selesai 05:53
+[23:54:57] iterasi 17/80 | game 1739/2000 | perkiraan selesai 05:53
+[23:55:57] iterasi 18/80 | game 24/2000 | perkiraan selesai 05:54
+[23:56:57] iterasi 18/80 | game 416/2000 | perkiraan selesai 05:53
+[23:57:57] iterasi 18/80 | game 816/2000 | perkiraan selesai 05:52
+[23:58:57] iterasi 18/80 | game 1200/2000 | perkiraan selesai 05:52
+[23:59:57] iterasi 18/80 | game 1568/2000 | perkiraan selesai 05:51
+[00:00:57] iterasi 18/80 | game 1974/2000 | perkiraan selesai 05:50
+[00:01:57] iterasi 19/80 | game 260/2000 | perkiraan selesai 05:52
+[00:02:57] iterasi 19/80 | game 641/2000 | perkiraan selesai 05:51
+[00:03:57] iterasi 19/80 | game 996/2000 | perkiraan selesai 05:51
+[00:04:57] iterasi 19/80 | game 1382/2000 | perkiraan selesai 05:51
+[00:05:57] iterasi 19/80 | game 1782/2000 | perkiraan selesai 05:50
+[00:06:57] iterasi 20/80 | game 55/2000 | perkiraan selesai 05:51
+[00:07:57] iterasi 20/80 | game 416/2000 | perkiraan selesai 05:51
+[00:08:58] iterasi 20/80 | game 789/2000 | perkiraan selesai 05:51
+[00:09:58] iterasi 20/80 | game 1165/2000 | perkiraan selesai 05:50
+[00:10:58] iterasi 20/80 | game 1545/2000 | perkiraan selesai 05:50
+[00:11:58] iterasi 20/80 | game 1917/2000 | perkiraan selesai 05:50
+[00:12:58] iterasi 21/80 | game 208/2000 | perkiraan selesai 05:51
+[00:13:58] iterasi 21/80 | game 588/2000 | perkiraan selesai 05:50
+[00:14:58] iterasi 21/80 | game 948/2000 | perkiraan selesai 05:50
+[00:15:58] iterasi 21/80 | game 1312/2000 | perkiraan selesai 05:50
+[00:16:58] iterasi 21/80 | game 1686/2000 | perkiraan selesai 05:50
+[00:17:58] iterasi 21/80 | game 2000/2000 | perkiraan selesai 05:50
+[00:18:58] iterasi 22/80 | game 373/2000 | perkiraan selesai 05:50
+[00:19:58] iterasi 22/80 | game 754/2000 | perkiraan selesai 05:50
+[00:20:58] iterasi 22/80 | game 1140/2000 | perkiraan selesai 05:49
+[00:21:58] iterasi 22/80 | game 1520/2000 | perkiraan selesai 05:49
+[00:22:58] iterasi 22/80 | game 1899/2000 | perkiraan selesai 05:49
+[00:23:58] iterasi 23/80 | game 184/2000 | perkiraan selesai 05:50
+[00:24:58] iterasi 23/80 | game 603/2000 | perkiraan selesai 05:49
+[00:25:58] iterasi 23/80 | game 983/2000 | perkiraan selesai 05:48
+[00:26:58] iterasi 23/80 | game 1362/2000 | perkiraan selesai 05:48
+[00:27:58] iterasi 23/80 | game 1765/2000 | perkiraan selesai 05:48
+[00:28:58] iterasi 24/80 | game 32/2000 | perkiraan selesai 05:49
+[00:29:58] iterasi 24/80 | game 422/2000 | perkiraan selesai 05:48
+[00:30:58] iterasi 24/80 | game 811/2000 | perkiraan selesai 05:48
+[00:31:58] iterasi 24/80 | game 1207/2000 | perkiraan selesai 05:47
+[00:32:58] iterasi 24/80 | game 1583/2000 | perkiraan selesai 05:47
+[00:33:58] iterasi 24/80 | game 1981/2000 | perkiraan selesai 05:47
+[00:34:58] iterasi 25/80 | game 286/2000 | perkiraan selesai 05:47
+[00:35:58] iterasi 25/80 | game 693/2000 | perkiraan selesai 05:47
+[00:36:58] iterasi 25/80 | game 1094/2000 | perkiraan selesai 05:46
+[00:37:58] iterasi 25/80 | game 1470/2000 | perkiraan selesai 05:46
+[00:38:58] iterasi 25/80 | game 1870/2000 | perkiraan selesai 05:46
+[00:39:58] iterasi 26/80 | game 161/2000 | perkiraan selesai 05:46
+[00:40:58] iterasi 26/80 | game 547/2000 | perkiraan selesai 05:46
+[00:41:58] iterasi 26/80 | game 943/2000 | perkiraan selesai 05:46
+[00:42:58] iterasi 26/80 | game 1319/2000 | perkiraan selesai 05:45
+[00:43:58] iterasi 26/80 | game 1703/2000 | perkiraan selesai 05:45
+[00:44:58] iterasi 27/80 | game 3/2000 | perkiraan selesai 05:46
+[00:45:58] iterasi 27/80 | game 397/2000 | perkiraan selesai 05:45
+[00:46:58] iterasi 27/80 | game 813/2000 | perkiraan selesai 05:45
+[00:47:58] iterasi 27/80 | game 1201/2000 | perkiraan selesai 05:44
+[00:48:58] iterasi 27/80 | game 1602/2000 | perkiraan selesai 05:44
+[00:49:58] iterasi 27/80 | game 2000/2000 | perkiraan selesai 05:44
+[00:50:58] iterasi 28/80 | game 299/2000 | perkiraan selesai 05:44
+[00:51:58] iterasi 28/80 | game 671/2000 | perkiraan selesai 05:44
+[00:52:58] iterasi 28/80 | game 1057/2000 | perkiraan selesai 05:44
+[00:53:58] iterasi 28/80 | game 1446/2000 | perkiraan selesai 05:44
+[00:54:58] iterasi 28/80 | game 1826/2000 | perkiraan selesai 05:43
+[00:55:58] iterasi 29/80 | game 120/2000 | perkiraan selesai 05:44
+[00:56:58] iterasi 29/80 | game 539/2000 | perkiraan selesai 05:44
+[00:57:58] iterasi 29/80 | game 923/2000 | perkiraan selesai 05:43
+[00:58:58] iterasi 29/80 | game 1348/2000 | perkiraan selesai 05:43
+[00:59:58] iterasi 29/80 | game 1735/2000 | perkiraan selesai 05:42
+[01:00:58] iterasi 30/80 | game 25/2000 | perkiraan selesai 05:43
+[01:01:58] iterasi 30/80 | game 411/2000 | perkiraan selesai 05:43
+[01:02:58] iterasi 30/80 | game 818/2000 | perkiraan selesai 05:42
+[01:03:58] iterasi 30/80 | game 1222/2000 | perkiraan selesai 05:42
+[01:04:58] iterasi 30/80 | game 1633/2000 | perkiraan selesai 05:42
+[01:05:58] iterasi 30/80 | game 2000/2000 | perkiraan selesai 05:42
+[01:06:58] iterasi 31/80 | game 330/2000 | perkiraan selesai 05:42
+[01:07:58] iterasi 31/80 | game 734/2000 | perkiraan selesai 05:42
+[01:08:58] iterasi 31/80 | game 1134/2000 | perkiraan selesai 05:41
+[01:09:58] iterasi 31/80 | game 1528/2000 | perkiraan selesai 05:41
+[01:10:58] iterasi 31/80 | game 1937/2000 | perkiraan selesai 05:41
+[01:11:58] iterasi 32/80 | game 236/2000 | perkiraan selesai 05:41
+[01:12:58] iterasi 32/80 | game 674/2000 | perkiraan selesai 05:40
+[01:13:58] iterasi 32/80 | game 1084/2000 | perkiraan selesai 05:40
+[01:14:58] iterasi 32/80 | game 1504/2000 | perkiraan selesai 05:40
+[01:15:58] iterasi 32/80 | game 1950/2000 | perkiraan selesai 05:39
+[01:16:58] iterasi 33/80 | game 253/2000 | perkiraan selesai 05:39
+[01:17:58] iterasi 33/80 | game 683/2000 | perkiraan selesai 05:39
+[01:18:58] iterasi 33/80 | game 1107/2000 | perkiraan selesai 05:38
+[01:19:58] iterasi 33/80 | game 1527/2000 | perkiraan selesai 05:38
+[01:20:58] iterasi 33/80 | game 1953/2000 | perkiraan selesai 05:38
+[01:21:58] iterasi 34/80 | game 268/2000 | perkiraan selesai 05:38
+[01:22:58] iterasi 34/80 | game 678/2000 | perkiraan selesai 05:38
+[01:23:58] iterasi 34/80 | game 1096/2000 | perkiraan selesai 05:37
+[01:24:58] iterasi 34/80 | game 1505/2000 | perkiraan selesai 05:37
+[01:25:58] iterasi 34/80 | game 1933/2000 | perkiraan selesai 05:36
+[01:26:58] iterasi 35/80 | game 245/2000 | perkiraan selesai 05:37
+[01:27:58] iterasi 35/80 | game 663/2000 | perkiraan selesai 05:36
+[01:28:58] iterasi 35/80 | game 1050/2000 | perkiraan selesai 05:36
+[01:29:58] iterasi 35/80 | game 1479/2000 | perkiraan selesai 05:36
+[01:30:58] iterasi 35/80 | game 1885/2000 | perkiraan selesai 05:36
+[01:31:58] iterasi 36/80 | game 203/2000 | perkiraan selesai 05:36
+[01:32:58] iterasi 36/80 | game 649/2000 | perkiraan selesai 05:35
+[01:33:58] iterasi 36/80 | game 1082/2000 | perkiraan selesai 05:35
+[01:34:58] iterasi 36/80 | game 1484/2000 | perkiraan selesai 05:35
+[01:35:58] iterasi 36/80 | game 1892/2000 | perkiraan selesai 05:34
+[01:36:58] iterasi 37/80 | game 213/2000 | perkiraan selesai 05:35
+[01:37:58] iterasi 37/80 | game 619/2000 | perkiraan selesai 05:35
+[01:38:58] iterasi 37/80 | game 1045/2000 | perkiraan selesai 05:34
+[01:39:58] iterasi 37/80 | game 1487/2000 | perkiraan selesai 05:34
+[01:40:58] iterasi 37/80 | game 1904/2000 | perkiraan selesai 05:33
+[01:41:58] iterasi 38/80 | game 246/2000 | perkiraan selesai 05:34
+[01:42:58] iterasi 38/80 | game 685/2000 | perkiraan selesai 05:33
+[01:43:58] iterasi 38/80 | game 1117/2000 | perkiraan selesai 05:33
+[01:44:58] iterasi 38/80 | game 1550/2000 | perkiraan selesai 05:32
+[01:45:58] iterasi 38/80 | game 2000/2000 | perkiraan selesai 05:32
+[01:46:58] iterasi 39/80 | game 331/2000 | perkiraan selesai 05:32
+[01:47:58] iterasi 39/80 | game 753/2000 | perkiraan selesai 05:32
+[01:48:58] iterasi 39/80 | game 1177/2000 | perkiraan selesai 05:31
+[01:49:58] iterasi 39/80 | game 1582/2000 | perkiraan selesai 05:31
+[01:50:58] iterasi 39/80 | game 2000/2000 | perkiraan selesai 05:31
+[01:51:58] iterasi 40/80 | game 382/2000 | perkiraan selesai 05:31
+[01:52:59] iterasi 40/80 | game 826/2000 | perkiraan selesai 05:30
+[01:53:59] iterasi 40/80 | game 1303/2000 | perkiraan selesai 05:30
+[01:54:59] iterasi 40/80 | game 1756/2000 | perkiraan selesai 05:29
+[01:55:59] iterasi 41/80 | game 95/2000 | perkiraan selesai 05:30
+[01:56:59] iterasi 41/80 | game 555/2000 | perkiraan selesai 05:29
+[01:57:59] iterasi 41/80 | game 1015/2000 | perkiraan selesai 05:28
+[01:58:59] iterasi 41/80 | game 1485/2000 | perkiraan selesai 05:28
+[01:59:59] iterasi 41/80 | game 1932/2000 | perkiraan selesai 05:28
+[02:00:59] iterasi 42/80 | game 275/2000 | perkiraan selesai 05:28
+[02:01:59] iterasi 42/80 | game 687/2000 | perkiraan selesai 05:28
+[02:02:59] iterasi 42/80 | game 1144/2000 | perkiraan selesai 05:27
+[02:03:59] iterasi 42/80 | game 1591/2000 | perkiraan selesai 05:27
+[02:04:59] iterasi 42/80 | game 2000/2000 | perkiraan selesai 05:26
+[02:05:59] iterasi 43/80 | game 415/2000 | perkiraan selesai 05:26
+[02:06:59] iterasi 43/80 | game 856/2000 | perkiraan selesai 05:26
+[02:07:59] iterasi 43/80 | game 1291/2000 | perkiraan selesai 05:26
+[02:08:59] iterasi 43/80 | game 1735/2000 | perkiraan selesai 05:25
+[02:09:59] iterasi 44/80 | game 73/2000 | perkiraan selesai 05:25
+[02:10:59] iterasi 44/80 | game 515/2000 | perkiraan selesai 05:25
+[02:11:59] iterasi 44/80 | game 981/2000 | perkiraan selesai 05:25
+[02:12:59] iterasi 44/80 | game 1405/2000 | perkiraan selesai 05:24
+[02:13:59] iterasi 44/80 | game 1881/2000 | perkiraan selesai 05:24
+[02:14:59] iterasi 45/80 | game 222/2000 | perkiraan selesai 05:24
+[02:15:59] iterasi 45/80 | game 674/2000 | perkiraan selesai 05:24
+[02:16:59] iterasi 45/80 | game 1119/2000 | perkiraan selesai 05:23
+[02:17:59] iterasi 45/80 | game 1596/2000 | perkiraan selesai 05:23
+[02:18:59] iterasi 45/80 | game 2000/2000 | perkiraan selesai 05:23
+[02:19:59] iterasi 46/80 | game 394/2000 | perkiraan selesai 05:23
+[02:20:59] iterasi 46/80 | game 842/2000 | perkiraan selesai 05:22
+[02:21:59] iterasi 46/80 | game 1305/2000 | perkiraan selesai 05:22
+[02:22:59] iterasi 46/80 | game 1748/2000 | perkiraan selesai 05:22
+[02:23:59] iterasi 47/80 | game 110/2000 | perkiraan selesai 05:22
+[02:24:59] iterasi 47/80 | game 591/2000 | perkiraan selesai 05:21
+[02:25:59] iterasi 47/80 | game 1106/2000 | perkiraan selesai 05:21
+[02:26:59] iterasi 47/80 | game 1613/2000 | perkiraan selesai 05:20
+[02:27:59] iterasi 48/80 | game 0/2000 | perkiraan selesai 05:20
+[02:28:59] iterasi 48/80 | game 487/2000 | perkiraan selesai 05:19
+[02:29:59] iterasi 48/80 | game 946/2000 | perkiraan selesai 05:19
+[02:30:59] iterasi 48/80 | game 1433/2000 | perkiraan selesai 05:19
+[02:31:59] iterasi 48/80 | game 1930/2000 | perkiraan selesai 05:18
+[02:32:59] iterasi 49/80 | game 281/2000 | perkiraan selesai 05:18
+[02:33:59] iterasi 49/80 | game 764/2000 | perkiraan selesai 05:18
+[02:34:59] iterasi 49/80 | game 1244/2000 | perkiraan selesai 05:17
+[02:35:59] iterasi 49/80 | game 1708/2000 | perkiraan selesai 05:17
+[02:36:59] iterasi 50/80 | game 76/2000 | perkiraan selesai 05:17
+[02:37:59] iterasi 50/80 | game 584/2000 | perkiraan selesai 05:17
+[02:38:59] iterasi 50/80 | game 1081/2000 | perkiraan selesai 05:16
+[02:39:59] iterasi 50/80 | game 1569/2000 | perkiraan selesai 05:16
+[02:40:59] iterasi 50/80 | game 2000/2000 | perkiraan selesai 05:15
+[02:41:59] iterasi 51/80 | game 437/2000 | perkiraan selesai 05:15
+[02:42:59] iterasi 51/80 | game 930/2000 | perkiraan selesai 05:15
+[02:43:59] iterasi 51/80 | game 1434/2000 | perkiraan selesai 05:14
+[02:44:59] iterasi 51/80 | game 1924/2000 | perkiraan selesai 05:14
+[02:45:59] iterasi 52/80 | game 313/2000 | perkiraan selesai 05:14
+[02:46:59] iterasi 52/80 | game 802/2000 | perkiraan selesai 05:13
+[02:47:59] iterasi 52/80 | game 1311/2000 | perkiraan selesai 05:13
+[02:48:59] iterasi 52/80 | game 1818/2000 | perkiraan selesai 05:12
+[02:49:59] iterasi 53/80 | game 196/2000 | perkiraan selesai 05:12
+[02:50:59] iterasi 53/80 | game 704/2000 | perkiraan selesai 05:12
+[02:51:59] iterasi 53/80 | game 1163/2000 | perkiraan selesai 05:12
+[02:52:59] iterasi 53/80 | game 1654/2000 | perkiraan selesai 05:11
+[02:53:59] iterasi 54/80 | game 51/2000 | perkiraan selesai 05:11
+[02:54:59] iterasi 54/80 | game 536/2000 | perkiraan selesai 05:11
+[02:55:59] iterasi 54/80 | game 1028/2000 | perkiraan selesai 05:10
+[02:56:59] iterasi 54/80 | game 1522/2000 | perkiraan selesai 05:10
+[02:57:59] iterasi 54/80 | game 2000/2000 | perkiraan selesai 05:10
+[02:58:59] iterasi 55/80 | game 397/2000 | perkiraan selesai 05:10
+[02:59:59] iterasi 55/80 | game 904/2000 | perkiraan selesai 05:09
+[03:00:59] iterasi 55/80 | game 1397/2000 | perkiraan selesai 05:09
+[03:01:59] iterasi 55/80 | game 1903/2000 | perkiraan selesai 05:08
+[03:02:59] iterasi 56/80 | game 273/2000 | perkiraan selesai 05:09
+[03:03:59] iterasi 56/80 | game 780/2000 | perkiraan selesai 05:08
+[03:04:59] iterasi 56/80 | game 1318/2000 | perkiraan selesai 05:08
+[03:05:59] iterasi 56/80 | game 1828/2000 | perkiraan selesai 05:07
+[03:06:59] iterasi 57/80 | game 243/2000 | perkiraan selesai 05:07
+[03:07:59] iterasi 57/80 | game 762/2000 | perkiraan selesai 05:07
+[03:08:59] iterasi 57/80 | game 1301/2000 | perkiraan selesai 05:06
+[03:09:59] iterasi 57/80 | game 1841/2000 | perkiraan selesai 05:06
+[03:10:59] iterasi 58/80 | game 202/2000 | perkiraan selesai 05:06
+[03:11:59] iterasi 58/80 | game 709/2000 | perkiraan selesai 05:05
+[03:12:59] iterasi 58/80 | game 1192/2000 | perkiraan selesai 05:05
+[03:13:59] iterasi 58/80 | game 1704/2000 | perkiraan selesai 05:05
+[03:14:59] iterasi 59/80 | game 45/2000 | perkiraan selesai 05:05
+[03:15:59] iterasi 59/80 | game 556/2000 | perkiraan selesai 05:04
+[03:16:59] iterasi 59/80 | game 1077/2000 | perkiraan selesai 05:04
+[03:17:59] iterasi 59/80 | game 1569/2000 | perkiraan selesai 05:04
+[03:18:59] iterasi 59/80 | game 2000/2000 | perkiraan selesai 05:03
+[03:19:59] iterasi 60/80 | game 439/2000 | perkiraan selesai 05:03
+[03:20:59] iterasi 60/80 | game 963/2000 | perkiraan selesai 05:03
+[03:21:59] iterasi 60/80 | game 1471/2000 | perkiraan selesai 05:03
+[03:22:59] iterasi 60/80 | game 2000/2000 | perkiraan selesai 05:02
+[03:23:59] iterasi 61/80 | game 404/2000 | perkiraan selesai 05:02
+[03:24:59] iterasi 61/80 | game 944/2000 | perkiraan selesai 05:02
+[03:25:59] iterasi 61/80 | game 1461/2000 | perkiraan selesai 05:01
+[03:26:59] iterasi 61/80 | game 1979/2000 | perkiraan selesai 05:01
+[03:27:59] iterasi 62/80 | game 366/2000 | perkiraan selesai 05:01
+[03:28:59] iterasi 62/80 | game 920/2000 | perkiraan selesai 05:00
+[03:29:59] iterasi 62/80 | game 1461/2000 | perkiraan selesai 05:00
+[03:30:59] iterasi 62/80 | game 1973/2000 | perkiraan selesai 05:00
+[03:31:59] iterasi 63/80 | game 386/2000 | perkiraan selesai 05:00
+[03:32:59] iterasi 63/80 | game 921/2000 | perkiraan selesai 04:59
+[03:33:59] iterasi 63/80 | game 1425/2000 | perkiraan selesai 04:59
+[03:34:59] iterasi 63/80 | game 1953/2000 | perkiraan selesai 04:58
+[03:36:00] iterasi 64/80 | game 362/2000 | perkiraan selesai 04:58
+[03:37:00] iterasi 64/80 | game 911/2000 | perkiraan selesai 04:58
+[03:38:00] iterasi 64/80 | game 1412/2000 | perkiraan selesai 04:58
+[03:39:00] iterasi 64/80 | game 1930/2000 | perkiraan selesai 04:57
+[03:40:00] iterasi 65/80 | game 362/2000 | perkiraan selesai 04:57
+[03:41:00] iterasi 65/80 | game 877/2000 | perkiraan selesai 04:57
+[03:42:00] iterasi 65/80 | game 1424/2000 | perkiraan selesai 04:56
+[03:43:00] iterasi 65/80 | game 1971/2000 | perkiraan selesai 04:56
+[03:44:00] iterasi 66/80 | game 373/2000 | perkiraan selesai 04:56
+[03:45:00] iterasi 66/80 | game 923/2000 | perkiraan selesai 04:56
+[03:46:00] iterasi 66/80 | game 1472/2000 | perkiraan selesai 04:55
+[03:47:00] iterasi 66/80 | game 2000/2000 | perkiraan selesai 04:55
+[03:48:00] iterasi 67/80 | game 447/2000 | perkiraan selesai 04:55
+[03:49:00] iterasi 67/80 | game 997/2000 | perkiraan selesai 04:54
+[03:50:00] iterasi 67/80 | game 1562/2000 | perkiraan selesai 04:54
+[03:51:00] iterasi 67/80 | game 2000/2000 | perkiraan selesai 04:54
+[03:52:00] iterasi 68/80 | game 524/2000 | perkiraan selesai 04:53
+[03:53:00] iterasi 68/80 | game 1086/2000 | perkiraan selesai 04:53
+[03:54:00] iterasi 68/80 | game 1658/2000 | perkiraan selesai 04:53
+[03:55:00] iterasi 69/80 | game 50/2000 | perkiraan selesai 04:53
+[03:56:00] iterasi 69/80 | game 605/2000 | perkiraan selesai 04:52
+[03:57:00] iterasi 69/80 | game 1115/2000 | perkiraan selesai 04:52
+[03:58:00] iterasi 69/80 | game 1672/2000 | perkiraan selesai 04:51
+[03:59:00] iterasi 70/80 | game 87/2000 | perkiraan selesai 04:51
+[04:00:00] iterasi 70/80 | game 642/2000 | perkiraan selesai 04:51
+[04:01:00] iterasi 70/80 | game 1186/2000 | perkiraan selesai 04:51
+[04:02:00] iterasi 70/80 | game 1715/2000 | perkiraan selesai 04:50
+[04:03:00] iterasi 71/80 | game 133/2000 | perkiraan selesai 04:50
+[04:04:00] iterasi 71/80 | game 664/2000 | perkiraan selesai 04:50
+[04:05:00] iterasi 71/80 | game 1211/2000 | perkiraan selesai 04:50
+[04:06:00] iterasi 71/80 | game 1771/2000 | perkiraan selesai 04:49
+[04:07:00] iterasi 72/80 | game 179/2000 | perkiraan selesai 04:49
+[04:08:00] iterasi 72/80 | game 756/2000 | perkiraan selesai 04:49
+[04:09:00] iterasi 72/80 | game 1361/2000 | perkiraan selesai 04:48
+[04:10:00] iterasi 72/80 | game 1938/2000 | perkiraan selesai 04:48
+[04:11:00] iterasi 73/80 | game 374/2000 | perkiraan selesai 04:48
+[04:12:00] iterasi 73/80 | game 957/2000 | perkiraan selesai 04:47
+[04:13:00] iterasi 73/80 | game 1511/2000 | perkiraan selesai 04:47
+[04:14:00] iterasi 73/80 | game 2000/2000 | perkiraan selesai 04:47
+[04:15:00] iterasi 74/80 | game 496/2000 | perkiraan selesai 04:47
+[04:16:00] iterasi 74/80 | game 1076/2000 | perkiraan selesai 04:46
+[04:17:00] iterasi 74/80 | game 1672/2000 | perkiraan selesai 04:46
+[04:18:00] iterasi 75/80 | game 137/2000 | perkiraan selesai 04:46
+[04:19:00] iterasi 75/80 | game 704/2000 | perkiraan selesai 04:45
+[04:20:00] iterasi 75/80 | game 1313/2000 | perkiraan selesai 04:45
+[04:21:00] iterasi 75/80 | game 1872/2000 | perkiraan selesai 04:45
+[04:22:00] iterasi 76/80 | game 279/2000 | perkiraan selesai 04:45
+[04:23:00] iterasi 76/80 | game 830/2000 | perkiraan selesai 04:44
+[04:24:00] iterasi 76/80 | game 1360/2000 | perkiraan selesai 04:44
+[04:25:00] iterasi 76/80 | game 1918/2000 | perkiraan selesai 04:44
+[04:26:00] iterasi 77/80 | game 367/2000 | perkiraan selesai 04:44
+[04:27:00] iterasi 77/80 | game 917/2000 | perkiraan selesai 04:43
+[04:28:00] iterasi 77/80 | game 1499/2000 | perkiraan selesai 04:43
+[04:29:00] iterasi 77/80 | game 2000/2000 | perkiraan selesai 04:43
+[04:30:00] iterasi 78/80 | game 514/2000 | perkiraan selesai 04:42
+[04:31:00] iterasi 78/80 | game 1086/2000 | perkiraan selesai 04:42
+[04:32:00] iterasi 78/80 | game 1617/2000 | perkiraan selesai 04:42
+[04:33:00] iterasi 79/80 | game 31/2000 | perkiraan selesai 04:42
+[04:34:00] iterasi 79/80 | game 624/2000 | perkiraan selesai 04:41
+[04:35:00] iterasi 79/80 | game 1216/2000 | perkiraan selesai 04:41
+[04:36:00] iterasi 79/80 | game 1821/2000 | perkiraan selesai 04:41
+[04:37:00] iterasi 80/80 | game 271/2000 | perkiraan selesai 04:41
+[04:38:00] iterasi 80/80 | game 847/2000 | perkiraan selesai 04:40
+[04:39:00] iterasi 80/80 | game 1434/2000 | perkiraan selesai 04:40
+[04:40:00] iterasi 80/80 | game 2000/2000 | perkiraan selesai 04:40
+  program_quiet=false # true for silencing the error message
+  >> iterasi  selesai: panjang game 124.2 ply, hasil rata-rata -0.004000, loss_value 0.35174, loss_policy 3.23795, akurasi policy 0.09544
+  >> iterasi  selesai: panjang game 127.0 ply, hasil rata-rata 0.006000, loss_value 0.35657, loss_policy 3.22925, akurasi policy 0.09669
+  >> iterasi  selesai: panjang game 120.0 ply, hasil rata-rata 0.008500, loss_value 0.34965, loss_policy 3.21656, akurasi policy 0.09657
+  >> iterasi  selesai: panjang game 113.0 ply, hasil rata-rata 0.000500, loss_value 0.35037, loss_policy 3.20731, akurasi policy 0.09848
+  >> iterasi  selesai: panjang game 124.4 ply, hasil rata-rata -0.016000, loss_value 0.35062, loss_policy 3.20689, akurasi policy 0.09951
+  >> iterasi  selesai: panjang game 115.1 ply, hasil rata-rata 0.003500, loss_value 0.3488, loss_policy 3.19583, akurasi policy 0.10097
+  >> iterasi  selesai: panjang game 122.3 ply, hasil rata-rata -0.001000, loss_value 0.35155, loss_policy 3.19479, akurasi policy 0.10068
+  >> iterasi  selesai: panjang game 119.2 ply, hasil rata-rata -0.020000, loss_value 0.35565, loss_policy 3.18976, akurasi policy 0.10076
+  >> iterasi  selesai: panjang game 119.4 ply, hasil rata-rata 0.000500, loss_value 0.35617, loss_policy 3.18634, akurasi policy 0.10004
+  >> iterasi  selesai: panjang game 117.3 ply, hasil rata-rata 0.016000, loss_value 0.353, loss_policy 3.18227, akurasi policy 0.10451
+  >> iterasi  selesai: panjang game 114.4 ply, hasil rata-rata -0.003000, loss_value 0.35285, loss_policy 3.17979, akurasi policy 0.10386
+  >> iterasi  selesai: panjang game 117.9 ply, hasil rata-rata -0.015000, loss_value 0.35491, loss_policy 3.18082, akurasi policy 0.10409
+  >> iterasi  selesai: panjang game 119.0 ply, hasil rata-rata -0.026000, loss_value 0.35395, loss_policy 3.17662, akurasi policy 0.10494
+  >> iterasi  selesai: panjang game 117.8 ply, hasil rata-rata 0.011500, loss_value 0.34624, loss_policy 3.16982, akurasi policy 0.1056
+  >> iterasi  selesai: panjang game 117.0 ply, hasil rata-rata 0.006000, loss_value 0.34518, loss_policy 3.16235, akurasi policy 0.10771
+  >> iterasi  selesai: panjang game 113.8 ply, hasil rata-rata 0.007500, loss_value 0.34277, loss_policy 3.15805, akurasi policy 0.10861
+  >> iterasi  selesai: panjang game 115.1 ply, hasil rata-rata 0.037000, loss_value 0.3456, loss_policy 3.15289, akurasi policy 0.11357
+  >> iterasi  selesai: panjang game 111.4 ply, hasil rata-rata 0.010500, loss_value 0.34592, loss_policy 3.14818, akurasi policy 0.112
+  >> iterasi  selesai: panjang game 114.4 ply, hasil rata-rata -0.025500, loss_value 0.34856, loss_policy 3.14404, akurasi policy 0.1157
+  >> iterasi  selesai: panjang game 111.2 ply, hasil rata-rata -0.026000, loss_value 0.34943, loss_policy 3.13736, akurasi policy 0.11752
+  >> iterasi  selesai: panjang game 118.2 ply, hasil rata-rata -0.023500, loss_value 0.35097, loss_policy 3.13932, akurasi policy 0.11724
+  >> iterasi  selesai: panjang game 111.3 ply, hasil rata-rata -0.001500, loss_value 0.35213, loss_policy 3.13648, akurasi policy 0.11872
+  >> iterasi  selesai: panjang game 112.1 ply, hasil rata-rata 0.044500, loss_value 0.3528, loss_policy 3.12809, akurasi policy 0.12054
+  >> iterasi  selesai: panjang game 113.0 ply, hasil rata-rata -0.030000, loss_value 0.35243, loss_policy 3.12715, akurasi policy 0.12137
+  >> iterasi  selesai: panjang game 107.4 ply, hasil rata-rata 0.000000, loss_value 0.35447, loss_policy 3.12171, akurasi policy 0.12423
+  >> iterasi  selesai: panjang game 107.1 ply, hasil rata-rata -0.008500, loss_value 0.3515, loss_policy 3.11936, akurasi policy 0.12489
+  >> iterasi  selesai: panjang game 107.8 ply, hasil rata-rata 0.044000, loss_value 0.34548, loss_policy 3.11503, akurasi policy 0.13
+  >> iterasi  selesai: panjang game 108.0 ply, hasil rata-rata 0.014000, loss_value 0.34459, loss_policy 3.10803, akurasi policy 0.13009
+  >> iterasi  selesai: panjang game 107.4 ply, hasil rata-rata -0.022000, loss_value 0.34154, loss_policy 3.1023, akurasi policy 0.13452
+  >> iterasi  selesai: panjang game 107.0 ply, hasil rata-rata -0.018500, loss_value 0.33902, loss_policy 3.09618, akurasi policy 0.13685
+  >> iterasi  selesai: panjang game 102.7 ply, hasil rata-rata 0.016500, loss_value 0.33523, loss_policy 3.09301, akurasi policy 0.13807
+  >> iterasi  selesai: panjang game 108.3 ply, hasil rata-rata 0.019000, loss_value 0.33342, loss_policy 3.08418, akurasi policy 0.14536
+  >> iterasi  selesai: panjang game 99.3 ply, hasil rata-rata -0.019000, loss_value 0.32896, loss_policy 3.07468, akurasi policy 0.14714
+  >> iterasi  selesai: panjang game 98.4 ply, hasil rata-rata -0.045500, loss_value 0.32568, loss_policy 3.0718, akurasi policy 0.14956
+  >> iterasi  selesai: panjang game 102.7 ply, hasil rata-rata 0.015500, loss_value 0.31999, loss_policy 3.06616, akurasi policy 0.15214
+  >> iterasi  selesai: panjang game 100.8 ply, hasil rata-rata -0.026000, loss_value 0.31677, loss_policy 3.05972, akurasi policy 0.15698
+  >> iterasi  selesai: panjang game 102.2 ply, hasil rata-rata 0.007000, loss_value 0.3155, loss_policy 3.04488, akurasi policy 0.16079
+  >> iterasi  selesai: panjang game 99.4 ply, hasil rata-rata -0.004000, loss_value 0.31671, loss_policy 3.04412, akurasi policy 0.16458
+  >> iterasi  selesai: panjang game 100.1 ply, hasil rata-rata -0.029500, loss_value 0.31191, loss_policy 3.03637, akurasi policy 0.16696
+  >> iterasi  selesai: panjang game 90.7 ply, hasil rata-rata -0.028500, loss_value 0.30651, loss_policy 3.02673, akurasi policy 0.17211
+  >> iterasi  selesai: panjang game 94.2 ply, hasil rata-rata -0.028000, loss_value 0.30192, loss_policy 3.02312, akurasi policy 0.17547
+  >> iterasi  selesai: panjang game 96.6 ply, hasil rata-rata 0.007500, loss_value 0.29666, loss_policy 3.01205, akurasi policy 0.18062
+  >> iterasi  selesai: panjang game 90.3 ply, hasil rata-rata -0.011500, loss_value 0.29, loss_policy 3.00367, akurasi policy 0.18388
+  >> iterasi  selesai: panjang game 93.3 ply, hasil rata-rata -0.032000, loss_value 0.29042, loss_policy 2.99292, akurasi policy 0.18983
+  >> iterasi  selesai: panjang game 89.8 ply, hasil rata-rata -0.014000, loss_value 0.28435, loss_policy 2.99039, akurasi policy 0.19207
+  >> iterasi  selesai: panjang game 92.3 ply, hasil rata-rata 0.006000, loss_value 0.28251, loss_policy 2.98192, akurasi policy 0.19733
+  >> iterasi  selesai: panjang game 92.9 ply, hasil rata-rata 0.015500, loss_value 0.27962, loss_policy 2.97177, akurasi policy 0.20446
+  >> iterasi  selesai: panjang game 91.2 ply, hasil rata-rata -0.022500, loss_value 0.27448, loss_policy 2.96498, akurasi policy 0.20636
+  >> iterasi  selesai: panjang game 89.3 ply, hasil rata-rata -0.037000, loss_value 0.27042, loss_policy 2.95333, akurasi policy 0.21429
+  >> iterasi  selesai: panjang game 85.4 ply, hasil rata-rata -0.008500, loss_value 0.27168, loss_policy 2.94834, akurasi policy 0.21757
+  >> iterasi  selesai: panjang game 92.7 ply, hasil rata-rata -0.007500, loss_value 0.26538, loss_policy 2.93741, akurasi policy 0.22205
+  >> iterasi  selesai: panjang game 91.6 ply, hasil rata-rata -0.000500, loss_value 0.26124, loss_policy 2.92748, akurasi policy 0.2287
+  >> iterasi  selesai: panjang game 87.3 ply, hasil rata-rata 0.024500, loss_value 0.26124, loss_policy 2.91908, akurasi policy 0.23332
+  >> iterasi  selesai: panjang game 86.7 ply, hasil rata-rata 0.025500, loss_value 0.25396, loss_policy 2.91001, akurasi policy 0.23775
+  >> iterasi  selesai: panjang game 85.7 ply, hasil rata-rata -0.006500, loss_value 0.2497, loss_policy 2.90029, akurasi policy 0.24541
+  >> iterasi  selesai: panjang game 86.9 ply, hasil rata-rata -0.016000, loss_value 0.24748, loss_policy 2.89215, akurasi policy 0.24944
+  >> iterasi  selesai: panjang game 87.5 ply, hasil rata-rata 0.001000, loss_value 0.24432, loss_policy 2.88316, akurasi policy 0.25544
+  >> iterasi  selesai: panjang game 83.3 ply, hasil rata-rata 0.012000, loss_value 0.23544, loss_policy 2.87341, akurasi policy 0.26018
+  >> iterasi  selesai: panjang game 84.1 ply, hasil rata-rata 0.003000, loss_value 0.23253, loss_policy 2.86043, akurasi policy 0.26574
+  >> iterasi  selesai: panjang game 83.1 ply, hasil rata-rata -0.004000, loss_value 0.2295, loss_policy 2.85481, akurasi policy 0.27136
+  >> iterasi  selesai: panjang game 82.2 ply, hasil rata-rata 0.024000, loss_value 0.22255, loss_policy 2.8472, akurasi policy 0.27595
+  >> iterasi  selesai: panjang game 85.2 ply, hasil rata-rata -0.016000, loss_value 0.22194, loss_policy 2.83476, akurasi policy 0.28148
+  >> iterasi  selesai: panjang game 85.1 ply, hasil rata-rata -0.007000, loss_value 0.22015, loss_policy 2.82604, akurasi policy 0.28765
+  >> iterasi  selesai: panjang game 83.7 ply, hasil rata-rata -0.011000, loss_value 0.21782, loss_policy 2.82303, akurasi policy 0.29002
+  >> iterasi  selesai: panjang game 78.5 ply, hasil rata-rata 0.003000, loss_value 0.2108, loss_policy 2.81131, akurasi policy 0.29753
+  >> iterasi  selesai: panjang game 81.0 ply, hasil rata-rata 0.009500, loss_value 0.20738, loss_policy 2.80076, akurasi policy 0.30427
+  >> iterasi  selesai: panjang game 77.5 ply, hasil rata-rata 0.016000, loss_value 0.20356, loss_policy 2.79162, akurasi policy 0.30948
+  >> iterasi  selesai: panjang game 80.1 ply, hasil rata-rata -0.012500, loss_value 0.19841, loss_policy 2.7811, akurasi policy 0.31559
+  >> iterasi  selesai: panjang game 84.4 ply, hasil rata-rata -0.005000, loss_value 0.19717, loss_policy 2.7698, akurasi policy 0.32273
+  >> iterasi  selesai: panjang game 79.8 ply, hasil rata-rata 0.018500, loss_value 0.19538, loss_policy 2.76529, akurasi policy 0.3242
+  >> iterasi  selesai: panjang game 83.4 ply, hasil rata-rata 0.018000, loss_value 0.19023, loss_policy 2.75411, akurasi policy 0.33119
+  >> iterasi  selesai: panjang game 76.4 ply, hasil rata-rata 0.005500, loss_value 0.18672, loss_policy 2.745, akurasi policy 0.3382
+  >> iterasi  selesai: panjang game 79.4 ply, hasil rata-rata -0.004500, loss_value 0.18541, loss_policy 2.74055, akurasi policy 0.34103
+  Training successfully completed!
+[04:40:13] E8 SELESAI
