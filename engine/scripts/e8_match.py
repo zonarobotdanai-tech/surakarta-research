@@ -15,8 +15,11 @@ EXE = "build/surakarta/minizero_surakarta"
 
 
 class Engine:
-    def __init__(self, conf, model):
-        self.p = subprocess.Popen([EXE, "-mode", "console", "-conf_file", conf, "-conf_str", f"nn_file_name={model}"],
+    def __init__(self, conf, model, seed):
+        # Seed unik per engine: tanpa ini semua proses memakai program_seed=0 dari cfg,
+        # sehingga setiap game dengan warna yang sama identik (ditemukan 24 Des 2026).
+        self.p = subprocess.Popen([EXE, "-mode", "console", "-conf_file", conf,
+                                   "-conf_str", f"nn_file_name={model}:program_auto_seed=false:program_seed={seed}"],
                                   stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
 
     def cmd(self, c):
@@ -45,7 +48,8 @@ class Engine:
 def play_game(args):
     g, a, b, conf, max_plies = args
     a_black = g % 2 == 0
-    black, white = (Engine(conf, a), Engine(conf, b)) if a_black else (Engine(conf, b), Engine(conf, a))
+    sa, sb = 1000 + 2 * g, 1001 + 2 * g
+    black, white = (Engine(conf, a, sa), Engine(conf, b, sb)) if a_black else (Engine(conf, b, sb), Engine(conf, a, sa))
     try:
         for e in (black, white):
             e.cmd("clear_board")
