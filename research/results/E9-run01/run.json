@@ -1,0 +1,55 @@
+{
+ "run_id": "E9-run01",
+ "date": "2026-12-24/25",
+ "minizero": "surakarta-k1-rules @ 59cade3",
+ "train_dir": "e9_asli (21 GB, lokal)",
+ "rules": "aturan asli MiniZero (env_surakarta_draw_rules=false): pengulangan dilarang; 50 ply tanpa tangkapan / buntu = bidak terbanyak menang",
+ "settings": {
+  "algorithm": "AlphaZero",
+  "nn_num_blocks": 3,
+  "actor_num_simulation": 50,
+  "games_per_iter": 2000,
+  "train_steps_per_iter": 200,
+  "batch": 1024,
+  "replay_buffer_iters": 20,
+  "iterations": 300
+ },
+ "timing": "19:21 (24 Des) - 11:29 (25 Des), ~16 jam (~3,2 menit/iterasi rata-rata; game memendek)",
+ "curve": {
+  "1": {
+   "acc": 0.05,
+   "loss_policy": 3.929,
+   "loss_value": 0.862,
+   "len": 175.9
+  },
+  "100": {
+   "acc": 0.462,
+   "loss_policy": 2.354,
+   "loss_value": 0.796,
+   "len": 72.8
+  },
+  "200": {
+   "acc": 0.851,
+   "loss_policy": 1.039,
+   "loss_value": 0.724,
+   "len": 40.7
+  },
+  "300": {
+   "acc": 0.848,
+   "loss_policy": 1.021,
+   "loss_value": 0.651,
+   "len": 37.2
+  }
+ },
+ "game_endings": "analisis/akhir_permainan.json (--rules asli): iter 300 seri 1,6%, menyerah 88%, 62% game sampai <=8 bidak, 18% posisi <=8 bidak",
+ "eval": {
+  "i300_vs_i0": "100-0-0",
+  "i100_vs_i50": "100-0-0",
+  "i200_vs_i100": "100-0-0",
+  "i300_vs_i200": "71-0-29",
+  "i300_vs_i250": "80-2-18",
+  "i300_vs_i100": "99-0-1",
+  "tool": "engine/scripts/e8_match.py (seed unik), warna bergantian, 100 game"
+ },
+ "conclusion": "Agen belajar dan makin kuat sampai akhir (300 mengalahkan 250 80-18) walau akurasi policy mendatar ~85% sejak iter 200. Checkpoint lemah->kuat untuk K3: iter 50, 100, 150, 200, 300."
+}

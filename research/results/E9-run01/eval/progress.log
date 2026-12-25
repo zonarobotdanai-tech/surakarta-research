@@ -1,0 +1,14 @@
+[17:39:44] == adu checkpoint E9 dimulai (6 pasangan x 100 game) ==
+[17:39:44] mulai i300_vs_i0
+[17:41:30] i300_vs_i0: 100 game: menang 100, seri 0, kalah 0
+[17:41:30] mulai i100_vs_i50
+[17:44:22] i100_vs_i50: 100 game: menang 100, seri 0, kalah 0
+[17:44:22] mulai i200_vs_i100
+[17:45:51] i200_vs_i100: 100 game: menang 100, seri 0, kalah 0
+[17:45:51] mulai i300_vs_i200
+[17:47:08] i300_vs_i200: 100 game: menang 71, seri 0, kalah 29
+[17:47:08] mulai i300_vs_i250
+[17:48:21] i300_vs_i250: 100 game: menang 80, seri 2, kalah 18
+[17:48:21] mulai i300_vs_i100
+[17:49:49] i300_vs_i100: 100 game: menang 99, seri 0, kalah 1
+[17:49:49] == SELESAI ==
