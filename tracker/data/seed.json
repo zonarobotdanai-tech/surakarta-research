@@ -3441,5 +3441,509 @@
         ]
       }
     ]
+  },
+  "jr": {
+    "title": "Roadmap Membaca Jurnal",
+    "intro": "Satu hari satu jurnal, mulai dari nol. Urutannya: fondasi AlphaZero → pekerjaan paling mirip → kelemahan agen → database → pencarian lanjutan → lab Prof. Ti-Rong Wu. Semua jurnal punya sumber (📄 = PDF ada di Library, ↗ = buka sumber online). Cara membaca: Tahap 1 = sekilas (abstrak, gambar, kesimpulan, 10–15 menit); Tahap 2 = inti (metode dan hasil utama, 1–2 jam); Tahap 3 = penuh. Centang hanya jika sudah bisa menulis 3 kalimat tanpa melihat jurnal. ⭐ = wajib sebelum email ke Prof. Ti-Rong Wu (7 Jan 2027, hari itu tanpa jurnal).",
+    "phases": [
+      {
+        "id": "jrA",
+        "name": "Fase A — Fondasi AlphaZero",
+        "when": "27 → 29 Des 2026",
+        "goal": "Paham cara kerja agen yang Anda diagnosis: self-play, MCTS + network, loss, dan framework MiniZero yang Anda pakai.",
+        "groups": [
+          {
+            "name": "",
+            "items": [
+              {
+                "id": "jrA1",
+                "text": "27 Des — AlphaGo Zero: Mastering the Game of Go without Human Knowledge (Silver dkk., Nature 2017)",
+                "why": "Sumber asli resep yang dipakai MiniZero: self-play, MCTS dipandu network, target π dan z, loss gabungan.",
+                "read": [
+                  "Tahap 2 (inti). Baca: abstrak, pendahuluan, bagian 'Reinforcement learning in AlphaGo Zero' beserta Gambar 1–2, dan ringkasan hasil.",
+                  "Bagian Methods: cukup subbagian MCTS dan training. Lewati detail arsitektur, analisis pengetahuan Go, dan perbandingan dengan versi AlphaGo lama."
+                ],
+                "res": [
+                  "silver-agz"
+                ],
+                "videos": [],
+                "practice": "Tulis 3 kalimat tanpa melihat jurnal: (1) masalah apa yang diselesaikan, (2) bagaimana caranya, (3) apa hubungannya dengan riset saya. Lalu jawab: dari mana target π dan z berasal, dan kenapa network dilatih meniru π?",
+                "must": true
+              },
+              {
+                "id": "jrA2",
+                "text": "28 Des — AlphaZero: Mastering Chess and Shogi by Self-Play (Silver dkk., 2017)",
+                "why": "Versi umum AlphaGo Zero untuk permainan selain Go (bisa seri, tanpa simetri). Ini algoritma yang Anda latih di E9.",
+                "read": [
+                  "Tahap 2. Baca: abstrak, pendahuluan, bagian yang menjelaskan perbedaan AlphaZero dari AlphaGo Zero, dan hasil utama.",
+                  "Lampiran: lihat tabel representasi input dan aksi catur, lalu bandingkan dengan 18 channel dan 1.296 aksi Surakarta di MiniZero."
+                ],
+                "res": [
+                  "silver-alphazero"
+                ],
+                "videos": [],
+                "practice": "Tulis 3 kalimat tanpa melihat jurnal: (1) masalah apa yang diselesaikan, (2) bagaimana caranya, (3) apa hubungannya dengan riset saya. Lalu jawab: tiga perbedaan AlphaZero dari AlphaGo Zero, dan mana yang berlaku untuk Surakarta?",
+                "must": true
+              },
+              {
+                "id": "jrA3",
+                "text": "29 Des — MiniZero: Comparative Analysis of AlphaZero and MuZero (Wu dkk., IEEE ToG)",
+                "why": "Framework lab Prof. Ti-Rong Wu yang Anda pakai. Pengaturan E9 Anda dibandingkan langsung dengan paper ini.",
+                "read": [
+                  "Tahap 3 (penuh). Bagian II (latar belakang), III (desain framework), dan pengaturan eksperimen board games (300 iterasi, 200 simulasi).",
+                  "Bagian IV: fokus hasil AlphaZero di Go 9×9 dan Othello. Hasil Atari cukup sekilas."
+                ],
+                "res": [
+                  "wu-minizero"
+                ],
+                "videos": [],
+                "practice": "Tulis 3 kalimat tanpa melihat jurnal: (1) masalah apa yang diselesaikan, (2) bagaimana caranya, (3) apa hubungannya dengan riset saya. Lalu jawab: apa saja beda pengaturan E9 Anda dengan paper (simulasi, langkah training), dan kenapa?",
+                "must": true,
+                "note": "res-wu-minizero"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "jrB",
+        "name": "Fase B — Pekerjaan paling dekat: agen vs jawaban pasti",
+        "when": "30 Des 2026 → 1 Jan 2027",
+        "goal": "Kenal riset yang paling mirip dengan riset Anda, supaya bisa menjelaskan apa yang baru dari riset Anda.",
+        "groups": [
+          {
+            "name": "",
+            "items": [
+              {
+                "id": "jrB1",
+                "text": "30 Des — On the Road to Perfection? Evaluating Leela Chess Zero Against Endgame Tablebases (Haque, Wei & Müller, ACG 2021)",
+                "why": "Paling mirip dengan riset Anda: agen AlphaZero (Lc0) dinilai dengan tablebase catur 3–4 bidak, untuk policy mentah dan dengan MCTS.",
+                "read": [
+                  "Tahap 3 (penuh, hanya 10 halaman). Perhatikan cara mereka mendefinisikan kesalahan, 'decision depth', dan studi kasus kesalahan (bagian 4.2–4.3).",
+                  "Catat bedanya dengan riset Anda: mereka tidak membagi kesalahan menjadi lokal dan non-lokal."
+                ],
+                "res": [
+                  "haque-lc0"
+                ],
+                "videos": [],
+                "practice": "Tulis 3 kalimat tanpa melihat jurnal: (1) masalah apa yang diselesaikan, (2) bagaimana caranya, (3) apa hubungannya dengan riset saya. Lalu jawab: apa yang riset Anda tambahkan dibanding paper ini? (petunjuk: kategori taktik, ≤8 bidak, game lain)",
+                "must": true
+              },
+              {
+                "id": "jrB2",
+                "text": "31 Des — The Surakarta Bot Revealed (Winands, Computers and Games 2015)",
+                "why": "Program Surakarta terkuat sebelum era AlphaZero (juara Olympiad 5 kali). Sumber aturan dan istilah Surakarta yang bisa dikutip.",
+                "read": [
+                  "Tahap 2. Baca: pendahuluan, aturan Surakarta (termasuk aturan seri: pengulangan 3 kali dan 50 langkah tanpa tangkapan), dan fitur fungsi evaluasi.",
+                  "Bagian teknik pencarian αβ (multi-cut, realization probability) cukup sekilas."
+                ],
+                "res": [
+                  "winands-sia"
+                ],
+                "videos": [],
+                "practice": "Tulis 3 kalimat tanpa melihat jurnal: (1) masalah apa yang diselesaikan, (2) bagaimana caranya, (3) apa hubungannya dengan riset saya. Lalu jawab: aturan seri apa yang dipakai paper ini, dan apa bedanya dengan aturan asli MiniZero yang Anda pakai di E9?",
+                "must": true
+              },
+              {
+                "id": "jrB3",
+                "text": "1 Jan — The Surprising Effectiveness of Approximate Value Iteration in Self-Play (arXiv 2609.09094)",
+                "why": "Memakai oracle jawaban pasti (Connect Four, Hex 7×7) untuk menilai agen self-play secara tepat, termasuk metrik blunder. Rujukan metodologi K3.",
+                "read": [
+                  "Tahap 2. Baca: abstrak, pendahuluan, cara mereka memakai oracle dan mendefinisikan metrik, lalu hasil utama.",
+                  "Bandingkan metrik mereka dengan definisi blunder Anda (langkah dari posisi menang ke posisi kalah)."
+                ],
+                "res": [
+                  "avi-selfplay"
+                ],
+                "videos": [],
+                "practice": "Tulis 3 kalimat tanpa melihat jurnal: (1) masalah apa yang diselesaikan, (2) bagaimana caranya, (3) apa hubungannya dengan riset saya. Lalu jawab: metrik apa yang mereka ukur dengan oracle, dan mana yang bisa Anda pakai di K3?",
+                "must": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "jrC",
+        "name": "Fase C — Kelemahan agen dan pengetahuan lokal vs global",
+        "when": "2 → 6 Jan 2027",
+        "goal": "Paham bukti bahwa agen AlphaZero punya titik buta, terutama pola jarak jauh, dan pekerjaan lab Prof. Ti-Rong Wu tentang itu.",
+        "groups": [
+          {
+            "name": "",
+            "items": [
+              {
+                "id": "jrC1",
+                "text": "2 Jan — ResTNet: Bridging Local and Global Knowledge via Transformer in Board Games (Ju, Wu, Shih & Wu, IJCAI 2025)",
+                "why": "Dasar H2, dari lab Prof. Ti-Rong Wu. Contoh ladder dan pola melingkar di Go mirip kelompok ladder dan tangkapan non-lokal Anda.",
+                "read": [
+                  "Tahap 3 (penuh). Fokus: kenapa ResNet lemah di pola jarak jauh, arsitektur ResTNet, dan eksperimen ladder serta pola melingkar.",
+                  "Catat angka kuncinya: peluang serangan ladder turun dari 70,44% ke 23,91%."
+                ],
+                "res": [
+                  "wu-restnet"
+                ],
+                "videos": [],
+                "practice": "Tulis 3 kalimat tanpa melihat jurnal: (1) masalah apa yang diselesaikan, (2) bagaimana caranya, (3) apa hubungannya dengan riset saya. Lalu jawab: kenapa Transformer bisa membantu tangkapan Surakarta yang melewati beberapa loop?",
+                "must": true
+              },
+              {
+                "id": "jrC2",
+                "text": "3 Jan — Are AlphaZero-like Agents Robust to Adversarial Perturbations? (Lan dkk., NeurIPS 2022)",
+                "why": "Lab Prof. Ti-Rong Wu: posisi yang 'setara' bisa membuat agen Go memilih langkah yang jelas buruk. Bukti bahwa agen kuat pun punya titik buta.",
+                "read": [
+                  "Tahap 2. Baca: abstrak, pendahuluan, definisi posisi adversarial dan langkah yang 'jelas buruk', lalu hasil utama.",
+                  "Metode pencarian posisi adversarial cukup gambaran besarnya."
+                ],
+                "res": [
+                  "wu-robust"
+                ],
+                "videos": [],
+                "practice": "Tulis 3 kalimat tanpa melihat jurnal: (1) masalah apa yang diselesaikan, (2) bagaimana caranya, (3) apa hubungannya dengan riset saya. Lalu jawab: bagaimana mereka memastikan sebuah langkah benar-benar salah, dan bagaimana database Anda menyelesaikan masalah yang sama?",
+                "must": true
+              },
+              {
+                "id": "jrC3",
+                "text": "4 Jan — Adversarial Policies Beat Superhuman Go AIs (Wang dkk., ICML 2023)",
+                "why": "KataGo yang superhuman bisa dikalahkan lewat pola 'cyclic group', yaitu pola jarak jauh yang tidak dibaca network. Analogi kuat untuk H1.",
+                "read": [
+                  "Tahap 2. Baca hanya bagian utama 1–7 (sekitar 10 halaman). Lampiran (87 halaman total) lewati.",
+                  "Fokus: bagian 5.5 (memahami cyclic-adversary) dan 5.3 (apakah search menutupi kelemahan)."
+                ],
+                "res": [
+                  "wang-adversarial"
+                ],
+                "videos": [],
+                "practice": "Tulis 3 kalimat tanpa melihat jurnal: (1) masalah apa yang diselesaikan, (2) bagaimana caranya, (3) apa hubungannya dengan riset saya. Lalu jawab: apakah search (MCTS) menghilangkan kelemahan itu? Apa artinya untuk evaluasi K3 dengan MCTS?",
+                "must": true
+              },
+              {
+                "id": "jrC4",
+                "text": "5 Jan — Game Solving with Online Fine-Tuning (Wu dkk., NeurIPS 2023)",
+                "why": "Lab Prof. Ti-Rong Wu: network lemah di posisi yang jarang dilihat self-play. Sama dengan temuan E8/E9 bahwa endgame jarang dilatih.",
+                "read": [
+                  "Tahap 2. Pendahuluan (masalah out-of-distribution), ide online fine-tuning, dan hasil utama di Killall-Go 7×7.",
+                  "Mesin solver terdistribusi (manager/worker) cukup sekilas. Ringkasan sudah ada di catatan materi."
+                ],
+                "res": [
+                  "wu-gsoft"
+                ],
+                "videos": [],
+                "practice": "Tulis 3 kalimat tanpa melihat jurnal: (1) masalah apa yang diselesaikan, (2) bagaimana caranya, (3) apa hubungannya dengan riset saya. Lalu jawab: kenapa posisi endgame Surakarta bisa disebut 'out-of-distribution' bagi agen E9?",
+                "must": true,
+                "note": "res-wu-gsoft"
+              },
+              {
+                "id": "jrC5",
+                "text": "6 Jan — Regret-Guided Search Control for Efficient Learning in AlphaZero (ICLR 2026)",
+                "why": "Paper terbaru lab: self-play diulang dari posisi penting (regret tinggi). Topik diskusi yang bagus untuk email dan wawancara.",
+                "read": [
+                  "Tahap 2. Abstrak, pendahuluan, definisi regret dan cara memilih posisi awal self-play, lalu hasil utama.",
+                  "Lampiran 'Analysis of high-regret states' sekilas: posisi seperti apa yang dianggap penting?"
+                ],
+                "res": [
+                  "wu-regret"
+                ],
+                "videos": [],
+                "practice": "Tulis 3 kalimat tanpa melihat jurnal: (1) masalah apa yang diselesaikan, (2) bagaimana caranya, (3) apa hubungannya dengan riset saya. Lalu jawab: bagaimana database Anda bisa memberi 'regret' yang pasti, bukan perkiraan?",
+                "must": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "jrD",
+        "name": "Fase D — Ground truth: database dan game solving",
+        "when": "8 → 14 Jan 2027",
+        "goal": "Pahami teknik dan cara melaporkan database endgame dan game solving, supaya K1 bisa ditulis dengan rujukan yang kuat.",
+        "groups": [
+          {
+            "name": "",
+            "items": [
+              {
+                "id": "jrD1",
+                "text": "8 Jan — Analysing KataGo: A Comparative Evaluation Against Perfect Play (tesis, University of Alberta)",
+                "why": "Lanjutan dari grup yang sama dengan Haque dkk.: KataGo dinilai dengan permainan sempurna. Pekerjaan terdekat kedua.",
+                "read": [
+                  "Tahap 1–2. Tesis panjang: baca abstrak, pendahuluan, bab metodologi, dan kesimpulan.",
+                  "Cari: jenis kesalahan apa yang mereka temukan, dan apakah ada pola lokal/global."
+                ],
+                "res": [
+                  "husna-katago"
+                ],
+                "videos": [],
+                "practice": "Tulis 3 kalimat tanpa melihat jurnal: (1) masalah apa yang diselesaikan, (2) bagaimana caranya, (3) apa hubungannya dengan riset saya. Lalu jawab: jenis kesalahan KataGo apa yang mirip dengan kesalahan non-lokal di Surakarta?",
+                "must": false
+              },
+              {
+                "id": "jrD2",
+                "text": "9 Jan — A Memory Efficient Retrograde Algorithm and Its Application to Chinese Chess Endgames (Wu & Beal, 2002)",
+                "why": "Algoritma retrograde hemat memori, seperti yang Anda bangun di K1.",
+                "read": [
+                  "Tahap 2. Fokus: algoritma retrograde dan fungsi indeks. Bandingkan dengan engine C++ Anda (un-move, benih tangkapan, simetri)."
+                ],
+                "res": [
+                  "wu-beal-retro"
+                ],
+                "videos": [],
+                "practice": "Tulis 3 kalimat tanpa melihat jurnal: (1) masalah apa yang diselesaikan, (2) bagaimana caranya, (3) apa hubungannya dengan riset saya. Lalu jawab: apa beda algoritma mereka dengan cara Anda membangun database ≤8 bidak?",
+                "must": false
+              },
+              {
+                "id": "jrD3",
+                "text": "10 Jan — A General Solution to the Graph History Interaction Problem (Kishimoto & Müller, AAAI 2004)",
+                "why": "Masalah posisi berulang dalam pencarian. Terkait langsung dengan aturan pengulangan yang membedakan database K1 dan aturan asli MiniZero.",
+                "read": [
+                  "Tahap 2 (hanya 6 halaman). Fokus: apa itu masalah GHI dan kenapa nilai posisi bisa bergantung pada riwayat."
+                ],
+                "res": [
+                  "kishimoto-ghi"
+                ],
+                "videos": [],
+                "practice": "Tulis 3 kalimat tanpa melihat jurnal: (1) masalah apa yang diselesaikan, (2) bagaimana caranya, (3) apa hubungannya dengan riset saya. Lalu jawab: kenapa database untuk aturan asli MiniZero (pengulangan dilarang) sulit dibangun?",
+                "must": false
+              },
+              {
+                "id": "jrD4",
+                "text": "11 Jan — Best Play in Fanorona Leads to Draw (Schadd dkk., 2008)",
+                "why": "Contoh lengkap menyelesaikan permainan papan dengan database endgame + proof-number search, dan cara melaporkannya.",
+                "read": [
+                  "Tahap 2. Fokus: cara membangun database, ukuran per kelas bidak, dan cara melaporkan hasil. Bagian PNS sekilas."
+                ],
+                "res": [
+                  "schadd-fanorona"
+                ],
+                "videos": [],
+                "practice": "Tulis 3 kalimat tanpa melihat jurnal: (1) masalah apa yang diselesaikan, (2) bagaimana caranya, (3) apa hubungannya dengan riset saya. Lalu jawab: bagian mana dari laporan mereka yang bisa ditiru untuk menulis hasil K1?",
+                "must": false
+              },
+              {
+                "id": "jrD5",
+                "text": "12 Jan — Othello is Solved (Takizawa, 2023)",
+                "why": "Game solving modern skala besar. Bagus untuk Related Work tentang game yang sudah diselesaikan.",
+                "read": [
+                  "Tahap 1–2. Abstrak, pendahuluan, gambaran metode, dan hasil. Detail implementasi sekilas."
+                ],
+                "res": [
+                  "takizawa-othello"
+                ],
+                "videos": [],
+                "practice": "Tulis 3 kalimat tanpa melihat jurnal: (1) masalah apa yang diselesaikan, (2) bagaimana caranya, (3) apa hubungannya dengan riset saya. Lalu jawab: apa beda menyelesaikan permainan dari posisi awal dengan database endgame seperti milik Anda?",
+                "must": false
+              },
+              {
+                "id": "jrD6",
+                "text": "13 Jan — Solving 7x7 Killall-Go with Seki Database (lab Prof. Ti-Rong Wu, 2024)",
+                "why": "Lab Prof. Ti-Rong Wu memakai database pola untuk mempercepat solving. Contoh database dipakai bersama network.",
+                "read": [
+                  "Tahap 2. Pendahuluan, apa itu seki, cara database dipakai saat pencarian, dan hasil."
+                ],
+                "res": [
+                  "wu-killall-seki"
+                ],
+                "videos": [],
+                "practice": "Tulis 3 kalimat tanpa melihat jurnal: (1) masalah apa yang diselesaikan, (2) bagaimana caranya, (3) apa hubungannya dengan riset saya. Lalu jawab: bagaimana ide ini mirip dengan E14 (agen + database)?",
+                "must": false
+              },
+              {
+                "id": "jrD7",
+                "text": "14 Jan — Athénan at the Computer Olympiad 2025 (laporan)",
+                "why": "Laporan Olympiad terbaru yang menyebut Surakarta. Konteks kompetisi saat ini (4 halaman, hari ringan).",
+                "read": [
+                  "Tahap 1. Baca seluruhnya, lalu catat apa yang disebut tentang Surakarta dan lawannya."
+                ],
+                "res": [
+                  "athenan-2025"
+                ],
+                "videos": [],
+                "practice": "Tulis 3 kalimat tanpa melihat jurnal: (1) masalah apa yang diselesaikan, (2) bagaimana caranya, (3) apa hubungannya dengan riset saya. Lalu jawab: siapa saja lawan di Surakarta Olympiad terbaru, dan pendekatan apa yang mereka pakai?",
+                "must": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "jrE",
+        "name": "Fase E — Pencarian dan AlphaZero lanjutan",
+        "when": "15 → 20 Jan 2027",
+        "goal": "Perdalam MCTS, varian AlphaZero, dan analisis perilaku network, sebagai dasar evaluasi K3 dengan MCTS.",
+        "groups": [
+          {
+            "name": "",
+            "items": [
+              {
+                "id": "jrE1",
+                "text": "15 Jan — Bandit Based Monte-Carlo Planning / UCT (Kocsis & Szepesvári, ECML 2006)",
+                "why": "Asal-usul UCT, rumus pemilihan di MCTS. PUCT AlphaZero berkembang dari sini.",
+                "read": [
+                  "Tahap 2. Fokus: rumus UCT dan intuisinya (eksplorasi vs eksploitasi). Bukti teoretis lewati."
+                ],
+                "res": [
+                  "kocsis-uct"
+                ],
+                "videos": [],
+                "practice": "Tulis 3 kalimat tanpa melihat jurnal: (1) masalah apa yang diselesaikan, (2) bagaimana caranya, (3) apa hubungannya dengan riset saya. Lalu jawab: apa beda UCT dengan PUCT di AlphaZero?",
+                "must": false
+              },
+              {
+                "id": "jrE2",
+                "text": "16 Jan — Policy Improvement by Planning with Gumbel (Danihelka dkk., ICLR 2022)",
+                "why": "Gumbel AlphaZero tetap kuat dengan simulasi sedikit. Relevan karena E9 hanya memakai 50 simulasi.",
+                "read": [
+                  "Tahap 1–2. Abstrak, pendahuluan, ide utama (sequential halving, Gumbel-top-k), dan hasil dengan simulasi sedikit."
+                ],
+                "res": [
+                  "gumbel"
+                ],
+                "videos": [],
+                "practice": "Tulis 3 kalimat tanpa melihat jurnal: (1) masalah apa yang diselesaikan, (2) bagaimana caranya, (3) apa hubungannya dengan riset saya. Lalu jawab: apakah Gumbel AlphaZero layak untuk agen kedua dengan simulasi sedikit?",
+                "must": false
+              },
+              {
+                "id": "jrE3",
+                "text": "17 Jan — MuZero: Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model (Schrittwieser dkk., Nature 2020)",
+                "why": "Saudara AlphaZero yang belajar model permainannya sendiri. Dibandingkan di paper MiniZero.",
+                "read": [
+                  "Tahap 1–2. Abstrak, Gambar 1 (tiga network), dan hasil utama. Detail Atari sekilas."
+                ],
+                "res": [
+                  "schrittwieser-muzero"
+                ],
+                "videos": [],
+                "practice": "Tulis 3 kalimat tanpa melihat jurnal: (1) masalah apa yang diselesaikan, (2) bagaimana caranya, (3) apa hubungannya dengan riset saya. Lalu jawab: apa yang MuZero pelajari tapi AlphaZero tidak?",
+                "must": false
+              },
+              {
+                "id": "jrE4",
+                "text": "18 Jan — AlphaZero-based Proof Cost Network to Aid Game Solving (Wu dkk., ICLR 2022)",
+                "why": "Lab Prof. Ti-Rong Wu: value head dilatih menebak biaya pembuktian, bukan peluang menang. Dasar solver di paper Online Fine-Tuning.",
+                "read": [
+                  "Tahap 2. Pendahuluan, definisi proof cost, cara training, dan hasil. (Halaman sumbernya poster ICLR; PDF ada di OpenReview.)"
+                ],
+                "res": [
+                  "wu-pcn"
+                ],
+                "videos": [],
+                "practice": "Tulis 3 kalimat tanpa melihat jurnal: (1) masalah apa yang diselesaikan, (2) bagaimana caranya, (3) apa hubungannya dengan riset saya. Lalu jawab: kenapa biaya pembuktian mirip dengan DTW di database Anda?",
+                "must": false
+              },
+              {
+                "id": "jrE5",
+                "text": "19 Jan — Policy-Value Alignment and Robustness in Search-based Multi-Agent Learning (Grupen dkk., 2023)",
+                "why": "Policy dan value AlphaZero bisa saling bertentangan. Relevan untuk membandingkan value error dan blunder di K3.",
+                "read": [
+                  "Tahap 2 (9 halaman). Fokus: definisi policy-value misalignment dan cara mengukurnya."
+                ],
+                "res": [
+                  "grupen-alignment"
+                ],
+                "videos": [],
+                "practice": "Tulis 3 kalimat tanpa melihat jurnal: (1) masalah apa yang diselesaikan, (2) bagaimana caranya, (3) apa hubungannya dengan riset saya. Lalu jawab: apakah di data E11 Anda, network bisa memilih langkah benar tapi menilai posisi salah (atau sebaliknya)?",
+                "must": false
+              },
+              {
+                "id": "jrE6",
+                "text": "20 Jan — Demystifying MuZero Planning: Interpreting the Learned Model (lab Prof. Ti-Rong Wu, 2024)",
+                "why": "Contoh cara lab menganalisis dan menjelaskan isi network, bukan hanya mengukur kekuatannya. Gaya analisis yang dekat dengan K3.",
+                "read": [
+                  "Tahap 1–2. Abstrak, pendahuluan, metode analisis, dan temuan utama."
+                ],
+                "res": [
+                  "wu-demystify"
+                ],
+                "videos": [],
+                "practice": "Tulis 3 kalimat tanpa melihat jurnal: (1) masalah apa yang diselesaikan, (2) bagaimana caranya, (3) apa hubungannya dengan riset saya. Lalu jawab: teknik analisis apa yang bisa dipakai untuk menjelaskan kenapa network salah di posisi ladder?",
+                "must": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "jrF",
+        "name": "Fase F — Lab Prof. Ti-Rong Wu: taktik lokal dan analisis agen",
+        "when": "21 → 25 Jan 2027",
+        "goal": "Kenal lebih luas pekerjaan lab, terutama ide 'relevance zone' (area lokal yang menentukan hasil) yang dekat dengan definisi taktik lokal Anda.",
+        "groups": [
+          {
+            "name": "",
+            "items": [
+              {
+                "id": "jrF1",
+                "text": "21 Jan — A Study of Solving Life-and-Death Problems in Go Using Relevance-Zone Based Solvers (lab Prof. Ti-Rong Wu, 2025)",
+                "why": "Relevance zone = area papan yang benar-benar menentukan hasil. Mirip dengan ide 'lokal' di definisi Anda.",
+                "read": [
+                  "Tahap 2 (7 halaman). Fokus: apa itu relevance zone dan contoh-contohnya."
+                ],
+                "res": [
+                  "wu-lifedeath"
+                ],
+                "videos": [],
+                "practice": "Tulis 3 kalimat tanpa melihat jurnal: (1) masalah apa yang diselesaikan, (2) bagaimana caranya, (3) apa hubungannya dengan riset saya. Lalu jawab: bisakah 'relevance zone' dipakai sebagai definisi lokal alternatif untuk Surakarta?",
+                "must": false
+              },
+              {
+                "id": "jrF2",
+                "text": "22 Jan — Relevance-Zone Reduction in Game Solving (lab Prof. Ti-Rong Wu, 2025)",
+                "why": "Lanjutan relevance zone: mencari zona sekecil mungkin.",
+                "read": [
+                  "Tahap 1–2. Abstrak, pendahuluan, ide utama, dan hasil."
+                ],
+                "res": [
+                  "wu-rz-reduction"
+                ],
+                "videos": [],
+                "practice": "Tulis 3 kalimat tanpa melihat jurnal: (1) masalah apa yang diselesaikan, (2) bagaimana caranya, (3) apa hubungannya dengan riset saya. Lalu jawab: apa hubungan ukuran relevance zone dengan jarak dan jumlah loop di definisi non-lokal Anda?",
+                "must": false
+              },
+              {
+                "id": "jrF3",
+                "text": "23 Jan — Multi-Labelled Value Networks for Computer Go (Wu dkk., 2017)",
+                "why": "Contoh awal lab mengubah value head. Membantu memahami pilihan desain value head.",
+                "read": [
+                  "Tahap 1–2. Abstrak, ide multi-label value, dan hasil MSE."
+                ],
+                "res": [
+                  "wu-multilabel"
+                ],
+                "videos": [],
+                "practice": "Tulis 3 kalimat tanpa melihat jurnal: (1) masalah apa yang diselesaikan, (2) bagaimana caranya, (3) apa hubungannya dengan riset saya. Lalu jawab: kenapa satu value head bisa dilatih untuk beberapa aturan sekaligus?",
+                "must": false
+              },
+              {
+                "id": "jrF4",
+                "text": "24 Jan — Accelerating and Improving AlphaZero Using Population Based Training (Wu dkk., 2020)",
+                "why": "Lab mengatur hyperparameter AlphaZero secara otomatis. Relevan kalau nanti melatih agen kedua atau ketiga.",
+                "read": [
+                  "Tahap 1–2. Abstrak, ide PBT, dan hasil utama."
+                ],
+                "res": [
+                  "wu-pbt"
+                ],
+                "videos": [],
+                "practice": "Tulis 3 kalimat tanpa melihat jurnal: (1) masalah apa yang diselesaikan, (2) bagaimana caranya, (3) apa hubungannya dengan riset saya. Lalu jawab: hyperparameter E9 mana yang paling mungkin memengaruhi kesalahan non-lokal?",
+                "must": false
+              },
+              {
+                "id": "jrF5",
+                "text": "25 Jan — Strength Estimation and Human-Like Strength Adjustment in Games (lab Prof. Ti-Rong Wu, 2025)",
+                "why": "Cara lab mengukur dan mengatur kekuatan agen. Relevan untuk membandingkan checkpoint lemah sampai kuat.",
+                "read": [
+                  "Tahap 1–2. Abstrak, pendahuluan, cara mengestimasi kekuatan, dan hasil."
+                ],
+                "res": [
+                  "wu-strength"
+                ],
+                "videos": [],
+                "practice": "Tulis 3 kalimat tanpa melihat jurnal: (1) masalah apa yang diselesaikan, (2) bagaimana caranya, (3) apa hubungannya dengan riset saya. Lalu jawab: bagaimana mengukur kekuatan checkpoint E9 dengan lebih baik daripada adu menang/kalah?",
+                "must": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 }

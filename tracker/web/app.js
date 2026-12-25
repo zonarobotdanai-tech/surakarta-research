@@ -35,7 +35,7 @@ const KIND = { paper: 'Paper', book: 'Book', web: 'Web page', code: 'Code', vide
 const TITLES = {
   today: 'Today', plan: 'Plan & To-Do', library: 'Library', reader: 'Reader', log: 'Learning Log',
   check: 'Weekly Check', vocab: 'Vocabulary', title: 'Research Title', research: 'Research',
-  rl: 'RL Roadmap', note: 'Catatan materi',
+  rl: 'RL Roadmap', jr: 'Jurnal Roadmap', note: 'Catatan materi',
 };
 const LOGF = [
   ['learned', 'What did I learn today?', 'Explain it in your own words, as if to a friend.'],
@@ -87,6 +87,9 @@ function merge(seed, st) {
   st.rl = st.rl || {};
   st.rl.done = st.rl.done || {};
   st.rl.notes = st.rl.notes || {};
+  st.jr = st.jr || {};
+  st.jr.done = st.jr.done || {};
+  st.jr.notes = st.jr.notes || {};
   return st;
 }
 
@@ -614,10 +617,10 @@ async function loadNote() {
 
 /* ---------- RL roadmap ---------- */
 function rlItems(ph) { return ph.groups.flatMap(g => g.items); }
-function rlItemHTML(it) {
-  const R = S.st.rl, done = !!R.done[it.id], note = R.notes[it.id] || '';
+function rlItemHTML(it, K = 'rl') {
+  const R = S.st[K], done = !!R.done[it.id], note = R.notes[it.id] || '';
   const res = (it.res || []).map(resById).filter(Boolean);
-  return `<div class="task ${done ? 'done' : ''}" data-rl="${esc(it.id)}">
+  return `<div class="task ${done ? 'done' : ''}" data-rl="${esc(it.id)}" data-k="${K}">
     <input type="checkbox" data-act="rl-toggle" ${done ? 'checked' : ''} aria-label="Mark as done">
     <div class="task-main">
       <div class="task-top"><span class="task-title">${it.must ? '⭐ ' : ''}${esc(it.text)}</span></div>
@@ -627,27 +630,27 @@ function rlItemHTML(it) {
       ${it.practice ? `<div class="small" style="margin-top:3px">✍️ <span class="muted">Latihan:</span> ${esc(it.practice)}</div>` : ''}
       ${res.length ? `<div style="margin-top:6px">${res.map(resChip).join('')}</div>` : ''}
       ${it.note ? `<div style="margin-top:6px">${noteLink(it.note)}</div>` : ''}
-      <details data-open="rl-${esc(it.id)}" ${S.open.has('rl-' + it.id) ? 'open' : ''}>
+      <details data-open="${K}-${esc(it.id)}" ${S.open.has(K + '-' + it.id) ? 'open' : ''}>
         <summary>✍️ Catatan saya${note ? ' ●' : ''}</summary>
-        <textarea data-act="rl-notes" placeholder="Rumus dengan kata-kata sendiri, jawaban latihan, pertanyaan…">${esc(note)}</textarea>
+        <textarea data-act="rl-notes" placeholder="${K === 'jr' ? 'Tiga kalimat: masalahnya apa, caranya bagaimana, hubungannya dengan riset saya…' : 'Rumus dengan kata-kata sendiri, jawaban latihan, pertanyaan…'}">${esc(note)}</textarea>
       </details>
     </div>
   </div>`;
 }
-VIEWS.rl = () => {
-  const R = S.seed.rl;
-  if (!R) return '<h1>RL Roadmap</h1><div class="empty">No RL roadmap in seed.json.</div>';
+function roadmapView(K) {
+  const R = S.seed[K], D = S.st[K].done;
+  if (!R) return `<h1>${esc(TITLES[K])}</h1><div class="empty">No roadmap "${K}" in seed.json.</div>`;
   const all = R.phases.flatMap(rlItems);
-  const nd = all.filter(i => S.st.rl.done[i.id]).length;
-  const must = all.filter(i => i.must), nm = must.filter(i => S.st.rl.done[i.id]).length;
+  const nd = all.filter(i => D[i.id]).length;
+  const must = all.filter(i => i.must), nm = must.filter(i => D[i.id]).length;
   const phases = R.phases.map(ph => {
-    const items = rlItems(ph), d = items.filter(i => S.st.rl.done[i.id]).length;
+    const items = rlItems(ph), d = items.filter(i => D[i.id]).length;
     return `<section class="week">
       <div class="week-head">
         <div><h2>${esc(ph.name)} <span class="muted small">${esc(ph.when)}</span></h2><p class="week-goal">${esc(ph.goal)}</p></div>
         <div class="week-prog">${d}/${items.length} done${bar(d, items.length)}</div>
       </div>
-      ${ph.groups.map(g => `${g.name ? `<h3 style="margin:16px 0 8px">${esc(g.name)}</h3>` : ''}<div class="tasks">${g.items.map(rlItemHTML).join('')}</div>`).join('')}
+      ${ph.groups.map(g => `${g.name ? `<h3 style="margin:16px 0 8px">${esc(g.name)}</h3>` : ''}<div class="tasks">${g.items.map(it => rlItemHTML(it, K)).join('')}</div>`).join('')}
     </section>`;
   }).join('');
   return `<h1>${esc(R.title)}</h1>
@@ -657,7 +660,9 @@ VIEWS.rl = () => {
       <div class="card stat"><div class="label">⭐ Wajib sebelum email (7 Jan)</div><div class="value">${nm}/${must.length}</div>${bar(nm, must.length)}</div>
     </div>
     ${phases}`;
-};
+}
+VIEWS.rl = () => roadmapView('rl');
+VIEWS.jr = () => roadmapView('jr');
 function addRsItem(box) {
   const inp = $('[data-f="title"]', box);
   const text = inp.value.trim();
@@ -860,8 +865,8 @@ function onChange(e) {
   const t = tEl && task(tEl.dataset.task);
   switch (act) {
     case 'rl-toggle': {
-      const id = el.closest('[data-rl]').dataset.rl;
-      if (el.checked) S.st.rl.done[id] = todayStr(); else delete S.st.rl.done[id];
+      const row = el.closest('[data-rl]'), id = row.dataset.rl, D = S.st[row.dataset.k || 'rl'].done;
+      if (el.checked) D[id] = todayStr(); else delete D[id];
       save(); render(); break;
     }
     case 'rs-toggle': {
@@ -896,7 +901,7 @@ function onInput(e) {
   switch (act) {
     case 'task-notes': if (t) { t.notes = el.value; save(); } break;
     case 'rs-notes': S.st.research.notes[el.closest('[data-rs]').dataset.rs] = el.value; save(); break;
-    case 'rl-notes': S.st.rl.notes[el.closest('[data-rl]').dataset.rl] = el.value; save(); break;
+    case 'rl-notes': { const row = el.closest('[data-rl]'); S.st[row.dataset.k || 'rl'].notes[row.dataset.rl] = el.value; save(); break; }
     case 'res-notes': resData(el.dataset.res).notes = el.value; save(); break;
     case 'log': (S.st.log[el.dataset.date] = S.st.log[el.dataset.date] || {})[el.dataset.field] = el.value; save(); break;
     case 'q-ans': (S.st.quiz[el.dataset.q] = S.st.quiz[el.dataset.q] || {}).answer = el.value; save(); break;
