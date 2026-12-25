@@ -1,0 +1,78 @@
+{
+ "run_id": "E11-run01",
+ "date": "2026-12-25",
+ "tools": [
+  "engine/tools/e10_categories.cpp (--moves 1)",
+  "engine/scripts/k3_eval.py",
+  "engine/scripts/k3_analyze.py"
+ ],
+ "testset": "5 kelas (3v3, 4v3, 4v4, 5v3, 6v2) x 300.000 sampel seed 11; 1.326.918 posisi menang/kalah (895.900 menang, 431.018 kalah); posisi seri dilewati (aturan asli)",
+ "models": "E9-run01 iter 0, 50, 100, 150, 200, 300; network mentah (tanpa MCTS)",
+ "history": "repeat (8 riwayat = posisi sekarang) dan empty (hanya posisi sekarang)",
+ "value_sign": "target value MiniZero Surakarta dari sudut Hitam; dibalik untuk giliran Putih (diverifikasi: akurasi mirip untuk kedua sisi)",
+ "blunder_L_all_win": {
+  "repeat": {
+   "i0": 0.2863,
+   "i50": 0.0937,
+   "i100": 0.0356,
+   "i150": 0.0325,
+   "i200": 0.0294,
+   "i300": 0.0378
+  },
+  "empty": {
+   "i0": 0.2843,
+   "i50": 0.0444,
+   "i100": 0.0381,
+   "i150": 0.0264,
+   "i200": 0.0224,
+   "i300": 0.0361
+  }
+ },
+ "value_acc_balanced": {
+  "repeat": {
+   "i0": 0.828,
+   "i100": 0.923,
+   "i300": 0.923
+  },
+  "empty": {
+   "i0": 0.828,
+   "i300": 0.875
+  },
+  "baseline_bidak_terbanyak": 0.911
+ },
+ "h1_i300_repeat": {
+  "blunder_local": 0.0295,
+  "blunder_nonlocal": 0.0471,
+  "blunder_ladder": 0.0849,
+  "blunder_tempted": 0.2148,
+  "stratified_diff_pp": {
+   "nonlocal": "+1.56 ± 0.04",
+   "ladder": "+3.09 ± 0.29",
+   "tempted": "+9.35 ± 0.80"
+  },
+  "by_loops_pp": {
+   "2": "+2.00",
+   "3": "+3.89",
+   "4": "+7.81"
+  },
+  "by_cheb_pp": {
+   "2": "+0.34",
+   "3": "+0.83",
+   "4": "+1.66",
+   "5": "+2.06"
+  }
+ },
+ "h1_i300_empty": {
+  "stratified_diff_pp": {
+   "nonlocal": "+1.22 ± 0.04",
+   "ladder": "+5.13 ± 0.33",
+   "tempted": "+14.31 ± 0.89"
+  }
+ },
+ "caveats": [
+  "akurasi tanda value hampir sama dengan tebakan 'bidak terbanyak menang' (0,923 vs 0,911): metrik lemah; blunder lebih informatif",
+  "akurasi value sangat bergantung pada cara mengisi riwayat input (repeat vs empty); blunder lebih stabil",
+  "satu agen, satu seed; network mentah saja (MCTS belum)"
+ ],
+ "files": "h1_i300_repeat.md, h1_i300_empty.md, ringkasan_*.json"
+}

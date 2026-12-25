@@ -1,0 +1,25 @@
+[17:58:34] == E11-run01 mulai ==
+[17:58:36] set uji 3v3 selesai
+[17:58:40] set uji 4v3 selesai
+[17:58:46] set uji 4v4 selesai
+[17:58:52] set uji 5v3 selesai
+[17:58:57] set uji 6v2 selesai
+[17:58:57] evaluasi network (riwayat=repeat) mulai
+   1326918 posisi menang/kalah dimuat; history=repeat; device=cuda
+   i0: value_acc(MENANG) 0.730 | blunder_L 0.2863 | blunder_D 0.1551 | p_win 0.541
+   i50: value_acc(MENANG) 0.719 | blunder_L 0.0937 | blunder_D 0.1125 | p_win 0.619
+   i100: value_acc(MENANG) 0.861 | blunder_L 0.0356 | blunder_D 0.0939 | p_win 0.789
+   i150: value_acc(MENANG) 0.824 | blunder_L 0.0325 | blunder_D 0.0916 | p_win 0.809
+   i200: value_acc(MENANG) 0.854 | blunder_L 0.0294 | blunder_D 0.0900 | p_win 0.823
+   i300: value_acc(MENANG) 0.861 | blunder_L 0.0378 | blunder_D 0.0954 | p_win 0.803
+[18:03:14] evaluasi network (riwayat=repeat) selesai
+[18:03:14] evaluasi network (riwayat=empty) mulai
+   1326918 posisi menang/kalah dimuat; history=empty; device=cuda
+   i0: value_acc(MENANG) 0.730 | blunder_L 0.2843 | blunder_D 0.1506 | p_win 0.541
+   i50: value_acc(MENANG) 0.806 | blunder_L 0.0444 | blunder_D 0.0959 | p_win 0.688
+   i100: value_acc(MENANG) 0.660 | blunder_L 0.0381 | blunder_D 0.0982 | p_win 0.774
+   i150: value_acc(MENANG) 0.732 | blunder_L 0.0264 | blunder_D 0.0919 | p_win 0.816
+   i200: value_acc(MENANG) 0.857 | blunder_L 0.0224 | blunder_D 0.0835 | p_win 0.848
+   i300: value_acc(MENANG) 0.757 | blunder_L 0.0361 | blunder_D 0.0827 | p_win 0.802
+[18:07:19] evaluasi network (riwayat=empty) selesai
+[18:07:19] == SELESAI ==

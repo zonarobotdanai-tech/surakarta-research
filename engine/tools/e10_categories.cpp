@@ -14,8 +14,12 @@
 //
 // Keluaran: CSV satu baris per sampel. Ringkasan dibuat oleh engine/scripts/e10_run.py.
 //
+// Opsi --moves 1 (untuk set uji K3/E11): tambah kolom "moves" berisi setiap langkah legal
+// "asal-tujuan:N" dengan N = nilai DB posisi sesudah langkah, dari sudut pihak yang jalan
+// (W = menang, D = seri, L = kalah). Petak 0..35 baris demi baris, sama dengan indeks MiniZero.
+//
 // Pemakaian:
-//   surakarta_e10 --db engine/db --class 4v4 --samples 100000 --seed 1 --out x.csv
+//   surakarta_e10 --db engine/db --class 4v4 --samples 100000 --seed 1 --out x.csv [--moves 1]
 #include <algorithm>
 #include <chrono>
 #include <cstdio>
@@ -80,6 +84,19 @@ struct Row {
 };
 
 bool is_capture(const Board& b, Move m) { return b[m.to] != EMPTY; }
+
+// Semua langkah legal dengan nilai DB anaknya dari sudut pihak yang jalan.
+std::string move_values(const Tablebase& tb, const Board& b, Piece player) {
+    std::string out;
+    for (const Move& m : legal_moves(b, player)) {
+        auto [cv, cd] = tb.lookup(apply_move(b, m), opponent(player));
+        (void)cd;
+        const char c = cv == LOSS ? 'W' : (cv == WIN ? 'L' : 'D');
+        if (!out.empty()) out += ' ';
+        out += std::to_string(m.from) + "-" + std::to_string(m.to) + ":" + c;
+    }
+    return out;
+}
 
 Row analyse(const Tablebase& tb, Board b, Piece player, Value v, int d) {
     Row r;
@@ -154,6 +171,7 @@ int main(int argc, char** argv) {
     std::string db = "engine/db", cls, out;
     long samples = 100000;
     unsigned seed = 1;
+    bool with_moves = false;
     for (int i = 1; i + 1 < argc; i += 2) {
         const std::string k = argv[i], val = argv[i + 1];
         if (k == "--db") db = val;
@@ -161,6 +179,7 @@ int main(int argc, char** argv) {
         else if (k == "--samples") samples = std::stol(val);
         else if (k == "--seed") seed = static_cast<unsigned>(std::stoul(val));
         else if (k == "--out") out = val;
+        else if (k == "--moves") with_moves = val != "0";
         else { std::fprintf(stderr, "argumen tidak dikenal: %s\n", k.c_str()); return 2; }
     }
     int B = 0, W = 0;
@@ -186,6 +205,7 @@ int main(int argc, char** argv) {
     std::vector<Row> rows(samples);
     std::vector<std::string> boards(samples);
     std::vector<int> sides(samples);
+    std::vector<std::string> mvals(with_moves ? samples : 0);
 #pragma omp parallel for schedule(dynamic, 256)
     for (long i = 0; i < samples; ++i) {
         const std::uint64_t s = ids[i];
@@ -197,17 +217,20 @@ int main(int argc, char** argv) {
         boards[i] = to_compact(b);
         if (v == DRAW) { rows[i].value = 0; continue; }
         rows[i] = analyse(tb, b, player, v, d);
+        if (with_moves) mvals[i] = move_values(tb, b, player);
     }
 
     std::FILE* f = std::fopen(out.c_str(), "w");
     std::fprintf(f, "class,board,side,value,dtw,n_legal,n_win,n_opt,opt_capture,all_opt_capture,"
-                    "k,cheb,loops,steps,mover_capture,n_capture,n_win_capture\n");
+                    "k,cheb,loops,steps,mover_capture,n_capture,n_win_capture%s\n", with_moves ? ",moves" : "");
     for (long i = 0; i < samples; ++i) {
         const Row& r = rows[i];
-        std::fprintf(f, "%s,%s,%c,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d\n", cls.c_str(),
+        std::fprintf(f, "%s,%s,%c,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d", cls.c_str(),
                      boards[i].c_str(), sides[i] == BLACK ? 'B' : 'W', r.value, r.dtw, r.n_legal,
                      r.n_win, r.n_opt, r.opt_capture, r.all_opt_capture, r.k, r.cheb, r.loops,
                      r.steps, r.mover_capture, r.n_capture, r.n_win_capture);
+        if (with_moves) std::fprintf(f, ",%s", mvals[i].c_str());
+        std::fputc('\n', f);
     }
     std::fclose(f);
     std::printf("%s: %ld sampel selesai dalam %.1f s -> %s\n", cls.c_str(), samples, since(t0),

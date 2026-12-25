@@ -1,0 +1,22 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+1326918 posisi menang/kalah dimuat; history=repeat; device=cuda
+i0: value_acc(MENANG) 0.730 | blunder_L 0.2863 | blunder_D 0.1551 | p_win 0.541
+i50: value_acc(MENANG) 0.719 | blunder_L 0.0937 | blunder_D 0.1125 | p_win 0.619
+i100: value_acc(MENANG) 0.861 | blunder_L 0.0356 | blunder_D 0.0939 | p_win 0.789
+i150: value_acc(MENANG) 0.824 | blunder_L 0.0325 | blunder_D 0.0916 | p_win 0.809
+i200: value_acc(MENANG) 0.854 | blunder_L 0.0294 | blunder_D 0.0900 | p_win 0.823
+i300: value_acc(MENANG) 0.861 | blunder_L 0.0378 | blunder_D 0.0954 | p_win 0.803

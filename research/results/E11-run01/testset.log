@@ -1,0 +1,10 @@
+3v3: kelas <= 3v3 dimuat (0.0 s)
+3v3: 300000 sampel selesai dalam 0.8 s -> /home/pclab212/project/MIni-Research/Rise_Project/surakarta-research/research/results/E11-run01/testset/3v3.csv
+4v3: kelas <= 4v3 dimuat (0.3 s)
+4v3: 300000 sampel selesai dalam 1.5 s -> /home/pclab212/project/MIni-Research/Rise_Project/surakarta-research/research/results/E11-run01/testset/4v3.csv
+4v4: kelas <= 4v4 dimuat (2.3 s)
+4v4: 300000 sampel selesai dalam 3.5 s -> /home/pclab212/project/MIni-Research/Rise_Project/surakarta-research/research/results/E11-run01/testset/4v4.csv
+5v3: kelas <= 5v3 dimuat (1.9 s)
+5v3: 300000 sampel selesai dalam 3.6 s -> /home/pclab212/project/MIni-Research/Rise_Project/surakarta-research/research/results/E11-run01/testset/5v3.csv
+6v2: kelas <= 6v2 dimuat (1.0 s)
+6v2: 300000 sampel selesai dalam 2.7 s -> /home/pclab212/project/MIni-Research/Rise_Project/surakarta-research/research/results/E11-run01/testset/6v2.csv
