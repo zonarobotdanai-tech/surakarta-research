@@ -3132,7 +3132,8 @@
                 "res": [],
                 "videos": [],
                 "practice": "Catat loss policy/value per iterasi; jelaskan kenapa turun atau naik.",
-                "must": false
+                "must": false,
+                "note": "rlF5"
               }
             ]
           }
